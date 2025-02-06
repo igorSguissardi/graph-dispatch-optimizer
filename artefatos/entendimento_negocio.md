@@ -1,6 +1,6 @@
 # Entendimento de negócio
 
-## Sumário
+# Sumário
 
 
 [1. Contexto da Indústria](#c1)
@@ -19,7 +19,7 @@
 [Referências](#cref)
 
 
-## <a name="c1"></a> 1. Contexto da indústria do parceiro
+# <a name="c1"></a> 1. Contexto da indústria do parceiro
 
 <div align="justify">
 
@@ -27,7 +27,7 @@
 
 </div>
 
-### <a name="c1_2"></a> 5 Forças de Porter
+## <a name="c1_2"></a> 5 Forças de Porter
 
 <div align="justify">
 
@@ -94,7 +94,7 @@
 
 </div>
 
-## <a name="c2"></a> 2. Análise SWOT
+# <a name="c2"></a> 2. Análise SWOT
 
 <div align="justify">
 
@@ -132,7 +132,7 @@
 
 </div>
 
-## <a name="c3"></a> 3. Descrição da Solução a ser Desenvolvida
+# <a name="c3"></a> 3. Descrição da Solução a ser Desenvolvida
 
 <div align="justify">
 
@@ -144,7 +144,7 @@
 </div>
 
 
-## <a name="c4"></a> 4. Value Proposition Canvas
+# <a name="c4"></a> 4. Value Proposition Canvas
 
 <div align="justify">
 
@@ -166,7 +166,7 @@
 
 </div>
 
-## <a name="c5"></a> 5. Matriz de Risco
+# <a name="c5"></a> 5. Matriz de Risco
 
 <div align="justify">
 
@@ -178,15 +178,45 @@
 
 <sub>Figura 04 - Matriz de Risco</sub>
 
-![Matriz de Risco](./assets)
+![Matriz de Risco](assets/matrizDeRisco.png)
 
 <sup>Fonte: Material produzido pelo Grupo 3 (2025)</sup>
 
 </div>
 
+
+### 5.1 Explicação de cada item em ameaças
 <div align="justify">
 
+#### Problemas no trânsito
+Probabilidade: 70%
+Impacto: Moderado
+Descrição: Engarrafamentos, alagamentos e outras adversidades podem bloquear vias, impedindo que os gasistas cheguem dentro do tempo esperado.
 
+#### Falta de sinal de telefone
+Probabilidade: 30%
+Impacto: Muito Alto
+Descrição: A ausência de cobertura de rede pode comprometer a comunicação com o sistema, atrasando o recebimento de informações sobre os atendimentos.
+
+#### Atrasos na entrega
+Probabilidade: 10%
+Impacto: Baixo
+Descrição: O não cumprimento de prazos por parte dos integrantes do projeto pode impactar a conclusão e a qualidade da solução.
+
+#### Falta de comunicação
+Probabilidade: 30%
+Impacto: Alto
+Descrição: A ausência de alinhamento entre os membros da equipe ou com o parceiro pode gerar expectativas divergentes e prejudicar o andamento do projeto.
+
+#### Escopo inadequado
+Probabilidade: 10%
+Impacto: Muito Alto
+Descrição: Se a solução desenvolvida não atender às necessidades do parceiro em termos de funcionalidades ou desempenho, poderá comprometer sua adoção.
+
+#### Complexidade da ferramenta
+Probabilidade: 50%
+Impacto: Moderado
+Descrição: Se a interface ou o funcionamento da solução forem pouco intuitivos, isso pode dificultar sua utilização pelos gasistas e gestores, reduzindo sua eficácia.
 
 
 </div>
