@@ -217,7 +217,36 @@ Descrição: Se a solução desenvolvida não atender às necessidades do parcei
 Probabilidade: 50%
 Impacto: Moderado
 Descrição: Se a interface ou o funcionamento da solução forem pouco intuitivos, isso pode dificultar sua utilização pelos gasistas e gestores, reduzindo sua eficácia.
+</div>
 
+### 5.2 Explicação de cada item em oportunidades
+
+<div align="justify">
+
+#### Otimização na gestão dos gasistas
+Probabilidade: 90%
+Impacto: Alto
+Descrição: A implementação da solução permite um gerenciamento mais eficiente das equipes, reduzindo o Tempo de Atendimento à Emergência (TAE) e minimizando penalidades para o parceiro.
+
+#### Possibilidade de expansão
+Probabilidade: 50%
+Impacto: Muito Alto
+Descrição: A automação na gestão dos gasistas possibilita a ampliação das equipes para novos municípios, facilitando a ocupação dos 80 territórios adicionais disponíveis para a área de atuação da Comgás.
+
+#### Maior segurança e precisão
+Probabilidade: 70%
+Impacto: Médio
+Descrição: O uso da solução melhora a confiabilidade das informações e contribui para a execução mais segura dos atendimentos.
+
+#### Melhoria na satisfação dos clientes
+Probabilidade: 90%
+Impacto: Moderado
+Descrição: A redução do TAE contribui para uma percepção ainda mais positiva do serviço prestado. O impacto, embora relevante, é moderado, pois o parceiro já possui uma boa reputação entre os clientes.
+
+#### Aprimoramento da análise de dados
+Probabilidade: 50%
+Impacto: Baixo
+Descrição: A coleta estruturada de informações permite gerar relatórios mais detalhados e identificar padrões para auxiliar na tomada de decisões. No entanto, o impacto é baixo, pois o parceiro já possui um bom sistema de coleta de dados.
 
 </div>
 
