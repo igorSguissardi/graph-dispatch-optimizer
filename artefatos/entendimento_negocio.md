@@ -114,6 +114,9 @@
 
 <div align="justify">
 
+### Introdução 
+&emsp;A matriz SWOT é uma ferramenta de análise estratégica que avalia tanto os fatores internos quanto os externos que influenciam uma organização. Por meio dela, é possível identificar as forças que podem ser potencializadas e as fraquezas que precisam ser superadas internamente. Simultaneamente, a análise considera as oportunidades presentes no mercado e as ameaças oriundas do ambiente externo, como mudanças regulatórias ou a entrada de novos concorrentes. Essa abordagem integrada facilita a tomada de decisões e o planejamento estratégico, ajudando a direcionar esforços para consolidar pontos fortes, corrigir deficiências, aproveitar oportunidades e se proteger contra riscos.
+
 ### Forças
 
 * &emsp;**Posição de Mercado e Liderança**:A Comgás detém uma posição dominante no mercado de gás entubado, beneficiando-se de uma concorrência direta muito baixa, pois as barreiras regulatórias e a necessidade de uma infraestrutura robusta dificultam a entrada de novos competidores.
@@ -146,6 +149,9 @@
 * &emsp;**Risco de Substituição por Outras Fontes de Energia**:Mesmo que a ameaça de produtos substitutos seja considerada baixa, o avanço de alternativas como o gás liquefeito de petróleo e as fontes renováveis pode, a médio ou longo prazo, impactar o mercado, principalmente em segmentos específicos.
 * &emsp;**Mudanças Regulatórias e Instabilidade Econômica**:Alterações nas políticas governamentais ou mudanças abruptas no cenário econômico podem afetar a operação e os investimentos futuros, exigindo constante adaptação estratégica.
 
+
+### Conclusão
+&emsp;Concluindo, a matriz SWOT desenvolvida para a Comgás evidencia que a empresa possui uma posição de liderança e uma infraestrutura consolidada, fatores que lhe conferem vantagens competitivas significativas em um ambiente regulatório protegido e com baixa rivalidade direta. Ao mesmo tempo, a análise ressalta desafios internos, como a dependência de políticas governamentais e a necessidade constante de modernização, além de ameaças externas relacionadas à pressão de fornecedores e à evolução das alternativas energéticas. Essa visão integrada permite identificar caminhos estratégicos para potencializar pontos fortes, explorar oportunidades e, simultaneamente, mitigar riscos e fraquezas
 
 </div>
 
