@@ -146,25 +146,57 @@
 
 ## <a name="c4"></a> 4. Value Proposition Canvas
 
-<div align="justify">
-
-
-</div>
+### Introdução
+&emsp;Em *Value Proposition Design: How to Create Products and Services Customers Want*, Osterwalder, Pigneur, Bernarda e Smith (2014) definiram o Canvas Proposta de Valor como uma ferramenta que tem como objetivo auxiliar o desenvolvimento de projetos mais alinhados com as necessidades dos seus clientes. Assim, ao mapear os possíveis ganhos, dores e trabalhos feitos atualmente pelos usuários do produto a ser desenvolvido, podemos entender quais seriam os elementos do produto que iriam produzir os ganhos e sanar as dores previstas dos clientes. A utilização dessa ferramenta nos auxiliará a entender melhor quais são as demandas dos nossos parceiros (Comgás) e desenvolver um produto que possa atendê-las.
 
 <div align="center">
 
 <sub>Figura 3 - Value Proposition Canvas</sub>
 
-![Value Proposition Canvas](./assets/)
+![Value Proposition Canvas](assets/CanvaPropostaDeValorM5.png)
 
 <sup>Fonte: Material produzido pelo Grupo 3 (2025)</sup>
 
 </div>
 
-<div align="justify">
 
+#### Perfil do Cliente
 
-</div>
+##### Trabalhos dos Clientes
+- Garantir a alocação otimizada dos gasistas.
+- Cumprir os tempos de atendimento estabelecidos.
+- Monitorar em tempo real as equipes e chamados.
+
+##### Dores dos Clientes
+- Processo manual pode gerar erros na tomada de decisão.
+- Possibilidade de multas e impacto na reputação.
+- Possibilidade de acidentes devido à periculosidade do produto.
+
+##### Ganhos dos Clientes
+- Redução de tempo de deslocamento dos gasistas e maior pontualidade nos atendimentos.
+- Gestão/logística mais eficiente.
+- Diminuição de possíveis multas.
+- Automatização de processos feitos manualmente.
+
+#### Proposta de Valor
+
+##### Criadores de Ganhos
+- Distribuição eficiente de gasistas, otimizando o tempo de atendimento.
+- Automação da distribuição de gasistas dentre as áreas de atuação da empresa.
+
+##### Analgésicos
+- Automatiza um processo feito de forma manual.
+- Melhora a alocação das “home bases” dos gasistas.
+- Aumenta a eficiência dos atendimentos.
+
+#### Produtos & Serviços
+- Algoritmo de alocação otimizada das “home bases” dos gasistas.
+- Interface-teste para visualização do produto produzido.
+
+### Conclusão
+
+&emsp;Por fim, a utilização do Canva Proposta de Valor como ferramenta para o desenvolvimento do projeto, auxilia nosso grupo a entender quais são as necessidades e desejos dos nossos parceiros, algo essencial para que possamos desenvolver um produto que esteja alinhado com suas expectativas.
+
 
 ## <a name="c5"></a> 5. Matriz de Risco
 
@@ -193,4 +225,4 @@
 
 ## <a name="cref"></a> Referências
 
-
+Value Proposition Canvas (4): OSTERWALDER, A.; PIGNEUR, Y.; BERNARDA, G.; SMITH, A. Value Proposition Design: How to Create Products and Services Customers Want. Hoboken, NJ: John Wiley & Sons, 2014.
