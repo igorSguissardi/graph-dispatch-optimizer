@@ -39,7 +39,7 @@
 
 <sub>Figura 1- Análise das 5 Forças de Porter</sub>
 
-![5 Forças de Porter](./assets/)
+![5 Forças de Porter](./assets/5forcas.jpeg)
 
 <sup>Fonte: Material produzido pelo Grupo 3 (2025)</sup>
 </div>
