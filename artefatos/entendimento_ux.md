@@ -35,26 +35,26 @@
 
 </div>
 
-### Metas:
+#### Metas:
 - Ter filhos
 - Melhorar a satisfação de seus clientes
 - Garantir a segurança de seus colaboradores
 - Conseguir uma promoção
 - Manter a empresa em que trabalha nos rankings de qualidade
 
-### Dores:
+#### Dores:
 - Cansaço com a alocação manual de gasistas.
 - Dificuldade em reduzir o tempo de atendimento (TAE).
 - Ferramenta atual insuficiente para as necessidades.
 - Erros de alocação que aumentam o TAE.
 
-### Necessidades:
+#### Necessidades:
 - Garantir atendimentos seguros e dentro do prazo regulatório.
 - Alocar gasistas dinamicamente.
 - Distribuir gasistas por região.
 - Reduzir o tempo médio de atendimento em emergências.
 
-### Como a solução afeta a persona / Conclusão:
+#### Como a solução afeta a persona / Conclusão:
 &nbsp;&nbsp;&nbsp;&nbsp;A solução entregará mais agilidade para o dia a dia do Sandro dado que ele não precisará mais prestar constantemente atenção nas localizações e chamados de seus gasistas. Além disso, o uso de um algoritmo reduz o risco de que haja erros humanos que afetem o SLA de atendimento da empresa. O projeto resolve a principal dor de sandro que está no cumprimento do TAE.
 
 ### Persona 02 - Jackson Silva
@@ -69,19 +69,19 @@
 
 </div>
 
-### Metas:
+#### Metas:
 - Se casar com a noiva;
 - Aumentar seu investimento financeiro pessoal;
 - Ter filhos;
 - Assistir no estádio a final do campeonato brasileiro de futebol;
 
 
-### Dores:
+#### Dores:
 - O trânsito é algo que lhe estressa;
 - Falta de conexão com Wi-fi e lentidão dos aplicativos é um problema pra ele;
 - Tem dificuldade em utilizar o celular;
 
-### Necessidades:
+#### Necessidades:
 - Chegar no local indicado no tempo previsto;
 - Resolver o problema dentro do prazo;
 - Se deslocar com segurança até o destino correto;
@@ -89,7 +89,7 @@
 - Atualizar o status do atendimento;
 - Reduzir erros no trabalho;
 
-### Como a solução afeta a persona / Conclusão:
+#### Como a solução afeta a persona / Conclusão:
 
 Desenvolver a documentação da persona Jackson Silva é importate para compreender melhor quem será diretamente impactado pela nossa solução. Isso nos auxilia a direcionar esforços para atender suas necessidades específicas e resolver suas dores de maneira eficiente.
 Por meio desta persona, entendemos que Jackson valoriza agilidade e eficiência no trabalho, mas enfrenta desafios, como o estresse causado pelo trânsito e dificuldade no uso de aplicativos devido à conexão lenta. A solução impacta sua rotina ao aproximá-lo dos locais de atendimento, garantindo menos tempo de deslocamento, redução do estresse e maior segurança no trânsito, além de contribuir para a melhoria geral de sua qualidade de vida.
