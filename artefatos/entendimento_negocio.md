@@ -257,6 +257,10 @@ Descrição: A coleta estruturada de informações permite gerar relatórios mai
 
 </div>
 
+#### 5.3 Conclusão
+<div align="justify">
+A Matriz de Risco identificou ameaças e oportunidades, permitindo que o grupo prever desafios, como complexidade da ferramenta a ser produzida, e mitigalos, por exemplo realizando testes alem de destacar oportunidades que reforçam o valor do projeto.
+</div>
 ## <a name="cref"></a> Referências
 
 
