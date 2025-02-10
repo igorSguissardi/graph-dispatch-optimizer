@@ -169,8 +169,7 @@
 # <a name="c5"></a> 5. Matriz de Risco
 
 <div align="justify">
-
-
+A Matriz de Riscos é uma ferramenta utilizada na gestão de projetos, permitindo a identificação, avaliação e priorização de eventos que possam impactar o alcance dos objetivos estabelecidos. Ao analisar as incertezas a partir das perspectivas de probabilidade e impacto, os gestores podem mensurar e ordenar os riscos, facilitando a tomada de decisões para mitigar ameaças e aproveitar oportunidades.
 
 </div>
 
@@ -187,11 +186,6 @@
 
 ### 5.1 Explicação de cada item em ameaças
 <div align="justify">
-
-#### Problemas no trânsito
-Probabilidade: 70%
-Impacto: Moderado
-Descrição: Engarrafamentos, alagamentos e outras adversidades podem bloquear vias, impedindo que os gasistas cheguem dentro do tempo esperado.
 
 #### Falta de sinal de telefone
 Probabilidade: 30%
@@ -217,6 +211,19 @@ Descrição: Se a solução desenvolvida não atender às necessidades do parcei
 Probabilidade: 50%
 Impacto: Moderado
 Descrição: Se a interface ou o funcionamento da solução forem pouco intuitivos, isso pode dificultar sua utilização pelos gasistas e gestores, reduzindo sua eficácia.
+</div>
+
+### 5.1.1 Mitigação das ameaças
+<div align="justify">
+
+Para minimizar os impactos das ameaças identificadas, algumas ações podem ser implementadas:
+
+- Falta de sinal de telefone: Implementação de um modo offline na aplicação, permitindo o armazenamento temporário de dados e sincronização automática quando a conexão for restabelecida.
+- Atrasos na entrega: Uso de metodologias ágeis para acompanhamento contínuo do progresso e ajustes iterativos conforme necessário.
+- Falta de comunicação: Reuniões periódicas, uso de ferramentas de colaboração, como o slack, e definição clara de responsabilidades dentro da equipe de desenvolvimento.
+- Escopo inadequado: Envolvimento ativo do parceiro no processo de definição e validação dos requisitos, garantindo alinhamento com as necessidades reais.
+- Complexidade da ferramenta: Aplicação de testes de usabilidade e desenvolvimento de treinamentos para facilitar a adoção da solução pelos usuários finais.
+
 </div>
 
 ### 5.2 Explicação de cada item em oportunidades
