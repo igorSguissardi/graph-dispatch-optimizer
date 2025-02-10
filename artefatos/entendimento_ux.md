@@ -55,7 +55,45 @@
 - Reduzir o tempo médio de atendimento em emergências.
 
 ### Como a solução afeta a persona / Conclusão:
-&nbsp;&nbsp;&nbsp;&nbsp;A solução entregará mais agilidade para o dia a dia do Sandro dado que ele não precisará mais prestar constantemente atenção nas localizações e chamados de seus gasistas. Além disso, o uso de um algoritmo reduz o risco de que haja erros humanos que afetem o SLA de atendimento da empresa. O projeto resolve a principal dor de sandro que está no cumprimento do TEA.
+&nbsp;&nbsp;&nbsp;&nbsp;A solução entregará mais agilidade para o dia a dia do Sandro dado que ele não precisará mais prestar constantemente atenção nas localizações e chamados de seus gasistas. Além disso, o uso de um algoritmo reduz o risco de que haja erros humanos que afetem o SLA de atendimento da empresa. O projeto resolve a principal dor de sandro que está no cumprimento do TAE.
+
+### Persona 02 - Jackson Silva
+
+<div align="center">
+
+<sub>Figura 02 - Persona 02</sub>
+
+![Persona 02](./assets/personaGasista.png)
+
+<sup>Fonte: Material produzido pelo Grupo 3 (2025)</sup>
+
+</div>
+
+### Metas:
+- Se casar com a noiva;
+- Aumentar seu investimento financeiro pessoal;
+- Ter filhos;
+- Assistir no estádio a final do campeonato brasileiro de futebol;
+
+
+### Dores:
+- O trânsito é algo que lhe estressa;
+- Falta de conexão com Wi-fi e lentidão dos aplicativos é um problema pra ele;
+- Tem dificuldade em utilizar o celular;
+
+### Necessidades:
+- Chegar no local indicado no tempo previsto;
+- Resolver o problema dentro do prazo;
+- Se deslocar com segurança até o destino correto;
+- Ficar atento às demandas do aplicativo;
+- Atualizar o status do atendimento;
+- Reduzir erros no trabalho;
+
+### Como a solução afeta a persona / Conclusão:
+
+Desenvolver a documentação da persona Jackson Silva é importate para compreender melhor quem será diretamente impactado pela nossa solução. Isso nos auxilia a direcionar esforços para atender suas necessidades específicas e resolver suas dores de maneira eficiente.
+Por meio desta persona, entendemos que Jackson valoriza agilidade e eficiência no trabalho, mas enfrenta desafios, como o estresse causado pelo trânsito e dificuldade no uso de aplicativos devido à conexão lenta. A solução impacta sua rotina ao aproximá-lo dos locais de atendimento, garantindo menos tempo de deslocamento, redução do estresse e maior segurança no trânsito, além de contribuir para a melhoria geral de sua qualidade de vida.
+Com essa documentação, asseguramos um foco mais claro nos aspectos que realmente fazem a diferença para Jackson e, consequentemente, para o sucesso do projeto como um todo.
 
 <br><br>
 
