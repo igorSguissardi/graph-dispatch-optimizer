@@ -71,7 +71,7 @@
 * **Poder de Barganha dos Clientes**:
 
 <div align="justify">
-&nbsp;&nbsp;&nbsp;&nbsp;Como a Comgás atende uma grande base diversificada de clientes, não podemos classificar seu poder de negociação por inteiro, por exemplo, para clientes residenciais e pequenos comerciantes o poder de barganha é baixo, pois a oferta de gás natural canalizado é limitada a áreas específicas e não há muitos substitutos viáveis para substituir essa fonte de energia no dia a dia, principalmente para cozinhar ou aquecer ambientes. Por outro lado, no caso dos clientes industriais o poder de barganha é maior, pois consomem altos volumes de gás natural e portanto podem negociar melhores preços ou até mesmo buscar alternativas.
+&nbsp;&nbsp;&nbsp;&nbsp;Como a Comgás atende uma grande base diversificada de clientes, não podemos classificar seu poder de negociação por inteiro, por exemplo, para clientes residenciais e pequenos comerciantes o poder de barganha é baixo, pois a oferta de gás natural canalizado é limitada a áreas específicas e não há muitos substitutos viáveis para substituir essa fonte de energia no dia a dia, principalmente para cozinhar ou aquecer ambientes. Até mesmo no caso dos clientes industriais, que contam com um alto consumo energético, o poder de barganha é baixo pois os valores para o gás entubado são regulados pela ARSESP
 </div>
 <br>
 
@@ -188,5 +188,7 @@
 </div>
 
 ## <a name="cref"></a> Referências
-
+ARSESP. Lei de Distribuição de Gás Canalizado - LDL 16.132/2024. Disponível em: https://www.arsesp.sp.gov.br/LegislacaoArquivos/ldl16132024.pdf. Acesso em: 6 fev. 2025.
+<br>
+MORAES, M. G. et al. Análise da indústria petroquímica brasileira utilizando o modelo das cinco forças de Porter. Revista Eletrônica Produção & Engenharia, v. 9, n. 1, p. 712-727, jan./jun. 2019. Disponível em: https://periodicos.ufjf.br/index.php/producaoeengenharia/article/download/28754/19659/112510. Acesso em: 6 fev. 2025.
 
