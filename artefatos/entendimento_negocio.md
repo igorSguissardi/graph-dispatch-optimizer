@@ -159,7 +159,6 @@
 
 </div>
 
-
 #### Perfil do Cliente
 
 ##### Trabalhos dos Clientes
@@ -168,30 +167,31 @@
 - Monitorar em tempo real as equipes e chamados.
 
 ##### Dores dos Clientes
-- Processo manual pode gerar erros na tomada de decisão.
-- Possibilidade de multas e impacto na reputação.
 - Possibilidade de acidentes devido à periculosidade do produto.
+- Possibilidade de multas e impacto na reputação.
+- Tomada de decisão centrada apenas na experiência do gestor.
 
 ##### Ganhos dos Clientes
 - Redução de tempo de deslocamento dos gasistas e maior pontualidade nos atendimentos.
-- Gestão/logística mais eficiente.
+- Decisões embasadas e lógicas.
 - Diminuição de possíveis multas.
-- Automatização de processos feitos manualmente.
+- Automatização de processos.
 
 #### Proposta de Valor
 
 ##### Criadores de Ganhos
 - Distribuição eficiente de gasistas, otimizando o tempo de atendimento.
-- Automação da distribuição de gasistas dentre as áreas de atuação da empresa.
+- Decisões baseadas em dados.
+- Automação da distribuição de gasistas dentre os chamados emergenciais da empresa.
 
 ##### Analgésicos
 - Automatiza um processo feito de forma manual.
-- Melhora a alocação das “home bases” dos gasistas.
+- Tomada de decisão baseada em dados.
 - Aumenta a eficiência dos atendimentos.
 
 #### Produtos & Serviços
-- Algoritmo de alocação otimizada das “home bases” dos gasistas.
-- Interface-teste para visualização do produto produzido.
+- **Algoritmo de designação de gasistas em chamados**: Ferramenta que realiza a distribuição automática e otimizada dos gasistas para os chamados.
+- **Interface-teste para visualização do produto produzido**: Plataforma simples para acompanhar visualmente os resultados e otimizações realizadas pelo sistema.
 
 ### Conclusão
 
