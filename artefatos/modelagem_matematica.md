@@ -2,10 +2,16 @@
 
 ## 1. Modelagem do Problema
 
-### a) Contexto do Problema (Peso 1)
-- Qual o contexto do problema de otimização a ser modelado no âmbito do projeto?
+### a) Contexto do Problema
+&nbsp;&nbsp;&nbsp;&nbsp;O problema está relacionado à distribuição eficiente de gasistas nos atendimentos abertos por clientes da empresa Comgás. A empresa secciona as cidades em zonas para distribuir os gasistas de maneira eficiente, garantindo a redução do tempo de atendimento. Atualmente, graças à regulamentação, eles precisam cumprir com o TAE (Tempo de Atendimento à Emergência) de uma hora para vazamentos e quatro horas para falta de gás. A Comgás conta com quase cem municípios e mais de duzentos e cinquenta gasistas.
 
-### b) Dados Disponíveis e Relevantes (Peso 1)
+Podemos ainda dividir nossa solução de duas maneiras:
+1) Alocar dinamicamentos os gasistas nos atendimentos (Modelo escolhido inicialmente)
+2) Alocar as home bases doas gasistas de maneira a maximizar a eficiência.
+
+A solução abordada pelo parceiro se relaciona principalmente com o método [1 )].
+
+### b) Dados Disponíveis e Relevantes
 
 &emsp;Para desenvolver a nossa modelagem matemática, é fundamental identificar e utilizar os dados mais relevantes que foram disponibilizados pelo parceiro. Como a escolha das variáveis de entrada impacta diretamente a qualidade da solução obtida, é preciso que esses dados estejam relacionados com fatores que influenciam a otimização do processo de alocação de gasistas. Dito isso, segue uma tabela com os tipos de dados que foram disponibilizados pela Comgás e que têm relevância no processo de alocação de gasistas, junto com suas respectivas explicações.
 
@@ -21,16 +27,16 @@
 
 
 
-### c) Objetivo da Modelagem Matemática (Peso 1)
+### c) Objetivo da Modelagem Matemática
 - Qual o objetivo da modelagem matemática em termos de representação e solução do problema proposto?
 - O objetivo aqui está relacionado à modelagem matemática, como otimizar processos ou prever um comportamento.
 
-### d) Tomada de Decisão e Variáveis do Modelo (Peso 2)
+### d) Tomada de Decisão e Variáveis do Modelo
 - Qual a tomada de decisão do problema proposto?
 - Quais são as variáveis de decisão no modelo proposto?
 - Como essas variáveis influenciam a solução otimizada?
 
-### e) Limitação do Problema (Peso 2)
+### e) Limitação do Problema
 - Descreva pelo menos uma limitação do problema que impacte a modelagem matemática.
 - Exemplos: restrições de dados, cálculos ou implementações.
 
@@ -38,10 +44,10 @@
 
 ## 2. Representação do Problema em um Grafo
 
-### a) Representação Visual do Grafo (Peso 2)
+### a) Representação Visual do Grafo
 - Representação dos nós, arestas e pesos (se existirem).
 - Relação dos elementos com o problema modelado.
 
-### b) Indicação de uma Solução Viável (Peso 1)
+### b) Indicação de uma Solução Viável
 - Apresentação de um caminho, alocação ou fluxo factível dentro do grafo.
 - Justificativa para a viabilidade da solução escolhida.
