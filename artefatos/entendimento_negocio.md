@@ -142,25 +142,56 @@
 
 # <a name="c4"></a> 4. Value Proposition Canvas
 
-<div align="justify">
-
-
-</div>
+### Introdução
+&emsp;Em *Value Proposition Design: How to Create Products and Services Customers Want*, Osterwalder, Pigneur, Bernarda e Smith (2014) definiram o Canvas Proposta de Valor como uma ferramenta que tem como objetivo auxiliar o desenvolvimento de projetos mais alinhados com as necessidades dos seus clientes. Assim, ao mapear os possíveis ganhos, dores e trabalhos feitos atualmente pelos usuários do produto a ser desenvolvido, podemos entender quais seriam os elementos do produto que iriam produzir os ganhos e sanar as dores previstas dos clientes. A utilização dessa ferramenta nos auxiliará a entender melhor quais são as demandas dos nossos parceiros (Comgás) e desenvolver um produto que possa atendê-las.
 
 <div align="center">
 
 <sub>Figura 3 - Value Proposition Canvas</sub>
 
-![Value Proposition Canvas](./assets/)
+![Value Proposition Canvas](assets/CanvaPropostaDeValorM5.png)
 
 <sup>Fonte: Material produzido pelo Grupo 3 (2025)</sup>
 
 </div>
 
-<div align="justify">
+#### Perfil do Cliente
 
+##### Trabalhos dos Clientes
+- Garantir a alocação otimizada dos gasistas.
+- Cumprir os tempos de atendimento estabelecidos.
+- Monitorar em tempo real as equipes e chamados.
 
-</div>
+##### Dores dos Clientes
+- Possibilidade de acidentes devido à periculosidade do produto.
+- Possibilidade de multas e impacto na reputação.
+- Tomada de decisão centrada apenas na experiência do gestor.
+
+##### Ganhos dos Clientes
+- Redução de tempo de deslocamento dos gasistas e maior pontualidade nos atendimentos.
+- Decisões embasadas e lógicas.
+- Diminuição de possíveis multas.
+- Automatização de processos.
+
+#### Proposta de Valor
+
+##### Criadores de Ganhos
+- Distribuição eficiente de gasistas, otimizando o tempo de atendimento.
+- Decisões baseadas em dados.
+- Automação da distribuição de gasistas dentre os chamados emergenciais da empresa.
+
+##### Analgésicos
+- Automatiza um processo feito de forma manual.
+- Tomada de decisão baseada em dados.
+- Aumenta a eficiência dos atendimentos.
+
+#### Produtos & Serviços
+- **Algoritmo de designação de gasistas em chamados**: Ferramenta que realiza a distribuição automática e otimizada dos gasistas para os chamados.
+- **Interface-teste para visualização do produto produzido**: Plataforma simples para acompanhar visualmente os resultados e otimizações realizadas pelo sistema.
+
+### Conclusão
+
+&emsp;Por fim, a utilização do Canva Proposta de Valor como ferramenta para o desenvolvimento do projeto, auxilia nosso grupo a entender quais são as necessidades e desejos dos nossos parceiros, algo essencial para que possamos desenvolver um produto que esteja alinhado com suas expectativas. Um exemplo disso foi o reconhecimento de que a redução de riscos e automação de processos são elementos com uma grande percepção de valor por parte do cliente, e que obrigatoriamente devem estar implementados na solução. Além disso, o uso dessa ferramente nos ajuda a definir com mais propriedade o escopo do projeto, um exemplo foi o entendimento do grupo de que o seu principal objetivo era garantir maior pontualidade nos atendimentos.
 
 # <a name="c5"></a> 5. Matriz de Risco
 
@@ -261,4 +292,6 @@ A Matriz de Risco identificou ameaças e oportunidades, permitindo que o grupo p
 ARSESP. Lei de Distribuição de Gás Canalizado - LDL 16.132/2024. Disponível em: https://www.arsesp.sp.gov.br/LegislacaoArquivos/ldl16132024.pdf. Acesso em: 6 fev. 2025.
 <br>
 MORAES, M. G. et al. Análise da indústria petroquímica brasileira utilizando o modelo das cinco forças de Porter. Revista Eletrônica Produção & Engenharia, v. 9, n. 1, p. 712-727, jan./jun. 2019. Disponível em: https://periodicos.ufjf.br/index.php/producaoeengenharia/article/download/28754/19659/112510. Acesso em: 6 fev. 2025.
+<br>
+Value Proposition Canvas (4): OSTERWALDER, A.; PIGNEUR, Y.; BERNARDA, G.; SMITH, A. Value Proposition Design: How to Create Products and Services Customers Want. Hoboken, NJ: John Wiley & Sons, 2014.
 
