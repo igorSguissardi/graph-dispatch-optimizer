@@ -195,8 +195,7 @@
 
 ### Conclusão
 
-&emsp;Por fim, a utilização do Canva Proposta de Valor como ferramenta para o desenvolvimento do projeto, auxilia nosso grupo a entender quais são as necessidades e desejos dos nossos parceiros, algo essencial para que possamos desenvolver um produto que esteja alinhado com suas expectativas.
-
+&emsp;Por fim, a utilização do Canva Proposta de Valor como ferramenta para o desenvolvimento do projeto, auxilia nosso grupo a entender quais são as necessidades e desejos dos nossos parceiros, algo essencial para que possamos desenvolver um produto que esteja alinhado com suas expectativas. Um exemplo disso foi o reconhecimento de que a redução de riscos e automação de processos são elementos com uma grande percepção de valor por parte do cliente, e que obrigatoriamente devem estar implementados na solução. Além disso, o uso dessa ferramente nos ajuda a definir com mais propriedade o escopo do projeto, um exemplo foi o entendimento do grupo de que o seu principal objetivo era garantir maior pontualidade nos atendimentos.
 
 ## <a name="c5"></a> 5. Matriz de Risco
 
