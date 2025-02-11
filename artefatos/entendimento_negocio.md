@@ -166,10 +166,32 @@ O desenvolvimento de um modelo de otimização baseado na Teoria dos Grafos para
 
 ### d) Quais os benefícios trazidos pela solução proposta?
 
+- Maior eficiência operacional – Redução no tempo médio de deslocamento.
+
+- Diminuição do risco de penalidades – Melhor cumprimento dos prazos regulatórios.
+
+- Aumento da produtividade – Melhor distribuição dos chamados entre as equipes.
+
+- Melhora na satisfação dos clientes – Atendimento mais ágil e eficaz.
+
+- Maior segurança e precisão – Redução de falhas humanas na alocação das equipes.
+
 
 ### e) Qual será o critério de sucesso e qual medida será utilizada para o avaliar?
 
+O sucesso do modelo será avaliado com base nas seguintes métricas:
 
+1. Taxa de cumprimento do TAE = (Chamados atendidos no prazo / Total de chamados) * 100
+
+    - Meta: Maximizar essa taxa (idealmente 100%).
+
+2. Tempo médio de deslocamento antes e depois da implementação.
+
+    - Meta: Reduzir significativamente em comparação ao modelo atual.
+
+3. Redução no valor total das multas devido ao não cumprimento dos prazos.
+
+    - Meta: Minimizar esse custo ao máximo.
 
 
 </div>
