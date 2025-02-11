@@ -11,26 +11,53 @@
 ## <a name="c1"></a>1. Personas
 
 <div align="justify">
+&nbsp;&nbsp;&nbsp;&nbsp;Essa seção tem como objetivo descrever as personas utilizadas no desenvolvimento do projeto. O conceito de personas é importante, pois nos ajuda a compreender o usuário que vamos atender, suas dores e como melhor suportá-lo. A partir disso, podemos criar soluções que atendam às necessidades do usuário, tornando a experiência mais agradável e eficiente.
+
+<br><br>
+
+> &nbsp;&nbsp;&nbsp;&nbsp;Persona é a representação fictícia do seu cliente ideal. Ela é baseada em dados reais sobre comportamento e características demográficas dos seus clientes. Apresenta, também, uma criação de suas histórias pessoais, motivações, objetivos, desafios e preocupações.
+&nbsp;&nbsp;&nbsp;&nbsp;Uma boa definição de persona passa justamente pelo contato com o seu público-alvo. Assim, em uma rápida análise, você pode identificar características comuns entre os potenciais compradores.
 
 
-
+[Persona: o que é e como criar uma para a sua empresa. Disponível em: https://www.rdstation.com/blog/marketing/persona-o-que-e/.](https://www.rdstation.com/blog/marketing/persona-o-que-e/)
 </div>
 
+<br><br>
+
+### Persona 01 - Sandro Macedo dos Santos
 <div align="center">
 
 <sub>Figura 01 - Persona 01</sub>
 
-![Persona 01](./assets/)
+![Persona 01](./assets/persona_gestor.png)
 
 <sup>Fonte: Material produzido pelo Grupo 3 (2025)</sup>
 
 </div>
 
-<div align="justify">
+### Metas:
+- Ter filhos
+- Melhorar a satisfação de seus clientes
+- Garantir a segurança de seus colaboradores
+- Conseguir uma promoção
+- Manter a empresa em que trabalha nos rankings de qualidade
 
+### Dores:
+- Cansaço com a alocação manual de gasistas.
+- Dificuldade em reduzir o tempo de atendimento (TAE).
+- Ferramenta atual insuficiente para as necessidades.
+- Erros de alocação que aumentam o TAE.
 
+### Necessidades:
+- Garantir atendimentos seguros e dentro do prazo regulatório.
+- Alocar gasistas dinamicamente.
+- Distribuir gasistas por região.
+- Reduzir o tempo médio de atendimento em emergências.
 
-</div>
+### Como a solução afeta a persona / Conclusão:
+&nbsp;&nbsp;&nbsp;&nbsp;A solução entregará mais agilidade para o dia a dia do Sandro dado que ele não precisará mais prestar constantemente atenção nas localizações e chamados de seus gasistas. Além disso, o uso de um algoritmo reduz o risco de que haja erros humanos que afetem o SLA de atendimento da empresa. O projeto resolve a principal dor de sandro que está no cumprimento do TEA.
+
+<br><br>
 
 ## <a name="c2"></a>User Stories
 
