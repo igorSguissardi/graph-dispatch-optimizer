@@ -130,7 +130,45 @@
 
 # <a name="c3"></a> 3. Descrição da Solução a ser Desenvolvida
 
+A Comgás enfrenta desafios operacionais na alocação de suas equipes de emergência devido à grande extensão de sua rede de distribuição de gás. A necessidade de atender chamados dentro dos prazos regulatórios da ARSESP exige uma logística eficiente, pois atrasos podem resultar em penalidades. Atualmente, a distribuição das equipes depende fortemente da inteligência humana, o que limita a escalabilidade e a otimização do processo.
+
+Diante desse cenário, este projeto propõe o desenvolvimento de um modelo de otimização baseado na Teoria dos Grafos para distribuir as equipes de emergência de maneira mais eficiente. O objetivo é reduzir o tempo total de deslocamento, melhorar a alocação dos recursos disponíveis e minimizar riscos operacionais. Com a automação da roteirização, espera-se ganhos em produtividade, satisfação do cliente e redução de custos associados a multas por atrasos.
+
+A seguir, serão apresentados o problema identificado, a solução proposta, sua aplicação prática, os benefícios esperados e os critérios para avaliar seu sucesso.
+
+
 <div align="justify">
+
+### a) Qual é o problema a ser resolvido?
+
+A Comgás enfrenta dificuldades para gerenciar a alocação de suas equipes de emergência devido à grande extensão territorial. A roteirização atual depende fortemente da inteligência humana, o que reduz a escalabilidade e a eficiência operacional. O principal desafio é garantir que os técnicos cheguem ao local da ocorrência dentro do Tempo de Atendimento à Emergência (TAE) regulado pela ARSESP:
+
+- 1 hora para vazamentos
+- 4 horas para falta de gás
+
+O não cumprimento desses prazos pode gerar penalidades de até R$ 50.000,00 por município ao final de cada mês.
+
+### b) Qual a solução proposta?
+
+O desenvolvimento de um modelo de otimização baseado na Teoria dos Grafos para distribuir as equipes de emergência de forma eficiente. O modelo:
+
+- Minimiza o tempo total de deslocamento das equipes.
+- Considera a localização geográfica das bases operacionais e dos chamados.
+- Automatiza a alocação das equipes, reduzindo a dependência de decisões manuais.
+
+
+### c) Como a solução proposta deverá ser utilizada?
+
+- Para os gasistas: Um sistema intuitivo exibirá as ordens de serviço, detalhando o risco envolvido. O gasista poderá acompanhar o deslocamento até o local da emergência e receber chamadas adicionais caso já esteja em rota para um endereço próximo.
+
+- Para os gestores: Um painel permitirá visualizar chamados em tempo real, ordens de serviço, equipes e tempos de atendimento.
+
+
+### d) Quais os benefícios trazidos pela solução proposta?
+
+
+### e) Qual será o critério de sucesso e qual medida será utilizada para o avaliar?
+
 
 
 
