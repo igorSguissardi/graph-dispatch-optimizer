@@ -27,7 +27,7 @@
 ### Persona 01 - Sandro Macedo dos Santos
 <div align="center">
 
-<sub>Figura 01 - Persona 01</sub>
+<sub>Figura XX - Persona 01</sub>
 
 ![Persona 01](./assets/persona_gestor.png)
 
@@ -99,16 +99,35 @@ Com essa documentação, asseguramos um foco mais claro nos aspectos que realmen
 
 ## <a name="c2"></a>User Stories
 
+### Introdução
+
+As User Stories são uma ferramenta útil no desenvolvimento ágil, pois traduzem as necessidades reais dos usuários em requisitos funcionais claros e de fácil compreensão para todas as partes envolvidas no projeto. Eles fornecem uma maneira simples e eficaz de capturar o que o usuário deseja alcançar, permitindo que as equipes de desenvolvimento e negócios alinhem suas expectativas e trabalhem de forma colaborativa para atender às demandas do cliente.
+
+Além disso, as User Stories facilitam a priorização de funcionalidades, garantindo que os itens mais valiosos e relevantes sejam entregues primeiro. Elas ajudam a manter o foco no valor gerado para o usuário, promovendo uma abordagem iterativa e incremental na entrega de software. Para saber mais sobre a criação e utilização de User Stories, recomendo visitar este site: 
+
+[Atlassin: Histórias de usuários com exemplos e um template.](https://www.atlassian.com/br/agile/project-management/user-stories)
+ .
+<div align='center'>
+
+<sub>Quadro XX - User Stories</sub>
+
 <div align="justify">
+
+
+>User Stories relacionadas ao Gasista: 
+>- Eu como gasista de emergência, quero ser requisitado para ir até uma chamada que eu consiga chegar antes do Tempo de Atendimento de Emergência (TAE) se esgotar, para que eu atenda o chamado de foma segura;
+>-  Eu como gasista de emergência, quero ser designado a chamados na minha própria zona de atendimento, para que eu não tenha que ficar me deslocando por muito tempo até o local de atendimento;
+
+>User Stories relacionadas ao Gestor: 
+>- Eu como gestor, quero ter mais acesso a dados sobre qual gasista vai ser enviado pra qual local de ocorrência, para que eu consiga tomar decisões mais certeiras de como vou deslocar as 'home bases' estrategicamente.
+>- Eu como gestor, quero que as alocações dos gasista seja executadas rapidamente, para não perder tempo no momento que a escolha da alocação é feita. 
+>- eu como gestor, quero que o gasista que está melhor posicionado seja designado até a chamada, para que o gasista consiga se deslocar até o local de atendimento não ultrapassando o Tempo de Atendimento de Emergência (TAE).
+>- Eu como gestor, quero que as alocações dos gasistas sejam feitas automaticamente, para que essa tarefa fique menos propensa a erros humanos e eu consiga alocar meus esforços em outras tarefas.
+&nbsp;&nbsp;&nbsp;&nbsp;
 
 
 
 </div>
-
-<div align='center'>
-
-<sub>Quadro 01 - User Stories</sub>
-
 
 
 <sup>Fonte: Material produzido pelo Grupo 3 (2025)</sup>
