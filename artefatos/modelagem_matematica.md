@@ -57,10 +57,7 @@ $$
 ---
 
 #### Como essas variáveis influenciam a solução otimizada?
-- As variáveis $\(x_{ij}\)$ **definem a alocação de recursos**: elas indicam exatamente qual equipe atende cada ocorrência.
-- Com esses valores, o modelo pode **calcular indicadores** como o tempo total de deslocamento, verificação de atendimento dentro do prazo, uso de equipes, entre outros.
-- O processo de otimização (por exemplo, **minimizar o tempo total de atendimento**) ajusta os valores de $\(x_{ij}\)$ de forma que cada chamado seja atendido no menor tempo possível, dentro das janelas estipuladas e de forma eficiente.  
-
+As variáveis $\(x_{ij}\)$ definem a alocação de recursos, indicando exatamente qual equipe atende cada ocorrência. A partir desses valores, o modelo consegue calcular indicadores como o tempo total de deslocamento, a verificação do atendimento dentro do prazo e o uso de equipes, entre outros. Dessa forma, o processo de otimização (por exemplo, minimizar o tempo total de atendimento) ajusta os valores de $\(x_{ij}\)$   de modo  em que cada chamado seja atendido no menor tempo possível, estando dentro do limite de tempo esperado e garantindo maior eficiência operacional.
 
 
 ### e) Limitação do Problema
