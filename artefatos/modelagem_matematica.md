@@ -64,9 +64,56 @@ $Z = \text{Coeficiente de zona que vai de 1 a 3 sendo 1 = mesma zona; 2 = zona d
 - Quais são as variáveis de decisão no modelo proposto?
 - Como essas variáveis influenciam a solução otimizada?
 
-### e) Limitação do Problema
-- Descreva pelo menos uma limitação do problema que impacte a modelagem matemática.
-- Exemplos: restrições de dados, cálculos ou implementações.
+### e) Limitação do Problema 
+
+No contexto de grafos, as restrições de um problema podem ser tratadas como restrições de conectividade, alocação de recursos ou otimização de caminhos. Em um problema de atendimento de emergência, onde o objetivo é minimizar o tempo de atendimento e garantir uma alocação eficiente dos profissionais (gasistas), as limitações podem ser representadas em termos de fluxo, caminhos mínimos e restrições de capacidade.
+
+### 1. Somente um gasista por chamado e um chamado por gasista (Restrição de capacidade)
+
+Seja $G = (V, E)$ um grafo dirigido onde:
+- $V$ é o conjunto de vértices (nós), representando as localizações do sistema, como pontos de emergência ou as áreas onde os gasistas podem ser alocados.
+- $E$ é o conjunto de arestas (conexões), representando os caminhos entre as localizações, com custos associados ao tempo de deslocamento.
+
+A restrição de capacidade garante que cada chamado seja atendido por exatamente um gasista e que cada gasista seja alocado a no máximo um chamado.
+
+Para representar essa restrição, definimos $C$ como o conjunto de chamados e $G$ como o conjunto de gasistas. Também definimos $X_{ij}$ como uma variável binária que indica se o gasista $i$ percorre a aresta $(i, j)$.
+
+A restrição de que cada chamado deve ser atendido exatamente uma vez pode ser expressa como:
+
+$$
+\sum_{j \in C} X_{ij} = 1, \quad \forall i \in G
+$$
+
+Isso garante que, para cada chamado $v \in C$, exatamente um gasista seja alocado.
+
+Além disso, para garantir que um gasista atenda no máximo um chamado, adicionamos a seguinte restrição:
+
+$$
+\sum_{i \in G} X_{ij} \leq 1, \quad \forall j \in C
+$$
+
+Isso impede que um mesmo gasista seja alocado a mais de um chamado ao mesmo tempo.
+
+### 2. Restrições nos pesos da função objetiva
+
+Baseado em:
+ $$ \alpha_{ij} = \frac{d.Z}{G} $$
+
+Onde:
+
+- $d = \text{Distancia entre o gasista e o atendimento em metros} $.
+- $G = \text{ Coeficiente de gravidade} $
+- $Z = \text{ Coeficiente de zona}$
+
+A restrição que cada variavel deve seguir são:
+ - $d >= 0$
+ - $ G \in \mathbb{N}\, |\, 1 \le  G \le 3$
+ - $ Z \in \mathbb{N}\, |\, 1 \le  Z \le 3$
+
+
+#### Conclusão
+A primeira limitação (um gasista por chamado) pode ser tratada como uma restrição de capacidade no grafo, enquanto a segunda restringe os pesos da função objetiva.
+
 
 ---
 
