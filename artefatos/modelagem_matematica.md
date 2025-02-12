@@ -32,9 +32,35 @@ A solução abordada pelo parceiro se relaciona principalmente com o método [1 
 - O objetivo aqui está relacionado à modelagem matemática, como otimizar processos ou prever um comportamento.
 
 ### d) Tomada de Decisão e Variáveis do Modelo
-- Qual a tomada de decisão do problema proposto?
-- Quais são as variáveis de decisão no modelo proposto?
-- Como essas variáveis influenciam a solução otimizada?
+
+
+#### Qual a tomada de decisão do problema proposto?
+A principal decisão é **escolher qual equipe de emergência (ou gasista)** deve atender **cada chamado**. Em outras palavras, para cada ocorrência registrada, o modelo decide a alocação ideal de equipe, buscando atender as janelas definidas (1 hora para vazamentos e 4 horas para falta de gás) e otimizar o tempo de resposta.
+
+---
+
+#### Quais são as variáveis de decisão no modelo proposto?
+Para representar matematicamente essa alocação, podemos definir **variáveis binárias**:
+
+\[
+x_{ij} =
+\begin{cases}
+1, & \text{se a equipe } i \text{ for designada para atender o chamado } j \\
+0, & \text{caso contrário}
+\end{cases}
+\]
+
+- **i**: índice que representa a equipe (ou gasista).
+- **j**: índice que representa o chamado (ocorrência).
+
+---
+
+#### Como essas variáveis influenciam a solução otimizada?
+- As variáveis \(x_{ij}\) **definem a alocação de recursos**: elas indicam exatamente qual equipe atende cada ocorrência.
+- Com esses valores, o modelo pode **calcular indicadores** como o tempo total de deslocamento, verificação de atendimento dentro do prazo, uso de equipes, entre outros.
+- O processo de otimização (por exemplo, **minimizar o tempo total de atendimento**) ajusta os valores de \(x_{ij}\) de forma que cada chamado seja atendido no menor tempo possível, dentro das janelas estipuladas e de forma eficiente.  
+
+
 
 ### e) Limitação do Problema
 - Descreva pelo menos uma limitação do problema que impacte a modelagem matemática.
