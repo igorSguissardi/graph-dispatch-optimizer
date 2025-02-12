@@ -49,5 +49,9 @@ A solução abordada pelo parceiro se relaciona principalmente com o método [1 
 - Relação dos elementos com o problema modelado.
 
 ### b) Indicação de uma Solução Viável
-- Apresentação de um caminho, alocação ou fluxo factível dentro do grafo.
-- Justificativa para a viabilidade da solução escolhida.
+
+&emsp;Nesse projeto, a necessidade de definir uma alocação de gasistas entre diversas chamadas de emergências diferentes, analisando as informações disponíveis em grafos, nos fez optar pelo desenvolvimento de um algoritimo de designação.
+
+&emsp;O algoritmo de designação é uma técnica que busca a melhor correspondência entre dois conjuntos, no nosso contexto, definindo qual gasista deve ficar reponsável pelo atendimento das emergências. Este algoritmo permite determinar, a alocação ótima que atende às restrições e objetivos estabelecidos. Uma dessas restrições, por exemplo, seria o tempo mínimo necessário para chegar a um atendimento, e a somatórias dos fatores (dados) de um gasista com um chamado não poderiam exedê-la, e caso o fizessem ele não seria designado para atende-lo.
+
+&emsp;Para a tomada de decisão, serão utilizados diversos dados relacionados ao gasista e o chamado de emergência como: gravidade, tempo, categorias, entre outros. Dessa forma, as decisões de alocação não são feitas de forma arbitrária, mas sim através de um processo que busca sempre a eficiência máxima, cumprindo sempre as restrições definidas previamente.
