@@ -36,45 +36,55 @@ A solução abordada pelo parceiro se relaciona principalmente com o método [1 
 - Quais são as variáveis de decisão no modelo proposto?
 - Como essas variáveis influenciam a solução otimizada?
 
-### e) Limitação do Problema (Peso 2)
+### e) Limitação do Problema 
 
 No contexto de grafos, as restrições de um problema podem ser tratadas como restrições de conectividade, alocação de recursos ou otimização de caminhos. Em um problema de atendimento de emergência, onde o objetivo é minimizar o tempo de atendimento e garantir uma alocação eficiente dos profissionais (gasistas), as limitações podem ser representadas em termos de fluxo, caminhos mínimos e restrições de capacidade.
 
-#### 1. Somente um gasista por chamado (Restrição de capacidade)
+### 1. Somente um gasista por chamado e um chamado por gasista (Restrição de capacidade)
 
-Seja  G = (V, E)  um grafo dirigido onde:
-- V  é o conjunto de vértices (nós), representando as localizações do sistema, como pontos de emergência ou as áreas onde os gasistas podem ser alocados.
-- E  é o conjunto de arestas (conexões), representando os caminhos entre as localizações, com custos associados ao tempo de deslocamento.
+Seja $G = (V, E)$ um grafo dirigido onde:
+- $V$ é o conjunto de vértices (nós), representando as localizações do sistema, como pontos de emergência ou as áreas onde os gasistas podem ser alocados.
+- $E$ é o conjunto de arestas (conexões), representando os caminhos entre as localizações, com custos associados ao tempo de deslocamento.
 
-A restrição de ter somente um gasista por chamado pode ser representada com um fluxo máximo  f no grafo, onde cada chamada é atendida por um único gasista. Em termos de fluxo, a restrição seria:
+A restrição de capacidade garante que cada chamado seja atendido por exatamente um gasista e que cada gasista seja alocado a no máximo um chamado.
 
-$$
-\sum_{e \in E} f(e) \leq 1
-$$
+Para representar essa restrição, definimos $C$ como o conjunto de chamados e $G$ como o conjunto de gasistas. Também definimos $X_{ij}$ como uma variável binária que indica se o gasista $i$ percorre a aresta $(i, j)$.
 
-onde f(e) é o fluxo em cada aresta e, representando a alocação do gasista em cada chamado. Esse fluxo deve ser no máximo 1 para garantir que apenas um gasista seja alocado por chamado.
-
-#### 2. Tempo de Atendimento à Emergência (TAE) médio abaixo de 1 hora (Restrição de otimização de caminho)
-
-A restrição do TAE médio ser abaixo de 1 hora pode ser modelada como uma otimização de caminho no grafo. Dado que o tempo de atendimento é uma função do tempo de deslocamento entre as localizações, a solução ideal seria encontrar o caminho mais curto entre as fontes (onde a emergência ocorre) e os destinos (onde o gasista está localizado), minimizando o tempo total.
-
-Definindo t(u, v) como o tempo de deslocamento entre os vértices u e v \), e d(u) como o tempo de atendimento para o vértice u \), a restrição do TAE pode ser modelada por:
+A restrição de que cada chamado deve ser atendido exatamente uma vez pode ser expressa como:
 
 $$
-\text{TAE média} = \frac{\sum_{u \in V} d(u)}{|V|}
+\sum_{j \in C} X_{ij} = 1, \quad \forall i \in G
 $$
 
-Onde d(u) é o tempo total de atendimento no vértice u \), que depende do tempo de deslocamento t(u, v) e do tempo de serviço. Para que o TAE médio seja inferior a 1 hora, deve-se garantir:
+Isso garante que, para cada chamado $v \in C$, exatamente um gasista seja alocado.
+
+Além disso, para garantir que um gasista atenda no máximo um chamado, adicionamos a seguinte restrição:
 
 $$
-\frac{\sum_{u \in V} d(u)}{|V|} < 1
+\sum_{i \in G} X_{ij} \leq 1, \quad \forall j \in C
 $$
 
-O objetivo é minimizar o tempo total d(u) através de um algoritmo de caminho mínimo (como o algoritmo de Dijkstra ou Bellman-Ford) para garantir que o tempo de deslocamento e o tempo de atendimento sejam reduzidos.
+Isso impede que um mesmo gasista seja alocado a mais de um chamado ao mesmo tempo.
+
+### 2. Restrições nos pesos da função objetiva
+
+Baseado em:
+ $$ \alpha_{ij} = \frac{d.Z}{G} $$
+
+Onde:
+
+- $d = \text{Distancia entre o gasista e o atendimento em metros} $.
+- $G = \text{ Coeficiente de gravidade} $
+- $Z = \text{ Coeficiente de zona}$
+
+A restrição que cada variavel deve seguir são:
+ - $d >= 0$
+ - $ G \in \mathbb{N}\, |\, 1 \le  G \le 3$
+ - $ Z \in \mathbb{N}\, |\, 1 \le  Z \le 3$
 
 
 #### Conclusão
-A primeira limitação (um gasista por chamado) pode ser tratada como uma restrição de capacidade no grafo, enquanto a segunda limitação (TAE abaixo de 1 hora) envolve a otimização de um caminho mínimo com custos associados ao tempo de deslocamento e tempo de serviço. Esse modelo matemático, com base em grafos, permite encontrar soluções que atendam tanto à alocação de recursos quanto à otimização do tempo de atendimento.
+A primeira limitação (um gasista por chamado) pode ser tratada como uma restrição de capacidade no grafo, enquanto a segunda restringe os pesos da função objetiva.
 
 
 ---
