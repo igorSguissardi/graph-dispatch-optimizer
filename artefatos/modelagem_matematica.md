@@ -42,13 +42,7 @@ A principal decisão é **escolher qual equipe de emergência (ou gasista)** dev
 #### Quais são as variáveis de decisão no modelo proposto?
 Para representar matematicamente essa alocação, podemos definir **variáveis binárias**:
 
-\[
-x_{ij} =
-\begin{cases}
-1, & \text{se a equipe } i \text{ for designada para atender o chamado } j \\
-0, & \text{caso contrário}
-\end{cases}
-\]
+![Equação x_{ij}](https://latex.codecogs.com/png.latex?\large%20x_{ij}=\begin{cases}1,&\text{se%20a%20equipe%20}i\text{for%20designada%20para%20atender%20o%20chamado%20}j\\0,&\text{caso%20contr%C3%A1rio}\end{cases})
 
 - **i**: índice que representa a equipe (ou gasista).
 - **j**: índice que representa o chamado (ocorrência).
