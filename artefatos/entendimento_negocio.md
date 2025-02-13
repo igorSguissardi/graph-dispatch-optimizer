@@ -166,7 +166,7 @@ O não cumprimento desses prazos pode gerar penalidades de até R$ 50.000,00 por
 
 ### d) Quais os benefícios trazidos pela solução proposta?
 
-&nbsp;&nbsp;&nbsp;&nbsp;Tendo em vista os desafios operacionais na alocação de suas equipes enfentrados pela Comgás, a solução tras os seguintes beneficios redução do tempo médio de deslocamento, a diminuição dos risco de penalidades pelo não cumprimento do prazo, a melhor distribuição das equipes e a diminuição de falhas humanas. Isso se da pela alocação de automatica de gasistas para chamados e novas "homebases".
+&nbsp;&nbsp;&nbsp;&nbsp;Tendo em vista os desafios operacionais na alocação de suas equipes enfrentados pela Comgás, a solução traz os seguintes benefícios: redução do tempo médio de deslocamento, diminuição dos riscos de penalidades pelo não cumprimento do prazo, melhor distribuição das equipes e redução de falhas humanas. Isso se dá pela alocação automática de gasistas para chamados e novas "homebases".
 
 
 ### e) Qual será o critério de sucesso e qual medida será utilizada para o avaliar?
