@@ -130,18 +130,18 @@
 
 # <a name="c3"></a> 3. Descrição da Solução a ser Desenvolvida
 
-A Comgás enfrenta desafios operacionais na alocação de suas equipes de emergência devido à grande extensão de sua rede de distribuição de gás. A necessidade de atender chamados dentro dos prazos regulatórios da ARSESP exige uma logística eficiente, pois atrasos podem resultar em penalidades. Atualmente, a distribuição das equipes depende fortemente da inteligência humana, o que limita a escalabilidade e a otimização do processo.
+&nbsp;&nbsp;&nbsp;&nbsp;A Comgás enfrenta desafios operacionais na alocação de suas equipes de emergência devido à grande extensão de sua rede de distribuição de gás. A necessidade de atender chamados dentro dos prazos regulatórios da ARSESP exige uma logística eficiente, pois atrasos podem resultar em penalidades. Atualmente, a distribuição das equipes depende fortemente da inteligência humana, o que limita a escalabilidade e a otimização do processo.
 
-Diante desse cenário, este projeto propõe o desenvolvimento de um modelo de otimização baseado na Teoria dos Grafos para distribuir as equipes de emergência de maneira mais eficiente. O objetivo é reduzir o tempo total de deslocamento, melhorar a alocação dos recursos disponíveis e minimizar riscos operacionais. Com a automação da roteirização, espera-se ganhos em produtividade, satisfação do cliente e redução de custos associados a multas por atrasos.
+&nbsp;&nbsp;&nbsp;&nbsp;Diante desse cenário, este projeto propõe o desenvolvimento de um modelo de otimização baseado na Teoria dos Grafos para distribuir as equipes de emergência de maneira mais eficiente. O objetivo é reduzir o tempo total de deslocamento, melhorando a alocação dos recursos disponíveis e minimizando riscos operacionais. Com a automação da roteirização, espera-se ganhos em produtividade, satisfação do cliente e redução de custos associados a multas por atrasos.
 
-A seguir, serão apresentados o problema identificado, a solução proposta, sua aplicação prática, os benefícios esperados e os critérios para avaliar seu sucesso.
+&nbsp;&nbsp;&nbsp;&nbsp;A seguir, serão apresentados o problema identificado, a solução proposta, sua aplicação prática, os benefícios esperados e os critérios para avaliar seu sucesso.
 
 
 <div align="justify">
 
 ### a) Qual é o problema a ser resolvido?
 
-A Comgás enfrenta dificuldades para gerenciar a alocação de suas equipes de emergência devido à grande extensão territorial. A roteirização atual depende fortemente da inteligência humana, o que reduz a escalabilidade e a eficiência operacional. O principal desafio é garantir que os técnicos cheguem ao local da ocorrência dentro do Tempo de Atendimento à Emergência (TAE) regulado pela ARSESP:
+&nbsp;&nbsp;&nbsp;&nbsp;A Comgás enfrenta dificuldades para gerenciar a alocação de suas equipes de emergência devido à grande extensão territorial. A roteirização atual depende fortemente da inteligência humana, o que reduz a escalabilidade e a eficiência operacional. O principal desafio é garantir que os técnicos cheguem ao local da ocorrência dentro do Tempo de Atendimento à Emergência (TAE) regulado pela ARSESP:
 
 - 1 hora para vazamentos
 - 4 horas para falta de gás
@@ -150,7 +150,7 @@ O não cumprimento desses prazos pode gerar penalidades de até R$ 50.000,00 por
 
 ### b) Qual a solução proposta?
 
-O desenvolvimento de um modelo de otimização baseado na Teoria dos Grafos para distribuir as equipes de emergência de forma eficiente. O modelo:
+&nbsp;&nbsp;&nbsp;&nbsp;O desenvolvimento de um modelo de otimização baseado na Teoria dos Grafos para distribuir as equipes de emergência de forma eficiente. Atualmente, o modelo:
 
 - Minimiza o tempo total de deslocamento das equipes.
 - Considera a localização geográfica das bases operacionais e dos chamados.
@@ -166,15 +166,7 @@ O desenvolvimento de um modelo de otimização baseado na Teoria dos Grafos para
 
 ### d) Quais os benefícios trazidos pela solução proposta?
 
-- Maior eficiência operacional – Redução no tempo médio de deslocamento.
-
-- Diminuição do risco de penalidades – Melhor cumprimento dos prazos regulatórios.
-
-- Aumento da produtividade – Melhor distribuição dos chamados entre as equipes.
-
-- Melhora na satisfação dos clientes – Atendimento mais ágil e eficaz.
-
-- Maior segurança e precisão – Redução de falhas humanas na alocação das equipes.
+&nbsp;&nbsp;&nbsp;&nbsp;Tendo em vista os desafios operacionais na alocação de suas equipes enfentrados pela Comgás, a solução tras os seguintes beneficios redução do tempo médio de deslocamento, a diminuição dos risco de penalidades pelo não cumprimento do prazo, a melhor distribuição das equipes e a diminuição de falhas humanas. Isso se da pela alocação de automatica de gasistas para chamados e novas "homebases".
 
 
 ### e) Qual será o critério de sucesso e qual medida será utilizada para o avaliar?
