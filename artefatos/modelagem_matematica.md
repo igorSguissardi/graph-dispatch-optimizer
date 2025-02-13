@@ -40,7 +40,7 @@ A principal decisão é **escolher qual equipe de emergência (ou gasista)** dev
 ---
 
 #### Quais são as variáveis de decisão no modelo proposto?
-Para representar matematicamente essa alocação, podemos definir **variáveis binárias**:
+Para representar matematicamente essa alocação, podemos definir **variáveis binárias**, que representam a decisão do algoritimo entre alocar, ou não, aquele gasista _i_ para aquela ocorrência _j_:
 
 $$
 x_{ij} =
@@ -57,7 +57,7 @@ $$
 ---
 
 #### Como essas variáveis influenciam a solução otimizada?
-As variáveis $\(x_{ij}\)$ definem a alocação de recursos, indicando exatamente qual equipe atende cada ocorrência. A partir desses valores, o modelo consegue calcular indicadores como o tempo total de deslocamento, a verificação do atendimento dentro do prazo e o uso de equipes, entre outros. Dessa forma, o processo de otimização (por exemplo, minimizar o tempo total de atendimento) ajusta os valores de $\(x_{ij}\)$   de modo  em que cada chamado seja atendido no menor tempo possível, estando dentro do limite de tempo esperado e garantindo maior eficiência operacional.
+As variáveis $x_{ij}$ definem a alocação de recursos, indicando exatamente qual equipe atende cada ocorrência. A partir desses valores, o modelo consegue calcular indicadores como o tempo total de deslocamento, a verificação do atendimento dentro do prazo e o uso de equipes, entre outros. Dessa forma, o processo de otimização (por exemplo, minimizar o tempo total de atendimento) ajusta os valores de $x_{ij}$ de modo em que cada chamado seja atendido no menor tempo possível, estando dentro do limite de tempo esperado e garantindo maior eficiência operacional.
 
 
 ### e) Limitação do Problema
