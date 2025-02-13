@@ -144,8 +144,39 @@ A restrição que cada variavel deve seguir são:
 ## 2. Representação do Problema em um Grafo
 
 ### a) Representação Visual do Grafo
-- Representação dos nós, arestas e pesos (se existirem).
-- Relação dos elementos com o problema modelado.
+
+&emsp;A representação visual do grafo é uma ferramenta importante para a compreensão do problema e para a visualização das relações entre os elementos. Através da representação visual, é possível identificar padrões, relações e características do problema que podem ser úteis para a resolução do mesmo.
+
+&emsp;A imagem abaixo (Figura 01) representa o grafo com o modelo dos dados de atendimento. Neste grafo, os nós vermelhos representam os gasistas, os nós azuis representam os atendimentos e os nós amarelos representam as zonas. As arestas representam as relações entre os nós, contendo os pesos que descrevem a relação entre os gasistas e os atendimentos, e entre os gasistas e as zonas.
+
+<div align="center">
+
+<sub>Figura 01 - Grafo com modelo dos dados de atendimento</sub>
+
+![Persona 01](./assets/first_model_comgas.png)
+
+<sup>Fonte: Material produzido pelo Grupo 3 (2025)</sup>
+
+</div>
+
+#### Descrição:
+- Nós vermelhos: Gasistas
+- Nós azuis: Atendimentos
+- Nós amarelos: Zonas
+- Arestas: Relação entre os nós contendo os pesos
+
+<hr>
+&emsp;A imagem abaixo (Figura 02) descreve brevemente como utilizamos os dados e os aplicamos a equação para encontrar os menores pesos. A relação entre os gasistas e os atendimentos é feita através de uma equação que leva em consideração a distância, a gravidade e a zona. A relação entre os gasistas e as zonas é feita através de uma equação que leva em consideração a distância e a zona.
+
+<div align="center">
+
+<sub>Figura 02 - Demonstração da equação</sub>
+
+![Persona 01](./assets/explicacao_modelo_comgas.png)
+
+<sup>Fonte: Material produzido pelo Grupo 3 (2025)</sup>
+
+</div>
 
 ### b) Indicação de uma Solução Viável
 
