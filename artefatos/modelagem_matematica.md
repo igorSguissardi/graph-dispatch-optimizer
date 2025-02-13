@@ -3,7 +3,7 @@
 ## 1. Modelagem do Problema
 
 ### a) Contexto do Problema
-&nbsp;&nbsp;&nbsp;&nbsp;O problema está relacionado à distribuição eficiente de gasistas nos chamados abertos por clientes da empresa Comgás. A empresa secciona as cidades em zonas para distribuir os gasistas de maneira eficiente, garantindo a redução do tempo de atendimento. Atualmente, graças à regulamentação, eles precisam cumprir com o TAE (Tempo de Atendimento à Emergência) de uma hora para vazamentos e quatro horas para falta de gás. A Comgás conta com quase cem municípios e mais de duzentos e cinquenta gasistas.
+&emsp;O problema está relacionado à distribuição eficiente de gasistas nos chamados abertos por clientes da empresa Comgás. A empresa secciona as cidades em zonas para distribuir os gasistas de maneira eficiente, garantindo a redução do tempo de atendimento. Atualmente, graças à regulamentação, eles precisam cumprir com o TAE (Tempo de Atendimento à Emergência) de uma hora para vazamentos e quatro horas para falta de gás. A Comgás conta com quase cem municípios e mais de duzentos e cinquenta gasistas.
 
 Podemos ainda dividir nossa solução de duas maneiras:
 1) Alocar dinamicamentos os gasistas nos atendimentos (Modelo escolhido inicialmente)
@@ -28,11 +28,11 @@ A solução abordada pelo parceiro se relaciona principalmente com o método [1 
 
 
 ### c) Objetivo da Modelagem Matemática
-&nbsp;&nbsp;&nbsp;&nbsp;Visando a alocação mais eficiente dos gasistas nos chamados em aberto utilizamos um modelo de designação/alocação que diz para quais chamados o gasista irá.
+&emsp;Visando a alocação mais eficiente dos gasistas nos chamados em aberto utilizamos um modelo de designação/alocação que diz para quais chamados o gasista irá.
 
-&nbsp;&nbsp;&nbsp;&nbsp;Em um modelo de designação nós temos uma variavel alvo que tem seu valor binário. Essa parte é melhor explicada e justificada na seção **1.d)**.
+&emsp;Em um modelo de designação nós temos uma variavel alvo que tem seu valor binário. Essa parte é melhor explicada e justificada na seção **1.d)**.
 
-&nbsp;&nbsp;&nbsp;&nbsp;A equação matemática que melhor se encaixa ao nosso problema utiliza de pesos que descrevem as relações entre os nós do nosso grafo. Basicamente definimos todos os gasistas e atendimentos como nós e esses por sua vez possuem relações com parametros. Esses parametros são os pesos que descrevem a relação entre os nós.
+&emsp;A equação matemática que melhor se encaixa ao nosso problema utiliza de pesos que descrevem as relações entre os nós do nosso grafo. Basicamente definimos todos os gasistas e atendimentos como nós e esses por sua vez possuem relações com parametros. Esses parametros são os pesos que descrevem a relação entre os nós.
 
 Baseado nos dados na seção **1.b)** podemos descrever a seguinte relação:
 
@@ -43,11 +43,11 @@ Onde:
 - $\alpha_{ij}$ é o peso da relação entre o gasista $i$ e o atendimento $j$
 - $X_{ij}$ é a variável de decisão binária que diz se o gasista $i$ vai ou não atender o chamado $j$
 
-&nbsp;&nbsp;&nbsp;&nbsp;A função objetivo é minimizar a soma dos pesos das relações entre os gasistas e os atendimentos. Isso é feito para que a alocação seja feita de maneira eficiente e que o gasista mais próximo do chamado seja alocado.
+&emsp;A função objetivo é minimizar a soma dos pesos das relações entre os gasistas e os atendimentos. Isso é feito para que a alocação seja feita de maneira eficiente e que o gasista mais próximo do chamado seja alocado.
 
-&nbsp;&nbsp;&nbsp;&nbsp;Para encontrar o melhor caso precisamos identificar as variáveis que serão utilizadas em $\alpha_{ij}$ e seus pesos. Podemos defini-los baseados nos dados disponibilizados pelo parceiro.
+&emsp;Para encontrar o melhor caso precisamos identificar as variáveis que serão utilizadas em $\alpha_{ij}$ e seus pesos. Podemos defini-los baseados nos dados disponibilizados pelo parceiro.
 
-&nbsp;&nbsp;&nbsp;&nbsp;Podemos definir $\alpha_{ij}$ e seus pesos da seguinte forma:
+&emsp;Podemos definir $\alpha_{ij}$ e seus pesos da seguinte forma:
 
 $$ \alpha_{ij} = \frac{d.Z}{G} $$
 
@@ -55,20 +55,20 @@ $d = \text{Distancia entre o gasista e o atendimento em metros} $.
 $G = \text{Coeficiente de gravidade que vai de 1 a 3 sendo gravidade em ordem crescente} $.
 $Z = \text{Coeficiente de zona que vai de 1 a 3 sendo 1 = mesma zona; 2 = zona de divisa; 3 = não faz divisa;} $
 
-&nbsp;&nbsp;&nbsp;&nbsp;O variável de distância tem grande importancia para nossa tomada de decisão baseado no fato que quanto mais longe mais tempo o gasista toma para alcançar o atendimento. Buscamos em nossa equação encontrar a relação com menor distancia. Para isso usamos a gravidade e a zona para definir o peso da relação. Basicamente a gravidade nos ajuda a diferenciar em qual chamado o gasista vai pois quanto maior a gravidade mais urgente é o chamado. A zona aumenta está diretamente ligada a distância pois aumenta a medida que ele se encontra mais longe do atendimento.
+&emsp;O variável de distância tem grande importancia para nossa tomada de decisão baseado no fato que quanto mais longe mais tempo o gasista toma para alcançar o atendimento. Buscamos em nossa equação encontrar a relação com menor distancia. Para isso usamos a gravidade e a zona para definir o peso da relação. Basicamente a gravidade nos ajuda a diferenciar em qual chamado o gasista vai pois quanto maior a gravidade mais urgente é o chamado. A zona aumenta está diretamente ligada a distância pois aumenta a medida que ele se encontra mais longe do atendimento.
 
-&nbsp;&nbsp;&nbsp;&nbsp;Essa relação é uma simplificação do problema e pode ser melhorada com a adição de mais variáveis e pesos. Porém, para o escopo do projeto, essa relação é suficiente para a resolução do problema.
+&emsp;Essa relação é uma simplificação do problema e pode ser melhorada com a adição de mais variáveis e pesos. Porém, para o escopo do projeto, essa relação é suficiente para a resolução do problema.
 
 ### d) Tomada de Decisão e Variáveis do Modelo
 
 
 #### Qual a tomada de decisão do problema proposto?
-A principal decisão é **escolher qual equipe de emergência (ou gasista)** deve atender **cada chamado**. Em outras palavras, para cada ocorrência registrada, o modelo decide a alocação ideal de equipe, buscando atender as janelas definidas (1 hora para vazamentos e 4 horas para falta de gás) e otimizar o tempo de resposta.
+&emsp;A principal decisão é **escolher qual equipe de emergência (ou gasista)** deve atender **cada chamado**. Em outras palavras, para cada ocorrência registrada, o modelo decide a alocação ideal de equipe, buscando atender as janelas definidas (1 hora para vazamentos e 4 horas para falta de gás) e otimizar o tempo de resposta.
 
 ---
 
 #### Quais são as variáveis de decisão no modelo proposto?
-Para representar matematicamente essa alocação, podemos definir **variáveis binárias**, que representam a decisão do algoritimo entre alocar, ou não, aquele gasista _i_ para aquela ocorrência _j_:
+&emsp;Para representar matematicamente essa alocação, podemos definir **variáveis binárias**, que representam a decisão do algoritimo entre alocar, ou não, aquele gasista _i_ para aquela ocorrência _j_:
 
 $$
 x_{ij} =
@@ -85,12 +85,12 @@ $$
 ---
 
 #### Como essas variáveis influenciam a solução otimizada?
-As variáveis $x_{ij}$ definem a alocação de recursos, indicando exatamente qual equipe atende cada ocorrência. A partir desses valores, o modelo consegue calcular indicadores como o tempo total de deslocamento, a verificação do atendimento dentro do prazo e o uso de equipes, entre outros. Dessa forma, o processo de otimização (por exemplo, minimizar o tempo total de atendimento) ajusta os valores de $x_{ij}$ de modo em que cada chamado seja atendido no menor tempo possível, estando dentro do limite de tempo esperado e garantindo maior eficiência operacional.
+&emsp;As variáveis $x_{ij}$ definem a alocação de recursos, indicando exatamente qual equipe atende cada ocorrência. A partir desses valores, o modelo consegue calcular indicadores como o tempo total de deslocamento, a verificação do atendimento dentro do prazo e o uso de equipes, entre outros. Dessa forma, o processo de otimização (por exemplo, minimizar o tempo total de atendimento) ajusta os valores de $x_{ij}$ de modo em que cada chamado seja atendido no menor tempo possível, estando dentro do limite de tempo esperado e garantindo maior eficiência operacional.
 
 
 ### e) Limitação do Problema 
 
-No contexto de grafos, as restrições de um problema podem ser tratadas como restrições de conectividade, alocação de recursos ou otimização de caminhos. Em um problema de atendimento de emergência, onde o objetivo é minimizar o tempo de atendimento e garantir uma alocação eficiente dos profissionais (gasistas), as limitações podem ser representadas em termos de fluxo, caminhos mínimos e restrições de capacidade.
+&emsp;No contexto de grafos, as restrições de um problema podem ser tratadas como restrições de conectividade, alocação de recursos ou otimização de caminhos. Em um problema de atendimento de emergência, onde o objetivo é minimizar o tempo de atendimento e garantir uma alocação eficiente dos profissionais (gasistas), as limitações podem ser representadas em termos de fluxo, caminhos mínimos e restrições de capacidade.
 
 ### 1. Somente um gasista por chamado e um chamado por gasista (Restrição de capacidade)
 
@@ -98,9 +98,9 @@ Seja $G = (V, E)$ um grafo dirigido onde:
 - $V$ é o conjunto de vértices (nós), representando as localizações do sistema, como pontos de emergência ou as áreas onde os gasistas podem ser alocados.
 - $E$ é o conjunto de arestas (conexões), representando os caminhos entre as localizações, com custos associados ao tempo de deslocamento.
 
-A restrição de capacidade garante que cada chamado seja atendido por exatamente um gasista e que cada gasista seja alocado a no máximo um chamado.
+&emsp;A restrição de capacidade garante que cada chamado seja atendido por exatamente um gasista e que cada gasista seja alocado a no máximo um chamado.
 
-Para representar essa restrição, definimos $C$ como o conjunto de chamados e $G$ como o conjunto de gasistas. Também definimos $X_{ij}$ como uma variável binária que indica se o gasista $i$ percorre a aresta $(i, j)$.
+&emsp;Para representar essa restrição, definimos $C$ como o conjunto de chamados e $G$ como o conjunto de gasistas. Também definimos $X_{ij}$ como uma variável binária que indica se o gasista $i$ percorre a aresta $(i, j)$.
 
 A restrição de que cada chamado deve ser atendido exatamente uma vez pode ser expressa como:
 
@@ -108,15 +108,15 @@ $$
 \sum_{j \in C} X_{ij} = 1, \quad \forall i \in G
 $$
 
-Isso garante que, para cada chamado $v \in C$, exatamente um gasista seja alocado.
+&emsp;Isso garante que, para cada chamado $v \in C$, exatamente um gasista seja alocado.
 
-Além disso, para garantir que um gasista atenda no máximo um chamado, adicionamos a seguinte restrição:
+&emsp;Além disso, para garantir que um gasista atenda no máximo um chamado, adicionamos a seguinte restrição:
 
 $$
 \sum_{i \in G} X_{ij} \leq 1, \quad \forall j \in C
 $$
 
-Isso impede que um mesmo gasista seja alocado a mais de um chamado ao mesmo tempo.
+&emsp;Isso impede que um mesmo gasista seja alocado a mais de um chamado ao mesmo tempo.
 
 ### 2. Restrições nos pesos da função objetiva
 
@@ -136,7 +136,7 @@ A restrição que cada variavel deve seguir são:
 
 
 #### Conclusão
-A primeira limitação (um gasista por chamado) pode ser tratada como uma restrição de capacidade no grafo, enquanto a segunda restringe os pesos da função objetiva.
+&emsp;A primeira limitação (um gasista por chamado) pode ser tratada como uma restrição de capacidade no grafo, enquanto a segunda restringe os pesos da função objetiva.
 
 
 ---
