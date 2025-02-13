@@ -60,9 +60,33 @@ $Z = \text{Coeficiente de zona que vai de 1 a 3 sendo 1 = mesma zona; 2 = zona d
 &nbsp;&nbsp;&nbsp;&nbsp;Essa relação é uma simplificação do problema e pode ser melhorada com a adição de mais variáveis e pesos. Porém, para o escopo do projeto, essa relação é suficiente para a resolução do problema.
 
 ### d) Tomada de Decisão e Variáveis do Modelo
-- Qual a tomada de decisão do problema proposto?
-- Quais são as variáveis de decisão no modelo proposto?
-- Como essas variáveis influenciam a solução otimizada?
+
+
+#### Qual a tomada de decisão do problema proposto?
+A principal decisão é **escolher qual equipe de emergência (ou gasista)** deve atender **cada chamado**. Em outras palavras, para cada ocorrência registrada, o modelo decide a alocação ideal de equipe, buscando atender as janelas definidas (1 hora para vazamentos e 4 horas para falta de gás) e otimizar o tempo de resposta.
+
+---
+
+#### Quais são as variáveis de decisão no modelo proposto?
+Para representar matematicamente essa alocação, podemos definir **variáveis binárias**, que representam a decisão do algoritimo entre alocar, ou não, aquele gasista _i_ para aquela ocorrência _j_:
+
+$$
+x_{ij} =
+\begin{cases}
+1, & \text{se a equipe } i \text{ for designada para atender o chamado } j \\
+0, & \text{caso contrário}
+\end{cases}
+$$
+
+
+- **i**: índice que representa a equipe (ou gasista).
+- **j**: índice que representa o chamado (ocorrência).
+
+---
+
+#### Como essas variáveis influenciam a solução otimizada?
+As variáveis $x_{ij}$ definem a alocação de recursos, indicando exatamente qual equipe atende cada ocorrência. A partir desses valores, o modelo consegue calcular indicadores como o tempo total de deslocamento, a verificação do atendimento dentro do prazo e o uso de equipes, entre outros. Dessa forma, o processo de otimização (por exemplo, minimizar o tempo total de atendimento) ajusta os valores de $x_{ij}$ de modo em que cada chamado seja atendido no menor tempo possível, estando dentro do limite de tempo esperado e garantindo maior eficiência operacional.
+
 
 ### e) Limitação do Problema 
 
