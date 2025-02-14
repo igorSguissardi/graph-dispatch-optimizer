@@ -6,7 +6,7 @@ Repositório do grupo 2025-1A-T11-CC05-G03
 <td>
 <a href= "" alt="Congas" border="0" width="60%"></a>
 </td>
-<td><a href= "https://www.inteli.edu.br/"><img src="./inteli-logo.png" alt="Inteli - Instituto de Tecnologia e Liderança" border="0" width="40%"></a>
+<td><a href= "https://www.inteli.edu.br/"><img src="./artefatos/assets/logo_inteli_branco.png" alt="Inteli - Instituto de Tecnologia e Liderança" border="0" width="40%"></a>
 </td>
 </tr>
 </table>
@@ -29,7 +29,7 @@ Este é um dos repositórios do projeto de alunos do Inteli em parceria com a Va
 * <a href="https://www.linkedin.com/in/lucas-ramenzoni-jorge-083770302/">Lucas Ramenzoni</a>
 * <a href="https://www.linkedin.com/in/felipe-elgenneni/">Felipe Elgenneni</a>
 * <a href="https://www.linkedin.com/in/vinicius-testa-passos/">Vinicius Testa Passos</a>
-* <a href="[https://www.linkedin.com/in/vinicius-testa-passos/](https://www.linkedin.com/in/pedro-pinheiro-rodrigues-b129b62b7/)">Pedro Pinheiro Rodrigues</a>
+* <a href="https://www.linkedin.com/in/pedro-pinheiro-rodrigues-b129b62b7/">Pedro Pinheiro Rodrigues</a>
 
 # Descrição
 
