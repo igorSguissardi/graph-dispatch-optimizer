@@ -7,8 +7,16 @@
 &emsp;A Comgás tem como necessidade cumprir a TAE (Tempo de Atendimento à Emergência) em caso de qualquer chamado emergencial feito por um de seus clientes, ou seja, em caso de alguma emergência, como vazamentos, por exemplo, nossos parceiros devem enviar um gasista em até uma hora do momento de chamado. Dito isso, existem diversas formas as quais o tempo de atendimento pode ser otimizado/reduzido, por isso a nossa solução pode se dividir em três formas de utilziação de algoritimos e grafos para otimização desse processo:
 
 - Designar dinamicamente os gasistas em atendimentos.
+
+&emsp;Um algoritimo de designação que define qual o melhor gasista para atender um chamado. Leva-se em conta fatores como gravidade do chamado, distância do gasista, tempo de TAE, entre outros, para definir automaticamente qual o melhor gasista para um atendimento.
+
 - Decidir as home bases doas gasistas de maneira a maximizar a eficiência.
-- Alocar gasistas em diferentes zonas levando em conta a demanda do momento. 
+
+&emsp;Baseado nos dados histórios de chamados da Comgás, será desenvolvido um algoritimo para definir o ponto inicial (_home base_) de um gasista para otimizar seu tempo de resposta a possíveis chamados na zona.
+
+- Alocar gasistas em diferentes zonas, considerando a demanda em tempo real. 
+
+&emsp;Levando em conta a demanda momentânea e histórica dos chamados da Comgás, gasistas devem ser destinados as zonas que tem mais demandas no momento. 
 
 ### b) Dados Disponíveis e Relevantes
 
