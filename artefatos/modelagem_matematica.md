@@ -153,7 +153,7 @@ A restrição que cada variavel deve seguir são:
 
 <sub>Figura 01 - Grafo com modelo dos dados de atendimento</sub>
 
-![Persona 01](./assets/first_model_comgas.png)
+![Persona 01](./assets/matematica/first_model_comgas.png)
 
 <sup>Fonte: Material produzido pelo Grupo 3 (2025)</sup>
 
@@ -172,7 +172,7 @@ A restrição que cada variavel deve seguir são:
 
 <sub>Figura 02 - Demonstração da equação</sub>
 
-![Persona 01](./assets/explicacao_modelo_comgas.png)
+![Persona 01](./assets/matematica/explicacao_modelo_comgas.png)
 
 <sup>Fonte: Material produzido pelo Grupo 3 (2025)</sup>
 

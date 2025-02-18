@@ -55,7 +55,7 @@
 
 <sub>Figura 1- Análise das 5 Forças de Porter</sub>
 
-![5 Forças de Porter](./assets/5forcas.jpg)
+![5 Forças de Porter](./assets/negocio/5forcas.jpg)
 
 <sup>Fonte: Material produzido pelo Grupo 3 (2025)</sup>
 </div>
@@ -118,7 +118,7 @@
 
 <sub>Figura 2 - Matriz SWOT</sub>
 
-![Matriz SWOT](./assets/SWOT-comgas.png)
+![Matriz SWOT](./assets/negocio/SWOT-comgas.png)
 
 <sup>Fonte: Material produzido pelo Grupo 3 (2025)</sup>
 
@@ -240,7 +240,7 @@ O sucesso do modelo será avaliado com base nas seguintes métricas:
 
 <sub>Figura 3 - Value Proposition Canvas</sub>
 
-![Value Proposition Canvas](assets/CanvaPropostaDeValorM5.png)
+![Value Proposition Canvas](assets\negocio\VPC.png)
 
 <sup>Fonte: Material produzido pelo Grupo 3 (2025)</sup>
 
@@ -295,7 +295,7 @@ A Matriz de Riscos é uma ferramenta utilizada na gestão de projetos, permitind
 
 <sub>Figura 04 - Matriz de Risco</sub>
 
-![Matriz de Risco](assets/matrizDeRisco.png)
+![Matriz de Risco](assets/negocio/matrizDeRisco.png)
 
 <sup>Fonte: Material produzido pelo Grupo 3 (2025)</sup>
 
