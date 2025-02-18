@@ -58,8 +58,10 @@ Onde:
 
 $$ \alpha_{ij} = \frac{d.Z}{G} $$
 
-$d = \text{Distancia entre o gasista e o atendimento em metros} $.
-$G = \text{Coeficiente de gravidade que vai de 1 a 3 sendo gravidade em ordem crescente} $.
+$d = \text{Distancia entre o gasista e o atendimento em metros} $
+
+$G = \text{Coeficiente de gravidade que vai de 1 a 3 sendo gravidade em ordem crescente} $
+
 $Z = \text{Coeficiente de zona que vai de 1 a 3 sendo 1 = mesma zona; 2 = zona de divisa; 3 = não faz divisa;} $
 
 &emsp;O variável de distância tem grande importancia para nossa tomada de decisão baseado no fato que quanto mais longe mais tempo o gasista toma para alcançar o atendimento. Buscamos em nossa equação encontrar a relação com menor distancia. Para isso usamos a gravidade e a zona para definir o peso da relação. Basicamente a gravidade nos ajuda a diferenciar em qual chamado o gasista vai pois quanto maior a gravidade mais urgente é o chamado. A zona aumenta está diretamente ligada a distância pois aumenta a medida que ele se encontra mais longe do atendimento.
