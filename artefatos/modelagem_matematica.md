@@ -3,13 +3,12 @@
 ## 1. Modelagem do Problema
 
 ### a) Contexto do Problema
-&emsp;O problema está relacionado à distribuição eficiente de gasistas nos chamados abertos por clientes da empresa Comgás. A empresa secciona as cidades em zonas para distribuir os gasistas de maneira eficiente, garantindo a redução do tempo de atendimento. Atualmente, graças à regulamentação, eles precisam cumprir com o TAE (Tempo de Atendimento à Emergência) de uma hora para vazamentos e quatro horas para falta de gás. A Comgás conta com quase cem municípios e mais de duzentos e cinquenta gasistas.
 
-Podemos ainda dividir nossa solução de duas maneiras:
-1) Alocar dinamicamentos os gasistas nos atendimentos (Modelo escolhido inicialmente)
-2) Alocar as home bases doas gasistas de maneira a maximizar a eficiência.
+&emsp;A Comgás tem como necessidade cumprir a TAE (Tempo de Atendimento à Emergência) em caso de qualquer chamado emergencial feito por um de seus clientes, ou seja, em caso de alguma emergência, como vazamentos, por exemplo, nossos parceiros devem enviar um gasista em até uma hora do momento de chamado. Dito isso, existem diversas formas as quais o tempo de atendimento pode ser otimizado/reduzido, por isso a nossa solução pode se dividir em três formas de utilziação de algoritimos e grafos para otimização desse processo:
 
-A solução abordada pelo parceiro se relaciona principalmente com o método [1 )].
+- Designar dinamicamente os gasistas em atendimentos.
+- Decidir as home bases doas gasistas de maneira a maximizar a eficiência.
+- Alocar gasistas em diferentes zonas levando em conta a demanda do momento. 
 
 ### b) Dados Disponíveis e Relevantes
 
