@@ -66,23 +66,19 @@
 </div>
 
 #### Metas:
-- Se casar com a noiva;
-- Aumentar seu investimento financeiro pessoal;
-- Ter filhos;
-- Assistir no estádio a final do campeonato brasileiro de futebol;
+- Reduzir o tempo de deslocamento;
+- Aumentar a eficiência no atendimento;
+- Diminuir o estresse no dia a dia;
 
 #### Dores:
-- O trânsito é algo que lhe estressa;
-- Falta de conexão com Wi-fi e lentidão dos aplicativos é um problema pra ele;
-- Tem dificuldade em utilizar o celular;
+- Deslocamento demorado e estressante;
+- Dificuldade com tecnologia;
+- Falta de previsibilidade na rotina;
 
 #### Necessidades:
-- Chegar no local indicado no tempo previsto;
-- Resolver o problema dentro do prazo;
-- Se deslocar com segurança até o destino correto;
-- Ficar atento às demandas do aplicativo;
-- Atualizar o status do atendimento;
-- Reduzir erros no trabalho;
+- Iniciar o dia de trabalho a partir de sua home base;
+- Receber as ordens de serviço diretamente no sistema;
+- Atualizar seu status de forma mais fácil ao chegar ao local da ocorrência;
 
 #### Como a solução afeta a persona / Conclusão:
 
