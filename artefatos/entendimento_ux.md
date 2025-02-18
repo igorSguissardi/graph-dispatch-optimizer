@@ -140,7 +140,7 @@
 
 </div>
 
-(descrição do wireframe)
+&emsp;Nosso wireframe inicial busca explicitar o principal método com que o gestor irá interagir com a solução, visualizando informações sobre os gasistas, as homebases e também a relação de tempo entre os dois. No caso dos gasistas, o gestor poderá saber seu nome e sua zona de atuação, para as homebases a visualização se limita ao seu nome de identificação e sua localização, e em uma terceira aba será possível interagir com um grafo de designação que relaciona o tempo com as homebases e os gasistas. Ao clicar em diferentes vértices do grafo, um pop-up é apresentado ao gestor contendo informações sobre o gasista/homebase selecionada.
 
 ### 3.3 Fluxo do usuário
 
