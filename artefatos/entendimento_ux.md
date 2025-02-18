@@ -134,7 +134,17 @@
 
 <sub>Figura x - Wireframe</sub>
 
-![Wireframe](./assets/ux/...)
+![Wireframe](./assets/ux/wireframe1.png)
+
+<sup>Fonte: Material produzido pelo Grupo 3 (2025)</sup>
+
+</div>
+
+<div align="center">
+
+<sub>Figura x - Wireframe</sub>
+
+![Wireframe](./assets/ux/wireframe2.png)
 
 <sup>Fonte: Material produzido pelo Grupo 3 (2025)</sup>
 
