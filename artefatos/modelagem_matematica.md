@@ -3,13 +3,20 @@
 ## 1. Modelagem do Problema
 
 ### a) Contexto do Problema
-&emsp;O problema está relacionado à distribuição eficiente de gasistas nos chamados abertos por clientes da empresa Comgás. A empresa secciona as cidades em zonas para distribuir os gasistas de maneira eficiente, garantindo a redução do tempo de atendimento. Atualmente, graças à regulamentação, eles precisam cumprir com o TAE (Tempo de Atendimento à Emergência) de uma hora para vazamentos e quatro horas para falta de gás. A Comgás conta com quase cem municípios e mais de duzentos e cinquenta gasistas.
 
-Podemos ainda dividir nossa solução de duas maneiras:
-1) Alocar dinamicamentos os gasistas nos atendimentos (Modelo escolhido inicialmente)
-2) Alocar as home bases doas gasistas de maneira a maximizar a eficiência.
+&emsp;A Comgás tem como necessidade cumprir a TAE (Tempo de Atendimento à Emergência) em caso de qualquer chamado emergencial feito por um de seus clientes, ou seja, em caso de alguma emergência, como vazamentos, por exemplo, nossos parceiros devem enviar um gasista em até uma hora do momento de chamado. Dito isso, existem diversas formas pelas quais o tempo de atendimento pode ser otimizado e reduzido. Em função disso a nossa solução pode se dividir em três formas de utilziação de algoritmos e grafos para otimização desse processo:
 
-A solução abordada pelo parceiro se relaciona principalmente com o método [1 )].
+- Designar dinamicamente os gasistas em atendimentos.
+
+&emsp;Um algoritmo de designação que define qual o melhor gasista para atender um chamado. Leva-se em conta fatores como gravidade do chamado, distância do gasista, tempo de TAE, entre outros, para definir automaticamente qual o melhor gasista para um atendimento.
+
+- Decidir as home bases dos gasistas de maneira a maximizar a eficiência.
+
+&emsp;Baseado nos dados históricos de chamados da Comgás, será desenvolvido um algoritmo para definir o ponto inicial (_home base_) de um gasista para otimizar seu tempo de resposta a possíveis chamados na zona.
+
+- Alocar gasistas em diferentes zonas, considerando a demanda em tempo real. 
+
+&emsp;Levando em conta a demanda momentânea e histórica dos chamados da Comgás, gasistas devem ser destinados as zonas que tem mais demandas no momento. 
 
 ### b) Dados Disponíveis e Relevantes
 
@@ -51,8 +58,10 @@ Onde:
 
 $$ \alpha_{ij} = \frac{d.Z}{G} $$
 
-$d = \text{Distancia entre o gasista e o atendimento em metros} $.
-$G = \text{Coeficiente de gravidade que vai de 1 a 3 sendo gravidade em ordem crescente} $.
+$d = \text{Distancia entre o gasista e o atendimento em metros} $
+
+$G = \text{Coeficiente de gravidade que vai de 1 a 3 sendo gravidade em ordem crescente} $
+
 $Z = \text{Coeficiente de zona que vai de 1 a 3 sendo 1 = mesma zona; 2 = zona de divisa; 3 = não faz divisa;} $
 
 &emsp;O variável de distância tem grande importancia para nossa tomada de decisão baseado no fato que quanto mais longe mais tempo o gasista toma para alcançar o atendimento. Buscamos em nossa equação encontrar a relação com menor distancia. Para isso usamos a gravidade e a zona para definir o peso da relação. Basicamente a gravidade nos ajuda a diferenciar em qual chamado o gasista vai pois quanto maior a gravidade mais urgente é o chamado. A zona aumenta está diretamente ligada a distância pois aumenta a medida que ele se encontra mais longe do atendimento.
@@ -68,7 +77,7 @@ $Z = \text{Coeficiente de zona que vai de 1 a 3 sendo 1 = mesma zona; 2 = zona d
 ---
 
 #### Quais são as variáveis de decisão no modelo proposto?
-&emsp;Para representar matematicamente essa alocação, podemos definir **variáveis binárias**, que representam a decisão do algoritimo entre alocar, ou não, aquele gasista _i_ para aquela ocorrência _j_:
+&emsp;Para representar matematicamente essa alocação, podemos definir **variáveis binárias**, que representam a decisão do algoritmo entre alocar, ou não, aquele gasista _i_ para aquela ocorrência _j_:
 
 $$
 x_{ij} =
@@ -180,7 +189,7 @@ A restrição que cada variavel deve seguir são:
 
 ### b) Indicação de uma Solução Viável
 
-&emsp;Nesse projeto, a necessidade de definir uma alocação de gasistas entre diversas chamadas de emergências diferentes, analisando as informações disponíveis em grafos, nos fez optar pelo desenvolvimento de um algoritimo de designação.
+&emsp;Nesse projeto, a necessidade de definir uma alocação de gasistas entre diversas chamadas de emergências diferentes, analisando as informações disponíveis em grafos, nos fez optar pelo desenvolvimento de um algoritmo de designação.
 
 &emsp;O algoritmo de designação é uma técnica que busca a melhor correspondência entre dois conjuntos, no nosso contexto, definindo qual gasista deve ficar reponsável pelo atendimento das emergências. Este algoritmo permite determinar, a alocação ótima que atende às restrições e objetivos estabelecidos. Uma dessas restrições, por exemplo, seria o tempo mínimo necessário para chegar a um atendimento, e a somatórias dos fatores (dados) de um gasista com um chamado não poderiam exedê-la, e caso o fizessem ele não seria designado para atende-lo.
 
