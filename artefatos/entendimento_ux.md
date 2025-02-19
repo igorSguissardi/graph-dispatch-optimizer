@@ -144,7 +144,9 @@
 
 ### 3.3 Fluxo do usuário
 
-(descrição do fluxo do usuário)
+- 1 **Fluxo de Visualização de Dados dos Gasistas e Homebases**: Neste primeiro fluxo, o gestor tem acesso imediato a um painel que exibe de forma clara e intuitiva os dados essenciais. São apresentados os nomes dos gasistas, suas respectivas zonas de atuação e as homebases às quais foram designados.As homebases são exibidas com seu nome de identificação e localização, possibilitando ao gestor visualizar a alocação dos gasistas e identificar possíveis ajustes necessários.Além disso, o painel integra um mapa interativo que ilustra a distribuição dos gasistas , oferecendo uma visão completa e centralizada da operação
+- 2 **Fluxo de Filtro por Região/Zona**: Neste segundo filtro o gestor tem a opção de utilizar caso queria refinar sua analise , permitindo a seleção de uma região ou zona específica.Ao aplicar esse filtro por meio de um menu o dashboard atualiza dinamicamente as informações exibidas, destacando visualmente a área escolhida no mapa. Essa funcionalidade possibilita uma análise detalhada, facilitando  a verificação das alocações correspondentes à área de interesse
+- 3 **Fluxo de Refresh Automático a Cada 8 Horas** Nesse terceiro fluxo , para garantir que o gestor trabalhe sempre com informações atualizadas, o sistema implementa um mecanismo de refresh automático a cada 8 horas, correspondente ao tempo de turno.  Esse fluxo recarrega todos os dados , incluindo as informações dos gasistas, das homebase , sem necessidade de intervenção manual. Adicionalmente, um indicador visual ou timer informa o tempo restante para o próximo refresh, assegurando transparência e facilitando a gestão durante a troca de turnos.
 
 ### 3.4 Protótipo de média fidelidade
 
