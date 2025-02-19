@@ -150,7 +150,7 @@
 
 </div>
 
-&emsp;Nosso wireframe inicial busca explicitar o principal método com que o gestor irá interagir com a solução, visualizando informações sobre os gasistas, as homebases e também a distribuição das mesmas no mapa. No caso dos gasistas, o gestor poderá saber seu nome e sua zona de atuação, pois assim saberá quem alocar para qual homebase, a visualização das homebases se limita ao seu nome de identificação e sua localização, para o gestor já ter conhecimento de onde seus gasistas devem ir no início de seu turno. Em uma terceira aba será possível interagir com um mapa de todas as zonas de atuação da Comgás, ao clicar em uma zona o mapa focará nela e o gestor poderá saber como os chamados estão sendo subdivididos em clusters e em que lugar de cada cluster a homebase está.
+&emsp;Nosso wireframe inicial busca explicitar a principal maneira com que o gestor irá interagir com a solução, visualizando informações sobre os gasistas, as homebases e também a distribuição das mesmas no mapa. No caso dos gasistas, o gestor poderá saber seu nome, sua zona de atuação e a homebase para qual ele foi alocado, a visualização das homebases se limita ao seu nome de identificação e sua localização, pois assim caso o gestor preciso informar os gasistas o endereço de sua homebase designada, ele pode. Em uma terceira aba será possível interagir com um mapa de todas as zonas de atuação da Comgás, ao clicar em uma zona o mapa focará nela e o gestor poderá saber como os chamados estão sendo subdivididos em clusters e onde exatamente cada homebase se encontra dentro dos clusters.
 
 ### 3.3 Fluxo do usuário
 
