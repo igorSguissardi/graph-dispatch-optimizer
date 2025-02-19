@@ -4,15 +4,15 @@
 
 ### a) Contexto do Problema
 
-&emsp;A Comgás tem como necessidade cumprir a TAE (Tempo de Atendimento à Emergência) em caso de qualquer chamado emergencial feito por um de seus clientes, ou seja, em caso de alguma emergência, como vazamentos, por exemplo, nossos parceiros devem enviar um gasista em até uma hora do momento de chamado. Dito isso, existem diversas formas as quais o tempo de atendimento pode ser otimizado/reduzido, por isso a nossa solução pode se dividir em três formas de utilziação de algoritimos e grafos para otimização desse processo:
+&emsp;A Comgás tem como necessidade cumprir a TAE (Tempo de Atendimento à Emergência) em caso de qualquer chamado emergencial feito por um de seus clientes, ou seja, em caso de alguma emergência, como vazamentos, por exemplo, nossos parceiros devem enviar um gasista em até uma hora do momento de chamado. Dito isso, existem diversas formas pelas quais o tempo de atendimento pode ser otimizado e reduzido. Em função disso a nossa solução pode se dividir em três formas de utilziação de algoritmos e grafos para otimização desse processo:
 
 - Designar dinamicamente os gasistas em atendimentos.
 
-&emsp;Um algoritimo de designação que define qual o melhor gasista para atender um chamado. Leva-se em conta fatores como gravidade do chamado, distância do gasista, tempo de TAE, entre outros, para definir automaticamente qual o melhor gasista para um atendimento.
+&emsp;Um algoritmo de designação que define qual o melhor gasista para atender um chamado. Leva-se em conta fatores como gravidade do chamado, distância do gasista, tempo de TAE, entre outros, para definir automaticamente qual o melhor gasista para um atendimento.
 
-- Decidir as home bases doas gasistas de maneira a maximizar a eficiência.
+- Decidir as home bases dos gasistas de maneira a maximizar a eficiência.
 
-&emsp;Baseado nos dados histórios de chamados da Comgás, será desenvolvido um algoritimo para definir o ponto inicial (_home base_) de um gasista para otimizar seu tempo de resposta a possíveis chamados na zona.
+&emsp;Baseado nos dados históricos de chamados da Comgás, será desenvolvido um algoritmo para definir o ponto inicial (_home base_) de um gasista para otimizar seu tempo de resposta a possíveis chamados na zona.
 
 - Alocar gasistas em diferentes zonas, considerando a demanda em tempo real. 
 
@@ -77,7 +77,7 @@ $Z = \text{Coeficiente de zona que vai de 1 a 3 sendo 1 = mesma zona; 2 = zona d
 ---
 
 #### Quais são as variáveis de decisão no modelo proposto?
-&emsp;Para representar matematicamente essa alocação, podemos definir **variáveis binárias**, que representam a decisão do algoritimo entre alocar, ou não, aquele gasista _i_ para aquela ocorrência _j_:
+&emsp;Para representar matematicamente essa alocação, podemos definir **variáveis binárias**, que representam a decisão do algoritmo entre alocar, ou não, aquele gasista _i_ para aquela ocorrência _j_:
 
 $$
 x_{ij} =
@@ -189,7 +189,7 @@ A restrição que cada variavel deve seguir são:
 
 ### b) Indicação de uma Solução Viável
 
-&emsp;Nesse projeto, a necessidade de definir uma alocação de gasistas entre diversas chamadas de emergências diferentes, analisando as informações disponíveis em grafos, nos fez optar pelo desenvolvimento de um algoritimo de designação.
+&emsp;Nesse projeto, a necessidade de definir uma alocação de gasistas entre diversas chamadas de emergências diferentes, analisando as informações disponíveis em grafos, nos fez optar pelo desenvolvimento de um algoritmo de designação.
 
 &emsp;O algoritmo de designação é uma técnica que busca a melhor correspondência entre dois conjuntos, no nosso contexto, definindo qual gasista deve ficar reponsável pelo atendimento das emergências. Este algoritmo permite determinar, a alocação ótima que atende às restrições e objetivos estabelecidos. Uma dessas restrições, por exemplo, seria o tempo mínimo necessário para chegar a um atendimento, e a somatórias dos fatores (dados) de um gasista com um chamado não poderiam exedê-la, e caso o fizessem ele não seria designado para atende-lo.
 
