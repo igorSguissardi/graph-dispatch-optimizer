@@ -1,0 +1,80 @@
+Worker: {
+  shape: class
+
+  # Default visibility is + so no need to specify.
+  latitude: int
+  longitude: int
+  name: string
+  region: string
+  zone: Zone
+  initHour: long
+  endHour: long
+}
+
+Service: {
+  shape: class
+
+  latitude: int
+  longitude: int
+  address: string
+  occurrenceUnix: long
+  initUnix: long
+  endUnix: long
+  typeCode: string
+  category: char
+  idNote: string
+  city: string
+  region: string
+  status: string
+}
+
+Zone: {
+  shape: class
+
+  region: string
+  city: string
+}
+
+HomeBase: {
+  shape: class
+
+  id: int
+  latitude: long
+  longitude: long
+}
+
+Address: {
+  shape: class
+
+  latitude: long
+  longitude: long
+  publicPlace: string
+  city: string
+  state: string
+  cep: long
+}
+
+Service -> Worker: {
+  target-arrowhead.shape: triangle
+  target-arrowhead.style.filled: false
+}
+
+Worker -> HomeBase: {
+  target-arrowhead.shape: triangle
+  target-arrowhead.style.filled: false
+}
+
+Address -> Zone: {
+  target-arrowhead.shape: triangle
+  target-arrowhead.style.filled: false
+}
+
+Service -> Address: {
+  target-arrowhead.shape: triangle
+  target-arrowhead.style.filled: false
+}
+
+HomeBase -> Address: {
+  target-arrowhead.shape: triangle
+  target-arrowhead.style.filled: false
+}
