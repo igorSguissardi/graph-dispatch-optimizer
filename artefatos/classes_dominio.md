@@ -10,7 +10,7 @@
 ### Use Case #1 - Quais e quantos gasistas devem ficar na zona X?
 
 #### Descrição:
-&emsp; O sistema deve calcular quantos e quais gasistas devem ficar em cada zona para isso nós devemos criar um caso de uso que diga baseado no histórico de uma zona e na distancia de um gasista até a mesma, onde cada gasista vai se localizar. 
+&emsp; O sistema deve calcular quantos e quais gasistas devem ficar em cada zona, para isso nós devemos criar um caso de uso que diga baseado no histórico de uma zona e na distancia de um gasista até a mesma, onde cada gasista vai se localizar. 
 
 #### Classes/ Entidades:
 - Gasista
@@ -22,7 +22,7 @@
 ### Use Case #2 - Qual chamado o gasista Y deve atender?
 
 #### Descrição:
-&emsp;O sistema deve calcular qual chamado o gasista Y deve atender baseado no peso de sua relação com o atendimento.
+&emsp;O sistema deve calcular qual chamado o gasista Y deve atender baseado no peso de sua relação com o atendimento levando em conta dados de distância, gravidade, etc.
 
 #### Classes/ Entidades:
 - Gasista
@@ -33,7 +33,7 @@
 ### Use Case #3 - Quais gasistas estão desocupadas?
 
 #### Descrição:
-&emsp;O sistema deve identificar gasistas oceosos para que possam ser alocados em novas zonas.
+&emsp;O sistema deve identificar gasistas oceosos para que possam ser alocados em novas zonas que tenham mais demanda.
 
 #### Classes/ Entidades:
 - Gasista
@@ -55,7 +55,7 @@
 ### Use Case #5 - Qual zona tem mais chamados em aberto?
 
 #### Descrição:
-&emsp;O sistema deve identificar e rankear as zonas que possuem mais chamados em aberto.
+&emsp;O sistema deve identificar e rankear as zonas que possuem um hitórico de chamados em aberto mais recorrente.
 
 #### Classes/ Entidades:
 - Atendimento
