@@ -13,7 +13,11 @@ Para o desenvolvimento desta solução, utilizou-se o histórico de chamados for
 ### 3.2 Método de Alocação de Gasistas por Zona
 Inicialmente, os chamados históricos foram agregados por zona (Z) a fim de quantificar o total de demandas em cada região. Com base nesses totais, calculou-se a respectiva porcentagem de chamados por zona (Z), de acordo com a Equação (1):
 
-![Persona 01](./assets/matematica/formula1.png)
+$$ \% Z = \frac{\text{Numero de chamados na zona Z}}{\text{Numero total de chamados}} \times 100 $$
+
+<p align="center">
+  <img src="./assets/matematica/formula1.png" width="300">
+</p>
 
 A partir desses valores, procedeu-se à alocação proporcional de gasistas, de forma que, se uma zona representa 5% dos chamados, então 5% do efetivo total de gasistas disponíveis é destinado a essa mesma zona. Este procedimento assegura uma distribuição inicial coerente com a demanda histórica, otimizando a disponibilidade de equipes em relação ao volume de ocorrências.
 
