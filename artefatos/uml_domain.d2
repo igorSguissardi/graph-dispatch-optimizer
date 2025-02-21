@@ -1,46 +1,44 @@
 Worker: {
   shape: class
 
-  # Default visibility is + so no need to specify.
-  latitude: int
-  longitude: int
-  name: string
-  region: string
+  name: String
+  region: String
   zone: Zone
   initHour: long
   endHour: long
+  homeBase: HomeBase
+  address: Address
 }
 
 Service: {
   shape: class
 
-  latitude: int
-  longitude: int
-  address: string
   occurrenceUnix: long
   initUnix: long
   endUnix: long
-  typeCode: string
+  typeCode: String
   category: char
-  idNote: string
-  city: string
-  region: string
-  status: string
+  idNote: String
+  city: String
+  region: String
+  status: String
+  severity: String
+  worker: Worker
+  address: Address
 }
 
 Zone: {
   shape: class
 
-  region: string
-  city: string
+  region: String
+  city: String
 }
 
 HomeBase: {
   shape: class
 
-  id: int
-  latitude: long
-  longitude: long
+  id: Integer
+  address: Address
 }
 
 Address: {
@@ -48,10 +46,11 @@ Address: {
 
   latitude: long
   longitude: long
-  publicPlace: string
-  city: string
-  state: string
+  street: String
+  city: String
+  state: String
   cep: long
+  zone: Zone
 }
 
 Service -> Worker: {
@@ -75,6 +74,11 @@ Service -> Address: {
 }
 
 HomeBase -> Address: {
+  target-arrowhead.shape: triangle
+  target-arrowhead.style.filled: false
+}
+
+Worker -> Address: {
   target-arrowhead.shape: triangle
   target-arrowhead.style.filled: false
 }
