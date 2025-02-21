@@ -4,7 +4,9 @@
 
 [2. Diagrama de Classes](#classes_dominio)
 
-## 1. Cassos de Uso:
+<br>
+
+## 1. Casos de Uso:
 <a name="casos_de_uso"></a>
 
 ### Introdução:
@@ -17,8 +19,8 @@
 
 <br>
 
-## Casos de uso:
-### Use Case #1 - Quais e quantos gasistas devem ficar na zona X?
+### Casos de uso:
+#### Use Case #1 - Quais e quantos gasistas devem ficar na zona X?
 
 #### Descrição:
 &emsp; O sistema deve calcular quantos e quais gasistas devem ficar em cada zona, para isso nós devemos criar um caso de uso que diga baseado no histórico de uma zona e na distancia de um gasista até a mesma, onde cada gasista vai se localizar. 
@@ -30,7 +32,7 @@
 
 <br>
 
-### Use Case #2 - Qual chamado o gasista Y deve atender?
+#### Use Case #2 - Qual chamado o gasista Y deve atender?
 
 #### Descrição:
 &emsp;O sistema deve calcular qual chamado o gasista Y deve atender baseado no peso de sua relação com o atendimento levando em conta dados de distância, gravidade, etc.
@@ -41,7 +43,7 @@
 - Zona
 <br>
 
-### Use Case #3 - Quais gasistas estão desocupadas?
+#### Use Case #3 - Quais gasistas estão desocupadas?
 
 #### Descrição:
 &emsp;O sistema deve identificar gasistas oceosos para que possam ser alocados em novas zonas que tenham mais demanda.
@@ -52,7 +54,7 @@
 
 <br>
 
-### Use Case #4 - Qual o local de homebase mais próximo da média dos chamados?
+#### Use Case #4 - Qual o local de homebase mais próximo da média dos chamados?
 
 #### Descrição:
 &emsp;O sistema deve identificar onde deve ser alocado o local de homebase baseado na média da posição dos antigos chamados.
@@ -63,7 +65,7 @@
 
 <br>
 
-### Use Case #5 - Qual zona tem mais chamados em aberto?
+#### Use Case #5 - Qual zona tem mais chamados em aberto?
 
 #### Descrição:
 &emsp;O sistema deve identificar e rankear as zonas que possuem um hitórico de chamados em aberto mais recorrente.
