@@ -194,3 +194,17 @@ A restrição que cada variavel deve seguir são:
 &emsp;O algoritmo de designação é uma técnica que busca a melhor correspondência entre dois conjuntos, no nosso contexto, definindo qual gasista deve ficar reponsável pelo atendimento das emergências. Este algoritmo permite determinar, a alocação ótima que atende às restrições e objetivos estabelecidos. Uma dessas restrições, por exemplo, seria o tempo mínimo necessário para chegar a um atendimento, e a somatórias dos fatores (dados) de um gasista com um chamado não poderiam exedê-la, e caso o fizessem ele não seria designado para atende-lo.
 
 &emsp;Para a tomada de decisão, serão utilizados diversos dados relacionados ao gasista e o chamado de emergência como: gravidade, tempo, categorias, entre outros. Dessa forma, as decisões de alocação não são feitas de forma arbitrária, mas sim através de um processo que busca sempre a eficiência máxima, cumprindo sempre as restrições definidas previamente.
+
+## 3. Seleção de Algoritmos
+
+### _Hungarian Algorithm_
+
+&emsp;O algoritmo Húngaro (_Hungarian Algorithm_), é uma técnica de complexidade polinomial responsável por resolver problemas de designação, seu principal objetivo é encontrar a combinação de designações que, somadas, representem o menor custo ao alocar recursos entre diferentes tarefas. Para isso, ele trabalha sobre o pressuposto de que o ótimo é representado pelo menor valor possível entre os recursos e tarefas. Ele é pertinente para nosso projeto, pois nossa modelagem prevê, de forma análoga ao algoritmo húngaro, que as melhores combinações entre gasista e chamado (recurso e tarefa) se dão por uma expressão custo custo, gasto ou valor que para ser ótimo, deve ser o menor possível.
+
+&emsp;Esse algoritmo resolve a atribuição atravez de sucessivas operações matricais, nas quais todas as combinações de designações recurso/tarefa são representadas em uma matriz NxN. Esse processo de designação, apesar de ser classificado como O(n³), uma alta complexidade, pode ser úyil no contexto do projeto, uma vez que a quantidade de gasistas e chamados por zonas serão dados por valores pequenos, caso fossem valores maiores, esse algoritmo teria dificuldades de escalabilidade.
+
+### _Gale–Shapley algorithm_
+
+&emsp;O algoritmo Gale-Shapley, é um algoritmo desenvolvido para resolver o problema do casamento estável (_stable matching problem_). Esse problema representa a busca por emparelhar dois grupos (o exemplo mais característico é o de homens e mulheres, por isso chamado de problema do casamento estável) de quantidades iguais, de forma que nenhum par de elementos, um de cada grupo, prefira ser emparelhado com outro elemento, a não ser os atuais. É chamado de união "estável", pois os pares atuais são as melhores combinações para cada um deles e por isso, não devem mudar. Esse algoritmo pode ser adaptado ao nosso contexto uma vez que queremos garantir que cada "par" gasista-ocorrência sejam as melhores combinações possíveis, criando uma situação "estável" para cada um deles. 
+
+&emsp;No contexto do nosso problema, o algoritmo resolveria as associações entre os dois conjuntos, gasistas e chamados, garantindo uma solução estável para cada um. Para isso, ele opera em complexidade O(n²), em seu pior caso. Apesar da compelxidade quadrática, para nosso contexto, onde seráo analisados apenas algumas centenas de gasistas, pode apresentar uma solução satisfatória para nosso projeto. 
