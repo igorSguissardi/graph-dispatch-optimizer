@@ -6,8 +6,8 @@
 
 <br>
 
-## 1. Casos de Uso:
 <a name="casos_de_uso"></a>
+## 1. Casos de Uso:
 
 ### Introdução:
 &emsp;O desenvolvimento do modelo de domínio é uma etapa importante para o desenvolvimento de um sistema, pois é a partir dele que se define as classes e entidades que serão utilizadas no sistema. O modelo de domínio é composto por classes e entidades que representam os objetos do mundo real que serão manipulados pelo sistema. Para isso nós divimos o desenvolvimento do domínio em três partes:
@@ -76,8 +76,8 @@
 
 <br>
 
-## 2. Diagrama de Classes
 <a name="classes_dominio"></a>
+## 2. Diagrama de Classes
 ### Introdução:
 &emsp;A IBM definiu diagrama de classes em artigo no ano de 2021 da seguinte forma:
 
