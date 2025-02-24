@@ -23,9 +23,6 @@ Palavras chave utilizadas na pesquisa/querie:
 [link para o segundo artigo de referência](https://iea.unifesspa.edu.br/images/EVENTOS/2019/I-CONARA/anais/artigo-matematica/2.2-O-PROBLEMA-DE-ALOCAO-DE-DISCIPLINAS-E-PROFESSORES-USANDO-O-MTODO-HNGARO.pdf)
 
 <br>
-Escrever um Parágrafo descritivo com pontos positivos e negativos do artigo escolhido, escrevendo também um breve resumo.
-Ao fazer citações, deem preferência à citação indireta (https://www.normasabnt.org/citacao-direta-longa-e-indireta-longa-e-exemplos/#O_que_e_citacao_indireta_longa ), sempre fazendo chamadas de referência para dar o devido crédito aos autores
-<br>
 &emsp;O artigo acima detalha sobre a resolução de um problema de alocação de 23 disciplinas escolares para um determinado número de docentes, que distribuirão as aulas em 5 turmas, fazendo uso de um algoritmo chamado de "Método Húngaro". <br>
 &emsp;Para implementar o algoritmo, o autor do artigo assumiu que cada professor deve escolher 5 das 23 matérias disponíveis, atribuindo pesos individuais de cada professor para as matérias na forma de "níveis de interesse". Após colocar esses dados em uma tabela que relaciona os professores com as 5 materias de maior interesse, cada professor é dividido em três (para garantir a correspondência necessária ao utilizar o Método Húngaro) alocado a 3 disciplinas, criando uma tabela maior com 24 docentes e uma disciplina fictícia, deixando a matriz quadrada. <br>
 &emsp;Ao passar essa matriz pelo algoritmo a alocação ótima é obtida, e deve-se então compará-la com a matriz original (obtida ao triplicar o número de professores) e achar suas correspondências, alocando finalmente 3 matérias para cada professor, e um professor fica com apenas duas (por conta da disciplina fictícia criada anteriormente). <br>
