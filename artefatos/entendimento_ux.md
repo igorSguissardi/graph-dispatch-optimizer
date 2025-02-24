@@ -144,9 +144,49 @@
 
 ### 3.3 Fluxo do usuário
 
-- 1 **Fluxo de Visualização de Dados dos Gasistas e Homebases**: Neste primeiro fluxo, o gestor tem acesso imediato a um painel que exibe de forma clara e intuitiva os dados essenciais. São apresentados os nomes dos gasistas, suas respectivas zonas de atuação e as homebases às quais foram designados.As homebases são exibidas com seu nome de identificação e localização, possibilitando ao gestor visualizar a alocação dos gasistas e identificar possíveis ajustes necessários.Além disso, o painel integra um mapa interativo que ilustra a distribuição dos gasistas , oferecendo uma visão completa e centralizada da operação
-- 2 **Fluxo de Filtro por Região/Zona**: Neste segundo filtro o gestor tem a opção de utilizar caso queria refinar sua analise , permitindo a seleção de uma região ou zona específica.Ao aplicar esse filtro por meio de um menu o dashboard atualiza dinamicamente as informações exibidas, destacando visualmente a área escolhida no mapa. Essa funcionalidade possibilita uma análise detalhada, facilitando  a verificação das alocações correspondentes à área de interesse
-- 3 **Fluxo de Refresh Automático a Cada 8 Horas** Nesse terceiro fluxo , para garantir que o gestor trabalhe sempre com informações atualizadas, o sistema implementa um mecanismo de refresh automático a cada 8 horas, correspondente ao tempo de turno.  Esse fluxo recarrega todos os dados , incluindo as informações dos gasistas, das homebase , sem necessidade de intervenção manual. Adicionalmente, um indicador visual ou timer informa o tempo restante para o próximo refresh, assegurando transparência e facilitando a gestão durante a troca de turnos.
+1. **Fluxo de geração automática de home bases a partir dos chamados**:
+
+&emsp;Objetivo: O gestor analisa os dados dos chamados e permite que o sistema gere automaticamente as home bases mais estratégicas.
+
+
+    - O gestor acessa a aba "Infos" para visualizar os relatórios de chamados por zona.
+
+    - Ele analisa a distribuição dos chamados e identifica onde há maior demanda.
+
+    - O gestor acessa a aba "Home Base" e clica em "Gerar Home Bases" e insere o relatório de chamados.
+
+    - O sistema processa os dados e sugere novas localizações para as home bases com base nos padrões de chamados.
+
+    - As novas home bases são exibidas no mapa.
+
+    - O gestor pode visualizar o relatório atualizado e validar a nova distribuição.
+
+&emsp;Valor agregado: Otimiza automaticamente as home bases, garantindo um posicionamento mais eficiente sem necessidade de ajustes manuais.
+
+2. **Fluxo de designação automática do gasista**:
+
+&emsp;Objetivo: Garantir que o gasista mais próximo e disponível seja alocado para um chamado dentro do Tempo de Atendimento de Emergência (TAE).
+
+    - O gestor acessa a aba "Gasista", onde encontra a lista de gasistas com seus status (Livre/Ocupado) e chamados em andamento.
+    - O gestor aperta o botão "gerar alocação" para alocar um gasista a um chamado
+    - O gestor preenche as informações sobre o chamado
+    - O sistema sugere automaticamente o gasista ideal para o chamado.
+
+&emsp;Valor agregado: Reduz atrasos e melhora a eficiência operacional.
+
+3. **Fluxo de análise de Informações**:
+
+&emsp;Objetivo: Permitir que o gestor visualize métricas e relatórios operacionais para embasar decisões estratégicas.
+
+    - O gestor acessa a aba "Infos" para visualizar dados operacionais.
+    - Ele analisa:
+        - Quantidade de chamados por zona.
+        - Número de gasistas livres e ocupados.
+        - Tempo de Atendimento de Emergência (TAE) geral e por zona.
+        - Chamados em andamento (pendentes vs. em atendimento).
+
+&emsp;Valor agregado: O gestor tem uma visão clara da operação, permitindo ajustes proativos para melhorar a eficiência do atendimento.
+
 
 ### 3.4 Protótipo de média fidelidade
 
