@@ -188,8 +188,12 @@ A restrição que cada variavel deve seguir são:
 </div>
 
 ### b) Indicação de uma Solução Viável
+    
+&emsp; Com o objetivo de otmizarmos o atendimento como um todo, primeiro vamos designar a quantidade correta de gasistas para cada zona, nos baseando nas demandas passadas de requisições de atendimento que ocorreram. Fazendo com que consigamos tornar, o mais exato possível, o alocamento e a disponibilidade dos gasistas para o atendimento. Essa parte não terá modelagem de algorítmo utilizando grafos.
 
-&emsp;Nesse projeto, a necessidade de definir uma alocação de gasistas entre diversas chamadas de emergências diferentes, analisando as informações disponíveis em grafos, nos fez optar pelo desenvolvimento de um algoritmo de designação.
+&emsp;Após a quantidade determinada de gasistas estarem no posicionados em suas respectivas zonas, dividiremos os chamados passados de atendimento em clusters específicos, por meio de um algorítmo de Machine Learning de clusterização. Dessa forma podemos achar o meio desse cluster por triangulação (ou outra abordagem) para que nesse espaço seja alocada a home base do gasista, repetindo esse cálculo várias vezes com gasista e cluster diferentes, iremos definir suas homebases.
+
+&emsp;Para resolvermos o problema de designação, a necessidade de definir uma alocação de gasistas entre diversas chamadas de emergências diferentes, analisando as informações disponíveis em grafos, nos fez optar pelo desenvolvimento de um algoritmo de designação, que é utilizado após as homebases ja terem sido delimitadas e os gasistas estarem alocados nelas.
 
 &emsp;O algoritmo de designação é uma técnica que busca a melhor correspondência entre dois conjuntos, no nosso contexto, definindo qual gasista deve ficar reponsável pelo atendimento das emergências. Este algoritmo permite determinar, a alocação ótima que atende às restrições e objetivos estabelecidos. Uma dessas restrições, por exemplo, seria o tempo mínimo necessário para chegar a um atendimento, e a somatórias dos fatores (dados) de um gasista com um chamado não poderiam exedê-la, e caso o fizessem ele não seria designado para atende-lo.
 
