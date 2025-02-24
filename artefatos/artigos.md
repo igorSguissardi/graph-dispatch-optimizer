@@ -6,41 +6,41 @@
 ## 2. Trabalhos Relacionados 
 
 ### 2.1 Primeiro Artigo
-#### Melhorias Para o Problema de Designação de Salas de Autla da PUC Goiás
-[link para o primeiro artigo de referência](https://tede2.pucgoias.edu.br/handle/tede/2460)
+#### Designação de Veículos Autônomos em Abordagens Monoobjetivo e Multiobjetivo
+[link para o primeiro artigo de referência](https://www.researchgate.net/profile/Marconi-Pereira-4/publication/347031809_Designacao_de_Veiculos_Autonomos_em_Abordagens_Mono-_objetivo_e_Multiobjetivo/links/5fd79ca6299bf140880ddc6c/)
 
 As bases bibliográficas consultadas foram: 
 <br>
 &emsp; - EBESCO e Google Acadêmico. Esse artigo em específico for encontrado por meio de pesquisas no **Google Acadêmico**.
 <br>
 <br>
-Palavras chave utilizadas na pesquisa:
+Palavras chave utilizadas na pesquisa/querie:
 <br>
-> "artigos grafos algorítmos designação"
+> "Algoritmo Húngaro"
 
 ### 2.2 Segundo Artigo 
-#### Heurísticas para o problema de dimensionamento e roteirização de uma frota heterogênea utilizando o algoritmo Out-of-Kilter
-[link para o segundo artigo de referência](https://revistatransportes.org.br/anpet/article/view/152)
+#### O PROBLEMA DE ALOCAÇÃO DE DISCIPLINAS E PROFESSORES USANDO O MÉTODO HÚNGARO
+[link para o segundo artigo de referência](https://iea.unifesspa.edu.br/images/EVENTOS/2019/I-CONARA/anais/artigo-matematica/2.2-O-PROBLEMA-DE-ALOCAO-DE-DISCIPLINAS-E-PROFESSORES-USANDO-O-MTODO-HNGARO.pdf)
 
 As bases bibliográficas consultadas foram: 
 <br>
 &emsp; - EBESCO e Google Acadêmico. Esse artigo em específico for encontrado por meio de pesquisas no **Google Acadêmico**.
 <br>
 <br>
-Palavras chave utilizadas na pesquisa:
+Palavras chave utilizadas na pesquisa/querie:
 <br>
-> "artigos grafos algorítmos designação"
+> "Algoritmo Húngaro"
 
 ### 2.3 Terceiro Artigo 
-#### O problema da designação e sua variante parametrica
-[link para o terceiro artigo de referência](https://repositorio.unicamp.br/acervo/detalhe/189454)
+#### A Novel One-to-Many Matching Method for the Assignment Problem: An ENEM Case Study
+[link para o terceiro artigo de referência](https://sol.sbc.org.br/index.php/eniac/article/view/22779)
 
 As bases bibliográficas consultadas foram: 
 <br>
 &emsp; - EBESCO e Google Acadêmico. Esse artigo em específico for encontrado por meio de pesquisas no **Google Acadêmico**.
 <br>
 <br>
-Palavras chave utilizadas na pesquisa:
+Palavras chave utilizadas na pesquisa/querie:
 <br>
-> "grafos algorítmos designação "
+> "Algoritmo Gale–Shapley "
 
