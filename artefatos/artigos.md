@@ -31,31 +31,36 @@ Palavras chave utilizadas na pesquisa/querie:
 <br>
 > "Algoritmo Húngaro"
 
-### 2.3 Terceiro Artigo 
+### 2.3 Terceiro Artigo
 #### A Novel One-to-Many Matching Method for the Assignment Problem: An ENEM Case Study
-[link para o terceiro artigo de referência](https://sol.sbc.org.br/index.php/eniac/article/view/22779)
 
-O artigo "A Novel One-to-Many Matching Method for the Assignment Problem: An ENEM Case Study" aborda a distribuição de candidatos em locais de prova para o ENEM, com a utilização do algoritmo Optimized One-to-Many Stable Marriage (O2MSM), uma adaptação do algoritmo de Gale-Shapley para resolver instâncias do Problema da Admissão na Faculdade (PAF).
+**Referência:**
+SANTOS, H. G. et al. A Novel One-to-Many Matching Method for the Assignment Problem: An ENEM Case Study. In: ENCONTRO NACIONAL DE INTELIGÊNCIA ARTIFICIAL E COMPUTACIONAL (ENIAC), 2022, São Paulo. Anais [...]. Porto Alegre: Sociedade Brasileira de Computação, 2022. p. 506-517.
 
-Os métodos empregados consistem em uma alocação inicial de 88 mil candidatos em 100 locais de prova, cada um com 1.200 vagas, seguida de um processo iterativo que desabilita progressivamente os locais com taxa de ocupação abaixo de um limiar que aumenta em 10% a cada iteração. Na quarta iteração, por exemplo, o algoritmo reduziu o número de locais de prova de 100 para 89, atingindo uma taxa de ocupação média de 98,86% e ajustando a média de vagas por candidato de 1,36 para 1,01.
+**Palavras-chave utilizadas na pesquisa:**
 
-Os resultados do algoritmo evidenciam que, em comparação com abordagens baselines (alocação aleatória e K-means iterativo), o O2MSM proporciona uma redução significativa no número de locais de prova utilizados, mantendo uma elevada taxa de alocação dos candidatos e otimizando os recursos disponíveis.
+> "Algoritmo Gale–Shapley"
 
-A conclusão do artigo ressalta que o método proposto supera as abordagens tradicionais, ao equilibrar os objetivos de maximizar a taxa de ocupação e minimizar o número de locais de prova, atendendo aos requisitos do ENEM e do INEP de forma eficiente.
+**Resumo:**
+>&emsp;A distribuição de candidatos em locais de provas é um problema logístico relevante e afeta diversos países, inclusive o Brasil, que realizam exames de seleção por meio de avaliações presenciais. Definir uma distribuição adequada considerando critérios como distância, custo e ocupação é uma tarefa desafiadora. Este trabalho trata a tarefa em questão como um problema combinatório de casamento estável e propõe um novo algoritmo de otimização (O2MSM) para a distribuição automática de candidatos a locais de teste. O O2MSM visa encontrar uma correspondência estável entre candidatos e locais de prova, minimizando a distância entre eles e o número de locais de prova e maximizando a taxa de ocupação desses locais. Os resultados mostraram que o O2MSM superou a abordagem baseline, sendo mais eficiente, realizando a distribuição dos candidatos em segundos, e mais eficaz, reduzindo ao máximo o número de locais de prova, vagas e distância dos candidatos.
 
-Pontos de convergência com o problema da Comgás encontram-se na necessidade de alocar recursos limitados (equipes de emergência) a demandas distribuídas geograficamente, com o objetivo de reduzir o tempo de deslocamento e otimizar a utilização dos recursos, de modo similar à minimização das distâncias observada na alocação de candidatos.
+(NETO; MIRANDA; MELLO; NASCIMENTO, 2022)
 
-Como ele diverge do problema, o artigo foca em uma aplicação estática e de caráter acadêmico, voltada à logística de exames, enquanto o problema da Comgás exige uma solução dinâmica e em tempo real para a alocação de equipes de emergência, com restrições específicas de tempo (1 hora para vazamentos e 4 horas para falta de gás) e penalidades financeiras em caso de atraso.
+#### 2.3.1 Pontos Positivos
+<p align="justify"> 
+&emsp;O algoritmo O2MSM demonstrou superioridade em relação às abordagens tradicionais, como alocação aleatória e K-means iterativo, ao equilibrar eficientemente a maximização da taxa de ocupação e a minimização do número de locais de prova. Esta capacidade de otimização multiobjetivo pode ser valiosa para o projeto da Comgás, potencialmente melhorando a alocação de recursos e reduzindo custos operacionais.
 
-Conclui-se que, embora o modelo proposto no artigo ofereça fundamentos sólidos para a otimização na alocação de recursos, sua adaptação ao contexto da Comgás demandará a incorporação de variáveis operacionais e temporais específicas, a fim de desenvolver uma solução robusta para a distribuição das equipes de emergência, reduzindo riscos operacionais e custos associados.
+&emsp;A abordagem iterativa do algoritmo, que progressivamente desabilita locais com baixa taxa de ocupação, resultou em uma significativa melhoria na eficiência da alocação. Na quarta iteração, por exemplo, o número de locais de prova foi reduzido de 100 para 89, atingindo uma taxa de ocupação média de 98,86%. Esta característica adaptativa poderia ser útil para a Comgás na otimização dinâmica da distribuição de equipes de emergência.
 
+&emsp;O método proposto demonstrou capacidade de lidar com um grande volume de dados (88 mil candidatos e 100 locais), sugerindo sua potencial aplicabilidade em cenários de larga escala, como o da Comgás, que lida com múltiplas equipes e chamados em uma extensa área geográfica.
+</p>
 
-As bases bibliográficas consultadas foram: 
-<br>
-&emsp; - EBESCO e Google Acadêmico. Esse artigo em específico for encontrado por meio de pesquisas no **Google Acadêmico**.
-<br>
-<br>
-Palavras chave utilizadas na pesquisa/querie:
-<br>
-> "Algoritmo Gale–Shapley "
+#### 2.3.2 Pontos Negativos
 
+<p align="justify"> 
+&emsp;O algoritmo foi desenvolvido para um cenário estático de alocação acadêmica, diferindo significativamente do ambiente dinâmico e em tempo real enfrentado pela Comgás na distribuição de equipes de emergência. A adaptação para um contexto de alocação em tempo real pode exigir modificações substanciais no algoritmo.
+
+&emsp;O artigo não aborda restrições temporais específicas, como os limites de 1 hora para vazamentos e 4 horas para falta de gás, que são cruciais no contexto da Comgás. A incorporação dessas restrições no algoritmo pode aumentar significativamente sua complexidade.
+
+&emsp;O foco do estudo está na otimização da ocupação e redução de locais, sem considerar fatores como tempo de deslocamento ou urgência dos atendimentos, que são essenciais para o problema da Comgás. A adaptação do algoritmo para incluir estas variáveis pode requerer um esforço considerável de desenvolvimento e teste.
+</p>
