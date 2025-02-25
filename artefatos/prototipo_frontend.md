@@ -24,13 +24,24 @@
 
 <sub>Figura x - Wireframe</sub>
 
-![Wireframe](./assets/ux/...)
+![Wireframe](./assets/ux/wireframe1.png)
+
+<sup>Fonte: Material produzido pelo Grupo 3 (2025)</sup>
+
+<div align="center">
+
+<sub>Figura x - Wireframe</sub>
+
+![Wireframe](./assets/ux/wireframe2.png)
 
 <sup>Fonte: Material produzido pelo Grupo 3 (2025)</sup>
 
 </div>
 
-(descrição do wireframe)
+&emsp;Wireframes mostram sua utilidade ao voltar o foco inicial da equipe para os requisitos funcionais da aplicação, sem preocupação com a parte estética e uma boa disposição visual, uma simples visão preliminar das telas ou páginas de um projeto, que demonstra apenas a organização dos elementos e hierarquia das informações, sem detalhar aspectos visuais. Ter um wireframe é útil para testar ideias e apontar eventuais ajustes antes de se investir em etapas mais elaboradas de design e desenvolvimento, facilitando a validação de funcionalidades, reduzindo futuros custos e direcionando a equipe nas fases seguintes do projeto.
+<br>
+<br>
+&emsp;Nosso wireframe inicial busca explicitar a principal maneira com que o gestor irá interagir com a solução, visualizando informações sobre os gasistas, as homebases e também a distribuição das mesmas no mapa. No caso dos gasistas, o gestor poderá saber seu nome, sua zona de atuação e a homebase para qual ele foi alocado, a visualização das homebases se limita ao seu nome de identificação e sua localização, pois assim caso o gestor preciso informar os gasistas o endereço de sua homebase designada, ele pode. Em uma terceira aba será possível interagir com um mapa de todas as zonas de atuação da Comgás, ao clicar em uma zona o mapa focará nela e o gestor poderá saber como os chamados estão sendo subdivididos em clusters e onde exatamente cada homebase se encontra dentro dos clusters.
 
 ### 3.3 Fluxo do usuário
 
@@ -54,7 +65,7 @@
 
 <div align="center">
 
-<sub>Figura x - Protótipo de média fidelidade</sub>
+<sub>Figura x - Protótipo de alta fidelidade</sub>
 
 ![Protótipo de média fidelidade](./assets/ux/...)
 
