@@ -18,6 +18,11 @@ Palavras chave utilizadas na pesquisa/querie:
 <br>
 > "Algoritmo Húngaro"
 
+#### 2.1.1 Pontos Positivos:
+&emsp;De acordo com [Oliveira & Perreira, 2020] no contexto de carros por aplicativo a mescla do algoritmo hungáro com um algoritmo guloso reduziu em 90% o tempo de execução e 15% o tempo de atendimento para um pedido. O problema que eles encontraram estava diretamente ligado a grande ordem de execução do algoritmo hungáro que tem uma complexidade de $O(n³)$ e a incapacidade do algoritmo guloso em usar dados mais complexos na designação de novos veículos.
+&emsp;O autor [Oliveira & Perreira, 2020] compara os algoritmos Multiobjetivo e Monoobjetivo para entender como eles afetam a complexidade, o tempo de resposta e o resultado final. Essa abordagem demonstra melhoria significativa nos resultados originados pelo Multiobjetivo, pois ele avalia outros pontos como tempo e distância e não apenas a distância como o Monoobjetivo.
+&emsp;É possível utilizar a mesma abordagem para comparar os resultados dos dois tipos de modelos.
+
 ### 2.2 Segundo Artigo 
 #### O PROBLEMA DE ALOCAÇÃO DE DISCIPLINAS E PROFESSORES USANDO O MÉTODO HÚNGARO
 [link para o segundo artigo de referência](https://iea.unifesspa.edu.br/images/EVENTOS/2019/I-CONARA/anais/artigo-matematica/2.2-O-PROBLEMA-DE-ALOCAO-DE-DISCIPLINAS-E-PROFESSORES-USANDO-O-MTODO-HNGARO.pdf)
