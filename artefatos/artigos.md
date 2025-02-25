@@ -18,38 +18,38 @@ Palavras chave utilizadas na pesquisa/querie:
 <br>
 > "Algoritmo Húngaro"
 
-### 2.2 Segundo Artigo 
+### 2.2 Segundo Artigo
 #### O PROBLEMA DE ALOCAÇÃO DE DISCIPLINAS E PROFESSORES USANDO O MÉTODO HÚNGARO
-[link para o segundo artigo de referência](https://iea.unifesspa.edu.br/images/EVENTOS/2019/I-CONARA/anais/artigo-matematica/2.2-O-PROBLEMA-DE-ALOCAO-DE-DISCIPLINAS-E-PROFESSORES-USANDO-O-MTODO-HNGARO.pdf)
-
-<br> <br>
-### 2.2.1 Resumo
-&emsp;O artigo acima detalha sobre a resolução de um problema de alocação de 23 disciplinas escolares para um determinado número de docentes, que distribuirão as aulas em 5 turmas, fazendo uso de um algoritmo chamado de "Método Húngaro". <br>
-&emsp;Para implementar o algoritmo, o autor do artigo assumiu que cada professor deve escolher 5 das 23 matérias disponíveis, atribuindo pesos individuais de cada professor para as matérias na forma de "níveis de interesse". Após colocar esses dados em uma tabela que relaciona os professores com as 5 materias de maior interesse, cada professor é dividido em três (para garantir a correspondência necessária ao utilizar o Método Húngaro) alocado a 3 disciplinas, criando uma tabela maior com 24 docentes e uma disciplina fictícia, deixando a matriz quadrada. 
-<br> <br>
-&emsp;Ao passar essa matriz pelo algoritmo a alocação ótima é obtida, e deve-se então compará-la com a matriz original (obtida ao triplicar o número de professores) e achar suas correspondências, alocando finalmente 3 matérias para cada professor, e um professor fica com apenas duas (por conta da disciplina fictícia criada anteriormente). <br>
-&emsp;O uso do algoritmo húngaro possibilita encontrar a solução ótima para o problema de alocação levando em consideração as demandas de disciplinas e turmas, ao mesmo tempo que conta com a satisfação de cada docente.
-<br> <br>
+**Referência:**
+ARAUJO, A.; CECILIA; CASTRO, O. O PROBLEMA DE ALOCAÇÃO DE DISCIPLINAS E PROFESSORES USANDO O MÉTODO HÚNGARO. [s.l: s.n.]. Disponível em: <https://iea.unifesspa.edu.br/images/EVENTOS/2019/I-CONARA/anais/artigo-matematica/2.2-O-PROBLEMA-DE-ALOCAO-DE-DISCIPLINAS-E-PROFESSORES-USANDO-O-MTODO-HNGARO.pdf>. Acesso em: 25 fev. 2025.
+**Palavras-chave utilizadas na pesquisa:**
+> "Método Húngaro", "Problema de Alocação"
+**Resumo:**
+> Este trabalho propõe uma forma de resolução para o problema de alocação de professores e disciplinas no curso
+de Licenciatura em Matemática no Instituto de Engenharia do Araguaia da Unifesspa. O problema consiste em
+alocar 23 disciplinas que serão ofertadas em 5 turmas no período 2020.2 para um determinado número de
+docentes disponíveis no instituto. Objetivando a resolução do problema, utiliza-se um algoritmo denominado
+Método Húngaro que consiste em operações realizadas sobre uma matriz-custo com correspondência única até
+que seja admissível uma alocação ótima.
+> 
+(ARAUJO; CASTRO, 2020)
 
 ### 2.2.2 Pontos positivos
-&emsp; Relacionando o problema e a solução propostas no artigo com a solução do grupo para a Comgás, o artigo ilustra como estruturar um problema de atribuição em formato de matriz e, em seguida, aplicar uma técnica (Método Húngaro) para obter uma alocação ótima. Esse raciocínio pode ser parcialmente aproveitado na etapa em que se deseja resolver “Qual gasista atende qual chamado (ou cluster) de forma a minimizar custo/distância?” se houver uma correspondência 1 a 1 ou similar. Outra técnica utilizada no problema dos professores que também podemos usar em nossa solução é a atribuição de pesos, pois, no artigo, a matriz-custo contém pesos (preferência do professor), e no caso da Comgás, pode haver uma matriz de custos baseada em distância, gravidade do chamado, tempo de deslocamento etc. Em ambos os casos, define-se uma métrica para “custo” ou “benefício” de associar um agente (professor ou gasista) a uma tarefa (disciplina ou chamado/cluster), permitindo que se usem métodos de otimização. 
-<br> <br>
+<p align="justify"> 
+&emsp;De modo análogo à abordagem proposta no artigo, a solução desenvolvida para a Comgás pode valer-se da representação do problema de atribuição em formato de matriz, aliada à aplicação de uma técnica de otimização, como o Método Húngaro, para obtenção de alocações ótimas. Esse procedimento mostra-se particularmente relevante na etapa em que se busca determinar “qual gasista atende qual chamado, de modo a minimizar custo ou distância?”, sobretudo quando houver correspondência 1 a 1 entre agentes e tarefas. 
+<br>
+&emsp;Outra técnica em comum entre o problema de alocação de professores do artigo e a solução para a Comgás é a atribuição de pesos. Enquanto, no artigo, a matriz-custo incorpora a preferência dos docentes, no caso da Comgás, pode-se estabelecer uma matriz de custos baseada em critérios como distância, gravidade do chamado e tempo de deslocamento. Em ambos os cenários, define-se uma métrica que representa o “custo” ou o “benefício” de relacionar um agente (professor ou gasista) a uma tarefa (disciplina ou chamado), permitindo a aplicação de métodos de otimização. 
+</p>
+<br>
 
 ### 2.2.3 Pontos negativos
-&emsp;Agora abordando os pontos em que o artigo diverge do que queremos alcançar com a nossa solução, podemos começar falando na diferente dinamicidade dos dois problemas, pois, enquanto no artigo só foi preciso alocar os professores às matérias uma única vez, o nosso algoritmo envolve a realocação recorrente de diferentes gasistas para diferentes homebases, que por sua vez também tem sua posição recalculada a cada turno. Além disso, nossa solução prevê uma abordagem  mais ampla, envolvendo grafos, problemas de localização (homebases), entre outros. O artigo, por sua vez, foca unicamente no método húngaro e não explora variações de fluxos em rede, problemas de clusterização ou roteamento de múltiplas visitas, ou seja, possui um escopo muito menor. 
-<br> <br>
-&emsp;Como podemos ver a partir da análise do artigo e das informações que temos sobre a nossa solução para a Comgás, há utilidade em observar a estrutura e implementação do método húngaro para a parte de atribuição de chamadas a gasistas, contudo, a abordagem no artigo não contempla o cenário dinâmico, tampouco os aspectos de clusterização e homebases que são essenciais à solução que a Comgás necessita.
-<br><br>
+<p align="justify">
+&emsp;Observa-se, todavia, uma divergência quanto à dinamicidade dos problemas. Enquanto no artigo a alocação de professores às disciplinas ocorre apenas uma vez, na solução proposta para a Comgás torna-se necessária a realocação recorrente de diferentes gasistas para diferentes homebases, cuja localização também é recalculada a cada turno. Ademais, o escopo da solução exigida pela Comgás é mais amplo, visto que envolve não apenas técnicas baseadas em grafos, mas também um pré-processamento focado em clusterização e problemas de localização.
+<br>
+&emsp;Logo, embora o método húngaro apresentado no artigo seja útil para a etapa de atribuição de chamados aos gasistas, sua aplicação direta não abrange o caráter dinâmico que a Comgás necessita. Dessa forma, o uso dos conceitos apresentados no artigo deve ser adaptado para contemplar a realocação contínua e a atualização constante dos parâmetros de custo, elementos fundamentais à operacionalização da solução na Comgás.
+</p> 
+<br>
 
-
-As bases bibliográficas consultadas foram: 
-<br>
-&emsp; - EBESCO e Google Acadêmico. Esse artigo em específico for encontrado por meio de pesquisas no **Google Acadêmico**.
-<br>
-<br>
-Palavras chave utilizadas na pesquisa/querie:
-<br>
-> "Algoritmo Húngaro"
 
 ### 2.3 Terceiro Artigo 
 #### A Novel One-to-Many Matching Method for the Assignment Problem: An ENEM Case Study
