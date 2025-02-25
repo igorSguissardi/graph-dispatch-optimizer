@@ -146,45 +146,17 @@
 
 1. **Fluxo de geração automática de home bases a partir dos chamados**:
 
-&emsp;Objetivo: O gestor analisa os dados dos chamados e permite que o sistema gere automaticamente as home bases mais estratégicas.
-
-
-    - O gestor acessa a aba "Infos" para visualizar os relatórios de chamados por zona.
-
-    - Ele analisa a distribuição dos chamados e identifica onde há maior demanda.
-
-    - O gestor acessa a aba "Home Base" e clica em "Gerar Home Bases" e insere o relatório de chamados.
-
-    - O sistema processa os dados e sugere novas localizações para as home bases com base nos padrões de chamados.
-
-    - As novas home bases são exibidas no mapa.
-
-    - O gestor pode visualizar o relatório atualizado e validar a nova distribuição.
-
+&emsp;Neste fluxo, o gestor inicia sua análise na aba “Infos”, onde visualiza relatórios detalhados sobre os chamados por zona. A partir dessas informações, ele identifica as áreas de maior demanda e, em seguida, acessa a aba “Home Base”. Nessa tela, o gestor clica no botão “Gerar Home Bases” e insere o relatório de chamados para que o sistema processe os dados. Com base nos padrões de chamados e na distribuição das ocorrências, a aplicação sugere novas localizações estratégicas para as home bases, exibindo-as no mapa para fácil visualização. Por fim, o gestor pode conferir um relatório atualizado, validar a nova distribuição proposta e, caso necessário, ajustar detalhes antes de oficializar as novas home bases. Esse processo otimiza o posicionamento das equipes sem exigir configurações manuais extensas, garantindo uma alocação mais eficiente dos recursos.
 &emsp;Valor agregado: Otimiza automaticamente as home bases, garantindo um posicionamento mais eficiente sem necessidade de ajustes manuais.
 
 2. **Fluxo de designação automática do gasista**:
 
-&emsp;Objetivo: Garantir que o gasista mais próximo e disponível seja alocado para um chamado dentro do Tempo de Atendimento de Emergência (TAE).
-
-    - O gestor acessa a aba "Gasista", onde encontra a lista de gasistas com seus status (Livre/Ocupado) e chamados em andamento.
-    - O gestor aperta o botão "gerar alocação" para alocar um gasista a um chamado
-    - O gestor preenche as informações sobre o chamado
-    - O sistema sugere automaticamente o gasista ideal para o chamado.
-
+&emsp;Para agilizar o atendimento aos chamados, neste fluxo, o gestor acessa a aba “Gasista”, onde encontra uma lista de profissionais com seus respectivos status (Livre ou Ocupado) e a relação de chamados em andamento. Quando surge a necessidade de alocar um gasista, o gestor clica em “Gerar Alocação” e preenche as informações do chamado, como localidade e prioridade. A aplicação então processa os dados e sugere automaticamente o gasista ideal, levando em conta fatores como proximidade, disponibilidade e o Tempo de Atendimento de Emergência (TAE). Dessa forma, o gestor consegue reduzir atrasos, distribuir a carga de trabalho de maneira inteligente e manter o foco em outras tarefas estratégicas, enquanto o sistema cuida da alocação com eficiência.
 &emsp;Valor agregado: Reduz atrasos e melhora a eficiência operacional.
 
 3. **Fluxo de análise de Informações**:
 
-&emsp;Objetivo: Permitir que o gestor visualize métricas e relatórios operacionais para embasar decisões estratégicas.
-
-    - O gestor acessa a aba "Infos" para visualizar dados operacionais.
-    - Ele analisa:
-        - Quantidade de chamados por zona.
-        - Número de gasistas livres e ocupados.
-        - Tempo de Atendimento de Emergência (TAE) geral e por zona.
-        - Chamados em andamento (pendentes vs. em atendimento).
-
+&emsp;No terceiro fluxo, o gestor volta à aba “Infos” para ter acesso a um painel completo de métricas e relatórios operacionais. Ali, é possível verificar a quantidade de chamados por zona, o número de gasistas livres e ocupados, bem como o TAE geral e segmentado por região. Além disso, o gestor visualiza o status dos chamados em andamento, identificando aqueles que estão pendentes ou já em atendimento. Esses indicadores fornecem uma visão clara do desempenho operacional e servem como base para ajustes proativos na estratégia de alocação de recursos, contribuindo para uma melhoria contínua no atendimento e na satisfação dos clientes
 &emsp;Valor agregado: O gestor tem uma visão clara da operação, permitindo ajustes proativos para melhorar a eficiência do atendimento.
 
 
