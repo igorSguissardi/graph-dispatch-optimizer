@@ -28,6 +28,8 @@
 
 <sup>Fonte: Material produzido pelo Grupo 3 (2025)</sup>
 
+</div>
+
 <div align="center">
 
 <sub>Figura x - Wireframe</sub>
