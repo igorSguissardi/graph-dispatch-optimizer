@@ -19,9 +19,22 @@ Palavras chave utilizadas na pesquisa/querie:
 > "Algoritmo Húngaro"
 
 #### 2.1.1 Pontos Positivos:
-&emsp;De acordo com [Oliveira & Perreira, 2020] no contexto de carros por aplicativo a mescla do algoritmo hungáro com um algoritmo guloso reduziu em 90% o tempo de execução e 15% o tempo de atendimento para um pedido. O problema que eles encontraram estava diretamente ligado a grande ordem de execução do algoritmo hungáro que tem uma complexidade de $O(n³)$ e a incapacidade do algoritmo guloso em usar dados mais complexos na designação de novos veículos.
-&emsp;O autor [Oliveira & Perreira, 2020] compara os algoritmos Multiobjetivo e Monoobjetivo para entender como eles afetam a complexidade, o tempo de resposta e o resultado final. Essa abordagem demonstra melhoria significativa nos resultados originados pelo Multiobjetivo, pois ele avalia outros pontos como tempo e distância e não apenas a distância como o Monoobjetivo.
-&emsp;É possível utilizar a mesma abordagem para comparar os resultados dos dois tipos de modelos.
+<p align="justify">
+&emsp;De acordo com [Oliveira & Pereira, 2020], no contexto de carros por aplicativo, a mescla do algoritmo húngaro com um algoritmo guloso reduziu em 90% o tempo de execução e 15% o tempo de atendimento para um pedido. O problema que eles abordaram estava diretamente ligado à grande ordem de execução do algoritmo húngaro, que tem uma complexidade de $O(n³)$, e à incapacidade do algoritmo guloso em usar dados mais complexos ou resolver problemas multiobjetivo na designação de novos veículos.
+
+&emsp;Os autores [Oliveira & Pereira, 2020] comparam os algoritmos multiobjetivo e monoobjetivo para entender como eles afetam a complexidade, o tempo de resposta e o resultado final. Essa abordagem demonstra melhoria significativa nos resultados originados pelo multiobjetivo, pois ele avalia múltiplos critérios, como tempo e distância, em uma única equação.
+
+&emsp;A aplicação dessa abordagem ao nosso projeto oferece uma nova perspectiva para a resolução do problema, considerando que atualmente utilizamos um algoritmo monoobjetivo com 3 variáveis de entrada e 1 de saída. A implementação de um modelo multiobjetivo poderia potencialmente melhorar a eficiência e a qualidade das soluções encontradas para o problema de designação de veículos autônomos no contexto da Comgás.
+</p>
+
+#### 2.1.1 Pontos Negativos:
+<p align="justify">
+&emsp;A implementação do algoritmo húngaro-guloso exigiria uma customização significativa para atender às necessidades específicas da Comgás, o que poderia resultar em um processo custoso e demorado de desenvolvimento e implementação.
+
+&emsp;A integração de um novo sistema de roteirização com os sistemas existentes da Comgás pode apresentar desafios técnicos e operacionais não abordados no artigo original, potencialmente complicando a implementação.
+
+&emsp;O algoritmo atualmente utilizado tem como objetivo único e exclusivo o cumprimento do Tempo de Atendimento à Emergência (TAE), não havendo uma necessidade de reduzir custos operacionais ou otimizar o tempo de atendimento e as distâncias. Assim, a implementação de um algoritmo multiobjetivo poderia ser considerada desnecessária e complexa para o contexto específico do problema.
+</p>
 
 ### 2.2 Segundo Artigo 
 #### O PROBLEMA DE ALOCAÇÃO DE DISCIPLINAS E PROFESSORES USANDO O MÉTODO HÚNGARO
