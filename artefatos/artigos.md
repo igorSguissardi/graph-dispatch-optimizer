@@ -22,8 +22,10 @@ Palavras chave utilizadas na pesquisa/querie:
 #### O PROBLEMA DE ALOCAÇÃO DE DISCIPLINAS E PROFESSORES USANDO O MÉTODO HÚNGARO
 **Referência:**
 ARAUJO, A.; CECILIA; CASTRO, O. O PROBLEMA DE ALOCAÇÃO DE DISCIPLINAS E PROFESSORES USANDO O MÉTODO HÚNGARO. [s.l: s.n.]. Disponível em: <https://iea.unifesspa.edu.br/images/EVENTOS/2019/I-CONARA/anais/artigo-matematica/2.2-O-PROBLEMA-DE-ALOCAO-DE-DISCIPLINAS-E-PROFESSORES-USANDO-O-MTODO-HNGARO.pdf>. Acesso em: 25 fev. 2025.
+
 **Palavras-chave utilizadas na pesquisa:**
 > "Método Húngaro", "Problema de Alocação"
+>
 **Resumo:**
 > Este trabalho propõe uma forma de resolução para o problema de alocação de professores e disciplinas no curso
 de Licenciatura em Matemática no Instituto de Engenharia do Araguaia da Unifesspa. O problema consiste em
