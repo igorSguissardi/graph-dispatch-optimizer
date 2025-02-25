@@ -1,0 +1,84 @@
+Worker: {
+  shape: class
+
+  name: String
+  region: String
+  zone: Zone
+  initHour: long
+  endHour: long
+  homeBase: HomeBase
+  address: Address
+}
+
+Service: {
+  shape: class
+
+  occurrenceUnix: long
+  initUnix: long
+  endUnix: long
+  typeCode: String
+  category: char
+  idNote: String
+  city: String
+  region: String
+  status: String
+  severity: String
+  worker: Worker
+  address: Address
+}
+
+Zone: {
+  shape: class
+
+  region: String
+  city: String
+}
+
+HomeBase: {
+  shape: class
+
+  id: Integer
+  address: Address
+}
+
+Address: {
+  shape: class
+
+  latitude: long
+  longitude: long
+  street: String
+  city: String
+  state: String
+  cep: long
+  zone: Zone
+}
+
+Service -> Worker: {
+  target-arrowhead.shape: triangle
+  target-arrowhead.style.filled: false
+}
+
+Worker -> HomeBase: {
+  target-arrowhead.shape: triangle
+  target-arrowhead.style.filled: false
+}
+
+Address -> Zone: {
+  target-arrowhead.shape: triangle
+  target-arrowhead.style.filled: false
+}
+
+Service -> Address: {
+  target-arrowhead.shape: triangle
+  target-arrowhead.style.filled: false
+}
+
+HomeBase -> Address: {
+  target-arrowhead.shape: triangle
+  target-arrowhead.style.filled: false
+}
+
+Worker -> Address: {
+  target-arrowhead.shape: triangle
+  target-arrowhead.style.filled: false
+}
