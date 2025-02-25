@@ -4,19 +4,28 @@
 
 ### a) Contexto do Problema
 
-&emsp;A Comgás tem como necessidade cumprir a TAE (Tempo de Atendimento à Emergência) em caso de qualquer chamado emergencial feito por um de seus clientes, ou seja, em caso de alguma emergência, como vazamentos, por exemplo, nossos parceiros devem enviar um gasista em até uma hora do momento de chamado. Dito isso, existem diversas formas pelas quais o tempo de atendimento pode ser otimizado e reduzido. Em função disso a nossa solução pode se dividir em três formas de utilziação de algoritmos e grafos para otimização desse processo:
+&emsp;A Comgás tem como necessidade cumprir a TAE (Tempo de Atendimento à Emergência) em caso de qualquer chamado emergencial feito por um de seus clientes, ou seja, em caso de alguma emergência, como vazamentos, por exemplo, nossos parceiros devem enviar um gasista em até uma hora do momento de chamado. Dito isso, existem diversas formas pelas quais o tempo de atendimento pode ser otimizado e reduzido. Em função disso a nossa solução pode se dividir em três formas de utiliziação de algoritmos padrões e utilizando grafos para otimização desse processo:
 
-- Designar dinamicamente os gasistas em atendimentos.
+#### Pré-processamento de dados
 
-&emsp;Um algoritmo de designação que define qual o melhor gasista para atender um chamado. Leva-se em conta fatores como gravidade do chamado, distância do gasista, tempo de TAE, entre outros, para definir automaticamente qual o melhor gasista para um atendimento.
+- Alocar gasistas a quantidade correta de gasista nas diferentes zonas, considerando a quantidade de chamados abertos no passado. 
+
+&emsp;Levando em conta a demanda histórica dos chamados da Comgás, um algorítmo simples (que não utiliza grafos) irá analizar qual é a proporção de números de chamados que ocorreram em cada Zona de Atendimento, e nos baseando nesse número de ocorrencias em cada zona de atendimento, é possível alocar proporcionalmente os gasistas para as zonas de atendimento, seguindo a proporção de chamados ocorridos em cada zona. As zonas com maior quantidade de chamados abertos receberão uma maior quantidade de gasistas, as zonas com menos quantidade de chamados abertos receberão menos gasistas.
 
 - Decidir as home bases dos gasistas de maneira a maximizar a eficiência.
 
-&emsp;Baseado nos dados históricos de chamados da Comgás, será desenvolvido um algoritmo para definir o ponto inicial (_home base_) de um gasista para otimizar seu tempo de resposta a possíveis chamados na zona.
+&emsp;Baseado-se nos dados históricos de chamados da Comgás, será aplicado um algorítmo de Machine Learning, como o K-means, por exemplo, para dividir os atendimentos dentro de uma zona em diferentes 'clusters'. Esses 'clusters' serão utilizados como base para definir o ponto inicial (_home base_) de cada gasista, e o objetivo de alocar da melhor forma possível é otimizar o tempo de resposta a possíveis chamados. Será feito um algorítmo que triangula a localização dos chamados que foram abertos em um mesmo 'cluster', e basenado-se nessas localizações, ele irá definir qual é o melhor local que as home bases devem ser alocadas;;
 
-- Alocar gasistas em diferentes zonas, considerando a demanda em tempo real. 
+##### Observação <br>
+&emsp;É importante ressaltar que o objetivo principal dos alunos que estão realizando esse projeto é construir o algorítmo de grafos (que resolve o problema de designação descrito no tópico a seguir), será colocada prioridade de execução na criação desse algorítmo de grafos. No entanto, o parceiro de projeto Comgás demonstrou interesse na resolução desses problemas de pré-processamento que não estão relacionados diretamente com algorítmos de grafos, mas o grupo colocará esforço nisso para que possamos entregar uma resolução satisfatória do problema como um todo. 
 
-&emsp;Levando em conta a demanda momentânea e histórica dos chamados da Comgás, gasistas devem ser destinados as zonas que tem mais demandas no momento. 
+&emsp;Também, é importante apontar que existe a possibilidade desses algorítmos utilizados no pré-processamento de dados não serem ótimos, ou seja, não serem os melhores possíveis a serem implementados, isso pode acontecer pois o grupo não fará pesquisas matemática mais aprofundadas e testes algorítmicos tendo como base esses algorítmos. Faremos pesquisas breves para entender qual melhor se encaixa, implementaremos os algorítmos e fazermos testes para ver se estão funcionando.
+
+#### Criação do algoritmo de grafos
+
+- Designar dinamicamente os gasistas em atendimentos.
+
+&emsp;Um algoritmo de designação que define qual o melhor gasista para atender um chamado. Leva-se em conta fatores como gravidade do chamado, distância do gasista, tempo de TAE, entre outros, para definir automaticamente qual o melhor gasista para ser designado a um atendimento. A modelagem matemática e as escolhas dos algorítmos que podem ser utilizados estão bem detalhadas nos tópicos seguintes desse mesmo documento.
 
 ### b) Dados Disponíveis e Relevantes
 
