@@ -35,11 +35,12 @@ Para o desenvolvimento desta solução, utilizou-se o histórico de chamados for
 Inicialmente, agregam-se os chamados por região para calcular seu total. Com base nesse total realizamos uma divisão por zona (Z) que diz a porcentagem de chamados que correspondem a cada uma delas. Como na Equação 1:
 </p>
 
-$$ \% Z = \frac{\text{Numero de chamados na zona Z}}{\text{Numero total de chamados}} \times 100 $$
+$$ \text{Percentual p/ Zona} = \frac{\text{Número de chamados na zona Z}}{\text{Número total de chamados}} \times 100 $$
 
 <div align="right">
-
+  
 <sup>**Equação 1**</sup>
+
 </div>
 
 <p align="justify">
