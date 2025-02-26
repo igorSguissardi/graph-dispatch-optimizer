@@ -19,11 +19,11 @@ public class Address {
      * @param zone      a zona associada ao endereço
      */
     public Address(long latitude, long longitude, String street, String city, Zone zone) {
-        this.latitude = latitude;
-        this.longitude = longitude;
-        this.street = street;
-        this.city = city;
-        this.zone = zone;
+        this.latitude = setLatitude(latitude);
+        this.longitude = setLongitude(longitude);
+        this.street = setStreet(street);
+        this.city = setCity(city);
+        this.zone = setZone(zone);
     }
 
     /**

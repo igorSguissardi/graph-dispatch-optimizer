@@ -13,8 +13,8 @@ public class HomeBase {
      * @param address o endereço da base operacional
      */
     public HomeBase(Integer id, Address address) {
-        this.id = id;
-        this.address = address;
+        this.id = setId(id);
+        this.address = setAddress(address);
     }
 
     /**

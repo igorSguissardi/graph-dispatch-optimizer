@@ -19,12 +19,12 @@ public class Worker {
      * @param homeBase a base de atuação do trabalhador
      */
     public Worker(String name, String region, int initHour, int endHour, HomeBase homeBase) {
-        this.name = name;
-        this.region = region;
-        this.initHour = initHour;
-        this.endHour = endHour;
-        this.homeBase = homeBase;
-    }
+        this.name = setName(name);
+        this.region = setRegion(region);
+        this.initHour = setInitHour(initHour);
+        this.endHour = setEndHour(endHour);
+        this.homeBase = setHomeBase(homeBase);
+        }
 
     /**
      * Retorna o nome do trabalhador.

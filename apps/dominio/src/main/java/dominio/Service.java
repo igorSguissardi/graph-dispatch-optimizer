@@ -32,16 +32,16 @@ public class Service {
     public Service(long occurrenceUnix, long initUnix, long endUnix, int typeCode, 
                    String category, String region, String status, int severity, 
                    Worker worker, Address address) {
-        this.occurrenceUnix = occurrenceUnix;
-        this.initUnix = initUnix;
-        this.endUnix = endUnix;
-        this.typeCode = typeCode;
-        this.category = category;
-        this.region = region;
-        this.status = status;
-        this.severity = severity;
-        this.worker = worker;
-        this.address = address;
+        this.occurrenceUnix = setOccurrenceUnix(occurrenceUnix);
+        this.initUnix = setInitUnix(initUnix);
+        this.endUnix = setEndUnix(endUnix);
+        this.typeCode = setTypeCode(typeCode);
+        this.category = setCategory(category);
+        this.region = setRegion(region);
+        this.status = setStatus(status);
+        this.severity = setSeverity(severity);
+        this.worker = setWorker(worker);
+        this.address = setAddress(address);
     }
 
     /**
