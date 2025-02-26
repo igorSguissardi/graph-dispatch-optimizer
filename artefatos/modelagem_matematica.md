@@ -194,3 +194,45 @@ A restrição que cada variavel deve seguir são:
 &emsp;O algoritmo de designação é uma técnica que busca a melhor correspondência entre dois conjuntos, no nosso contexto, definindo qual gasista deve ficar reponsável pelo atendimento das emergências. Este algoritmo permite determinar, a alocação ótima que atende às restrições e objetivos estabelecidos. Uma dessas restrições, por exemplo, seria o tempo mínimo necessário para chegar a um atendimento, e a somatórias dos fatores (dados) de um gasista com um chamado não poderiam exedê-la, e caso o fizessem ele não seria designado para atende-lo.
 
 &emsp;Para a tomada de decisão, serão utilizados diversos dados relacionados ao gasista e o chamado de emergência como: gravidade, tempo, categorias, entre outros. Dessa forma, as decisões de alocação não são feitas de forma arbitrária, mas sim através de um processo que busca sempre a eficiência máxima, cumprindo sempre as restrições definidas previamente.
+
+## 3. Seleção de Algoritmos
+
+### _Hungarian Algorithm_
+
+&emsp;O algoritmo Húngaro (_Hungarian Algorithm_), é uma técnica de complexidade polinomial responsável por resolver problemas de designação, seu principal objetivo é encontrar a combinação de designações que, somadas, representem o menor custo ao alocar recursos entre diferentes tarefas. Para isso, ele trabalha sobre o pressuposto de que o ótimo é representado pelo menor valor possível entre os recursos e tarefas. Ele é pertinente para nosso projeto, pois nossa modelagem prevê, de forma análoga ao algoritmo húngaro, que as melhores combinações entre gasista e chamado (recurso e tarefa) se dão por uma expressão de custo, gasto ou valor que para ser ótimo, deve ser o menor possível.
+
+&emsp;Esse algoritmo resolve a atribuição atravez de sucessivas operações com matrizes, nas quais todas as combinações de designações recurso/tarefa são representadas em uma matriz NxN. Esse processo de designação, apesar de ser classificado como O(n³), uma alta complexidade, pode ser útil no contexto do projeto, uma vez que a quantidade de gasistas e chamados por zonas serão dados por valores pequenos, caso fossem valores maiores, esse algoritmo teria dificuldades de escalabilidade.
+
+#### Vantagens do _Hungarian Algorithm_
+
+- **Solução Ótima Total**: O algoritmo, traz como resultado, uma solução que representa o menor custo total daquela situação.
+
+- **Método Derterminístico**: Mediante a mesma entrada, ele sempre terá a mesma saída. Gerando previsibilidade e constância.
+
+#### Desvantagens do _Hungarian Algorithm_
+
+- **Alta Complexidade**: O algoritmo apresenta uma alta complexidade, O(n³). Apesar de não ser um fator limitante no contexto do nosso projeto, pode gerar futuros problemas de escalabilidade no projeto.
+
+- **Estrutura Fixa**: O algoritmo foi desenvolvido para matrizes quadradas, ou seja, valores iguais de cada grupo. Por isso, quando tivermos valores diferentes de gasistas e chamados em algum momento, é preciso fazer regras adicionais no algoritmo.
+
+### _Gale–Shapley algorithm_
+
+&emsp;O algoritmo Gale-Shapley, é um algoritmo desenvolvido para resolver o problema do casamento estável (_stable matching problem_). Esse problema representa a busca por emparelhar dois grupos (o exemplo mais característico é o de homens e mulheres, por isso chamado de problema do casamento estável) de quantidades iguais, de forma que nenhum par de elementos, um de cada grupo, prefira ser emparelhado com outro elemento, a não ser os atuais. Ele funciona a partir de propostas feitas de um grupo para outro, levando como exemplo o contexto dos casamentos, onde os homens enviam propostas, as mulheres, seguindo uma ordem de preferência pré-definida, escolhem as ofertas que melhor se alinham a essa hierarquia, formando assim, um casal estável. É chamado de união "estável", pois os pares atuais são as melhores combinações para cada um deles e por isso, não devem mudar. Esse algoritmo pode ser adaptado ao nosso contexto uma vez que queremos garantir que cada "par" gasista-ocorrência sejam as melhores combinações possíveis, criando uma situação "estável" para cada um deles. 
+
+&emsp;No contexto do nosso problema, o algoritmo resolveria as associações entre os dois conjuntos, gasistas e chamados, garantindo uma solução estável para cada um. Para isso, ele opera em complexidade O(n²), em seu pior caso. Apesar da compelxidade quadrática, para nosso contexto, onde seráo analisados apenas algumas centenas de gasistas, pode apresentar uma solução satisfatória para nosso projeto. 
+
+#### Vantagens do _Gale–Shapley_
+
+- **Eficiência computacional**: Ao comparar com o algoritmo Húngaro, que é O(n³), ele possui uma melhor performance, com menor complexidade, O(n²).
+
+- **Garantia de estabilidade**: O algoritmo sempre encontra um união estável, ou seja, não haverá nenhum elemento que prefira estar com outro par.
+
+- **Preferência para quem propõe**: O grupo de elementos que faz a proposição tem como resultado a melhor combinação possível. Logo, caso nosso contexto queira favorecer um dos grupos, ou tendo garantida sua combinação ótima, isso pode ser uma vantagem.
+
+#### Desvantagens do _Gale–Shapley_
+
+- **Preferência para quem propõe**: O grupo de elementos que faz a proposição tem como resultado a melhor combinação possível. Por isso, caso o nosso contexto tenha de favorecer ambos os lados igualmente, isso pode ser uma desvantagem.
+
+- **Não otimiza o custo total**: A combinação encontrada pelo algoritmo não necessariamente encontrará a solução com menor custo total, mas sim uma combinação em que os pares são todos estáveis.
+
+- **Sensibilidades a empates**: O algoritmo prevê que quem recebe as propostas tenha uma ordenação definida, por isso, em caso de empates - propostas com valores iguais para o elemento receptor - o algoritmo deve criar alguma regra adicional para decidir.
