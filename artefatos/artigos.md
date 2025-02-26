@@ -77,7 +77,7 @@ que seja admissível uma alocação ótima.
 #### A Novel One-to-Many Matching Method for the Assignment Problem: An ENEM Case Study
 
 **Referência:**
-SANTOS, H. G. et al. A Novel One-to-Many Matching Method for the Assignment Problem: An ENEM Case Study. In: ENCONTRO NACIONAL DE INTELIGÊNCIA ARTIFICIAL E COMPUTACIONAL (ENIAC), 2022, São Paulo. Anais [...]. Porto Alegre: Sociedade Brasileira de Computação, 2022. p. 506-517.
+SANTOS, H. G. et al. A Novel One-to-Many Matching Method for the Assignment Problem: An ENEM Case Study. In: ENCONTRO NACIONAL DE INTELIGÊNCIA ARTIFICIAL E COMPUTACIONAL (ENIAC), 2022, São Paulo. Porto Alegre: Sociedade Brasileira de Computação, 2022. p. 506-517.
 
 **Palavras-chave utilizadas na pesquisa:**
 
@@ -106,3 +106,10 @@ SANTOS, H. G. et al. A Novel One-to-Many Matching Method for the Assignment Prob
 
 &emsp;O foco do estudo está na otimização da ocupação e redução de locais, sem considerar fatores como tempo de deslocamento ou urgência dos atendimentos, que são essenciais para o problema da Comgás. A adaptação do algoritmo para incluir estas variáveis pode requerer um esforço considerável de desenvolvimento e teste.
 </p>
+
+### Bibliografia:
+OLIVEIRA, S.; PEREIRA, M. A. Designação de Veículos Autônomos em Abordagens Monoobjetivo e Multiobjetivo. In: BRAZILIAN SYMPOSIUM ON GEOINFORMATICS, XXI, 2020. Disponível em: https://www.researchgate.net/publication/347031809_Designacao_de_Veiculos_Autonomos_em_Abordagens_Mono-_objetivo_e_Multiobjetivo. Acesso em: 25 fev. 2025.
+
+ARAUJO, A.; CECILIA; CASTRO, O. O PROBLEMA DE ALOCAÇÃO DE DISCIPLINAS E PROFESSORES USANDO O MÉTODO HÚNGARO. [s.l: s.n.]. Disponível em: https://iea.unifesspa.edu.br/images/EVENTOS/2019/I-CONARA/anais/artigo-matematica/2.2-O-PROBLEMA-DE-ALOCAO-DE-DISCIPLINAS-E-PROFESSORES-USANDO-O-MTODO-HNGARO.pdf. Acesso em: 25 fev. 2025.
+
+NETO, G. F. et al. A Novel One-to-Many Matching Method for the Assignment Problem: An ENEM Case Study. Anais do XIX ENCONTRO NACIONAL DE INTELIGÊNCIA ARTIFICIAL E COMPUTACIONAL (ENIAC 2022), p. 164–173, 28 nov. 2022. Disponível em: https://sol.sbc.org.br/index.php/eniac/article/view/22779. Acesso em: 25 fev. 2025.
