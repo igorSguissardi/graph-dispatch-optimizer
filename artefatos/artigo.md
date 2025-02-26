@@ -1,4 +1,11 @@
-# Artigo G3 - 100Gas
+<div align="center">
+
+# Roteirização de Equipes de Emergência para Distribuição de Gasistas em Pontos de Demanda
+
+**Vinicius T. Passos, Pedro P. Rodrigues, Pedro A. B. Martins, Felipe M. Elgenneni, Lucas R. Jorge, Igor P. S. Oliveira**
+
+</div>
+
 <br>
 
 ## 1. MATERIAIS E MÉTODOS
