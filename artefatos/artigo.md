@@ -5,7 +5,7 @@
 
 ### 1.1 Materiais e Fonte de dados
 <p align="justify">
-Para o desenvolvimento desta solução, utilizou-se o histórico de chamados fornecido pela Comgás, contendo informações como data, horário, tipo de ocorrência, gravidade, localização (coordenadas geográficas ou endereços) e etc. Cada chamado foi previamente categorizado de acordo com a zona de atendimento, permitindo a análise estatística e geoespacial dos dados. As principais ferramentas utilizadas para o processamento e análise dos chamados foram:
+&emsp;Para o desenvolvimento desta solução, utilizou-se o histórico de chamados fornecido pela Comgás, contendo informações como data, horário, tipo de ocorrência, gravidade, localização (coordenadas geográficas ou endereços) e etc. Cada chamado foi previamente categorizado de acordo com a zona de atendimento, permitindo a análise estatística e geoespacial dos dados. As principais ferramentas utilizadas para o processamento e análise dos chamados foram:
 </p>
 
 - **Linguagens de Programação**: 
@@ -32,7 +32,7 @@ Para o desenvolvimento desta solução, utilizou-se o histórico de chamados for
 
 #### 1.2.1 Método de Alocação de Gasistas por Zona
 <p align="justify">
-Inicialmente, agregam-se os chamados por região para calcular seu total. Com base nesse total realizamos uma divisão por zona (Z) que diz a porcentagem de chamados que correspondem a cada uma delas. Como na Equação 1:
+&emsp;Inicialmente, agregam-se os chamados por região para calcular seu total. Com base nesse total realizamos uma divisão por zona (Z) que diz a porcentagem de chamados que correspondem a cada uma delas. Como na Equação 1:
 </p>
 
 $$ \text{Percentual p/ Zona} = \frac{\text{Número de chamados na zona Z}}{\text{Número total de chamados}} \times 100 $$
@@ -44,12 +44,12 @@ $$ \text{Percentual p/ Zona} = \frac{\text{Número de chamados na zona Z}}{\text
 </div>
 
 <p align="justify">
-A partir desses valores, procede-se à alocação proporcional de gasistas, de forma que, se uma zona representa 5% dos chamados, então 5% do efetivo total de gasistas disponíveis é destinado a essa mesma zona. Este procedimento assegura uma distribuição inicial coerente com a demanda histórica, otimizando a disponibilidade de equipes em relação ao volume de ocorrências.
+&emsp;A partir desses valores, procede-se à alocação proporcional de gasistas, de forma que, se uma zona representa 5% dos chamados, então 5% do efetivo total de gasistas disponíveis é destinado a essa mesma zona. Este procedimento assegura uma distribuição inicial coerente com a demanda histórica, otimizando a disponibilidade de equipes em relação ao volume de ocorrências.
 </p>
 
-### 1.2.2 Clusterização Intra-Zona (K-Means)
+#### 1.2.2 Clusterização Intra-Zona (K-Means)
 <p align="justify">
-Após a alocação macro por zona, analisa-se cada zona individualmente para melhor distribuição interna de gasistas. Para isso, utiliza-se o algoritmo de K-Means, que encontra o ponto K mais próximo de todos pontos de chamados com base em suas coordenadas geográficas. O processo de clusterização segue os seguintes passos:
+&emsp;Após a alocação macro por zona, analisa-se cada zona individualmente para melhor distribuição interna de gasistas. Para isso, utiliza-se o algoritmo de K-Means, que encontra o ponto K mais próximo de todos pontos de chamados com base em suas coordenadas geográficas. O processo de clusterização segue os seguintes passos:
 
 1. **Normalização dos Dados**: padronizam-se as coordenadas (latitude e longitude) quando necessário, de modo a garantir que distâncias entre pontos tenham a mesma escala de comparação.
 2. **Definição do Número de Clusters (k)**: Com base nos dados fornecidos pelo parceiro, identificamos que o número de homebases corresponde ao número de gasistas em uma zona. Portanto, definiremos o valor de k pelo número de gasistas em determinada zona.
@@ -57,22 +57,22 @@ Após a alocação macro por zona, analisa-se cada zona individualmente para mel
 4. **Identificação de Clusters**: cada cluster representa uma região de maior concentração de chamados dentro da zona analisada.
 </p>
 
-### 1.2.3 Determinação das Homebases
+#### 1.2.3 Determinação das Homebases
 <p align="justify">
-Com os clusters formados, determina-se a posição ideal para as homebases, com foco em minimizar o tempo de deslocamento dos gasistas e maximizar a cobertura de cada cluster. Para tanto, avaliam-se:
+&emsp;Com os clusters formados, determina-se a posição ideal para as homebases, com foco em minimizar o tempo de deslocamento dos gasistas e maximizar a cobertura de cada cluster. Para tanto, avaliam-se:
 
 - **Centróide**: utiliza-se a média das coordenadas de todos os chamados pertencentes ao cluster;  
 - **Pontos de Maior Densidade**: Densidade: complementa-se a análise, aplicando-se métricas de densidade local (ex.: DBSCAN ou mapa de calor) para identificar sub-regiões de maior volume de chamados;  
 - **Distância Média**: Define-se a localização final da homebase de forma a reduzir a distância média entre o ponto de partida do gasista e os chamados no cluster.
 
-Assim, cada cluster recebe um gasistas (de acordo com a densidade de chamados ali presente) e uma homebase geograficamente posicionada para otimizar coberturas.
+&emsp;Assim, cada cluster recebe um gasistas (de acordo com a densidade de chamados ali presente) e uma homebase geograficamente posicionada para otimizar coberturas.
 </p>
 
-### 1.2.4 Atualização das Homebases e Alocação por Turnos
+#### 1.2.4 Atualização das Homebases e Alocação por Turnos
 <p align="justify">
-Visando manter o sistema responsivo às variações de demanda, a aplicação prevê que a cada virada de turno as homebases sejam reavaliadas. Incorporam-se novos dados de chamados ao algoritmo, resultando em nova execução do processo de clusterização e consequente reajuste das posições das homebases. Esse procedimento possibilita uma alocação dinâmica dos gasistas, garantindo que, em cenários de mudança brusca de demanda ou realocação de efetivo, as homebases estejam em locais estratégicos para o atendimento.
+&emsp;Visando manter o sistema responsivo às variações de demanda, a aplicação prevê que a cada virada de turno as homebases sejam reavaliadas. Incorporam-se novos dados de chamados ao algoritmo, resultando em nova execução do processo de clusterização e consequente reajuste das posições das homebases. Esse procedimento possibilita uma alocação dinâmica dos gasistas, garantindo que, em cenários de mudança brusca de demanda ou realocação de efetivo, as homebases estejam em locais estratégicos para o atendimento.
 
-Dessa forma, o conjunto de materiais (dados históricos, coordenadas geográficas e ferramentas de análise) e métodos (cálculo de porcentagens por zona, alocação proporcional de gasistas e clusterização via K-Means) fornece uma solução robusta e adaptável para determinar o local ótimo das homebases e a distribuição adequada de equipes em cada turno.
+&emsp;Dessa forma, o conjunto de materiais (dados históricos, coordenadas geográficas e ferramentas de análise) e métodos (cálculo de porcentagens por zona, alocação proporcional de gasistas e clusterização via K-Means) fornece uma solução robusta e adaptável para determinar o local ótimo das homebases e a distribuição adequada de equipes em cada turno.
 </p>
 
 <br>
@@ -80,9 +80,9 @@ Dessa forma, o conjunto de materiais (dados históricos, coordenadas geográfica
 ## 2. Trabalhos Relacionados 
 
 ### 2.1 Primeiro Artigo  
-#### Designação de Veículos Autônomos em Abordagens Monoobjetivo e Multiobjetivo  
+### Título: Designação de Veículos Autônomos em Abordagens Monoobjetivo e Multiobjetivo  
 
-**Referência:**  
+**Referência:**  <br>
 OLIVEIRA, S.; PEREIRA, M. A. Designação de veículos autônomos em abordagens monoobjetivo e multiobjetivo. In: **BRAZILIAN SYMPOSIUM ON GEOINFORMATICS**, XXI, 2020. Disponível em: <https://www.researchgate.net/publication/347031809_Designacao_de_Veiculos_Autonomos_em_Abordagens_Mono-_objetivo_e_Multiobjetivo>. Acesso em: 25 fev. 2025.  
 
 **Palavras-chave utilizadas na pesquisa:**  
@@ -113,8 +113,8 @@ OLIVEIRA, S.; PEREIRA, M. A. Designação de veículos autônomos em abordagens 
 </p>
 
 ### 2.2 Segundo Artigo
-#### O PROBLEMA DE ALOCAÇÃO DE DISCIPLINAS E PROFESSORES USANDO O MÉTODO HÚNGARO
-**Referência:**
+### Título: O PROBLEMA DE ALOCAÇÃO DE DISCIPLINAS E PROFESSORES USANDO O MÉTODO HÚNGARO
+**Referência:**  <br>
 ARAUJO, A.; CECILIA; CASTRO, O. O PROBLEMA DE ALOCAÇÃO DE DISCIPLINAS E PROFESSORES USANDO O MÉTODO HÚNGARO. [s.l: s.n.]. Disponível em: <https://iea.unifesspa.edu.br/images/EVENTOS/2019/I-CONARA/anais/artigo-matematica/2.2-O-PROBLEMA-DE-ALOCAO-DE-DISCIPLINAS-E-PROFESSORES-USANDO-O-MTODO-HNGARO.pdf>. Acesso em: 25 fev. 2025.
 
 **Palavras-chave utilizadas na pesquisa:**
@@ -130,7 +130,7 @@ que seja admissível uma alocação ótima.
 > 
 (ARAUJO; CASTRO, 2020)
 
-### 2.2.2 Pontos positivos
+#### 2.2.1 Pontos positivos
 <p align="justify"> 
 &emsp;De modo análogo à abordagem proposta no artigo, a solução desenvolvida para a Comgás pode valer-se da representação do problema de atribuição em formato de matriz, aliada à aplicação de uma técnica de otimização, como o Método Húngaro, para obtenção de alocações ótimas. Esse procedimento mostra-se particularmente relevante na etapa em que se busca determinar “qual gasista atende qual chamado, de modo a minimizar custo ou distância?”, sobretudo quando houver correspondência 1 a 1 entre agentes e tarefas. 
 <br>
@@ -138,7 +138,7 @@ que seja admissível uma alocação ótima.
 </p>
 <br>
 
-### 2.2.3 Pontos negativos
+#### 2.2.2 Pontos negativos
 <p align="justify">
 &emsp;Observa-se, todavia, uma divergência quanto à dinamicidade dos problemas. Enquanto no artigo a alocação de professores às disciplinas ocorre apenas uma vez, na solução proposta para a Comgás torna-se necessária a realocação recorrente de diferentes gasistas para diferentes homebases, cuja localização também é recalculada a cada turno. Ademais, o escopo da solução exigida pela Comgás é mais amplo, visto que envolve não apenas técnicas baseadas em grafos, mas também um pré-processamento focado em clusterização e problemas de localização.
 <br>
@@ -148,9 +148,9 @@ que seja admissível uma alocação ótima.
 
 
 ### 2.3 Terceiro Artigo
-#### A Novel One-to-Many Matching Method for the Assignment Problem: An ENEM Case Study
+### Título: A Novel One-to-Many Matching Method for the Assignment Problem: An ENEM Case Study
 
-**Referência:**
+**Referência:**  <br>
 SANTOS, H. G. et al. A Novel One-to-Many Matching Method for the Assignment Problem: An ENEM Case Study. In: ENCONTRO NACIONAL DE INTELIGÊNCIA ARTIFICIAL E COMPUTACIONAL (ENIAC), 2022, São Paulo. Anais [...]. Porto Alegre: Sociedade Brasileira de Computação, 2022. p. 506-517.
 
 **Palavras-chave utilizadas na pesquisa:**
