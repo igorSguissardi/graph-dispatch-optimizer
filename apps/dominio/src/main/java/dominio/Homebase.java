@@ -1,6 +1,5 @@
-/**
- * Representa a base operacional de um trabalhador, contendo um identificador e um endereço.
- */
+package dominio;
+
 public class HomeBase {
 
     private Integer id;
@@ -13,8 +12,8 @@ public class HomeBase {
      * @param address o endereço da base operacional
      */
     public HomeBase(Integer id, Address address) {
-        this.id = setId(id);
-        this.address = setAddress(address);
+        this.id = id;
+        this.address = address;
     }
 
     /**

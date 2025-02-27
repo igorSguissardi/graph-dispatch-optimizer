@@ -1,3 +1,5 @@
+package dominio;
+
 /**
  * Representa um endereço com coordenadas geográficas, rua, cidade e zona associada.
  */
@@ -19,11 +21,12 @@ public class Address {
      * @param zone      a zona associada ao endereço
      */
     public Address(long latitude, long longitude, String street, String city, Zone zone) {
-        this.latitude = setLatitude(latitude);
-        this.longitude = setLongitude(longitude);
-        this.street = setStreet(street);
-        this.city = setCity(city);
-        this.zone = setZone(zone);
+        //this.latitude = setLatitude(latitude);
+        setLatitude( latitude);
+        setLongitude(longitude);
+        setStreet(street);
+        setCity(city);
+        setZone(zone);
     }
 
     /**

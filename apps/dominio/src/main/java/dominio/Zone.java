@@ -1,3 +1,4 @@
+package dominio;
 /**
  * Classe que representa a Zona (Zone).
  */
@@ -6,8 +7,8 @@ class Zone {
     private int number;
 
     public Zone(String region, int number) {
-        this.region = setRegion(region);
-        this.number = setNumber(number);
+        setRegion(region);
+        setRegion(region);
     }
 
     public String getRegion() {

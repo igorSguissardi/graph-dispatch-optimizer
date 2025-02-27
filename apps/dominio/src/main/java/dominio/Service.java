@@ -1,3 +1,5 @@
+package dominio;
+
 /**
  * Representa um serviço de atendimento, incluindo informações sobre a ocorrência,
  * categoria, região, status, severidade, trabalhador responsável e endereço.
@@ -32,16 +34,16 @@ public class Service {
     public Service(long occurrenceUnix, long initUnix, long endUnix, int typeCode, 
                    String category, String region, String status, int severity, 
                    Worker worker, Address address) {
-        this.occurrenceUnix = setOccurrenceUnix(occurrenceUnix);
-        this.initUnix = setInitUnix(initUnix);
-        this.endUnix = setEndUnix(endUnix);
-        this.typeCode = setTypeCode(typeCode);
-        this.category = setCategory(category);
-        this.region = setRegion(region);
-        this.status = setStatus(status);
-        this.severity = setSeverity(severity);
-        this.worker = setWorker(worker);
-        this.address = setAddress(address);
+        setOccurrenceUnix(occurrenceUnix);
+        setInitUnix(initUnix);
+        setEndUnix(endUnix);
+        setTypeCode(typeCode);
+        setCategory(category);
+        setRegion(region);
+        setStatus(status);
+        setSeverity(severity);
+        setWorker(worker);
+        setAddress(address);
     }
 
     /**
