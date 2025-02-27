@@ -6,7 +6,7 @@
 
 ### 1.1 Guia de estilo
 
-&emsp;O guia de estilo tem como função garantir uma coerencia vizual da solução por toda interface atravez meio de regras e padrões. Essa padronização é importante, pois melhora a usabilidade, facilita a navegação do usuário e transmite uma identidade visual consistente.
+&emsp;O guia de estilo tem como função garantir uma coerencia visual da solução por toda interface atravez de regras e padrões. Essa padronização é importante, pois melhora a usabilidade, facilita a navegação do usuário e transmite uma identidade visual consistente.
 
 <div align="center">
 
