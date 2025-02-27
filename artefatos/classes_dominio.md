@@ -114,50 +114,49 @@ Os diagramas de classe são as cópias do sistema ou subsistema. Você pode util
 ### Dados:
 &emsp;Os dados presentes nas classes são representados por atributos. A seguir, são apresentados os atributos presentes nas classes:
 
-- **`Worker`**: 
-  - **name:** String
-  - **region:** String
-  - **zone:** Zone
-  - **initHour:** long
-  - **endHour:** long
-  - **homeBase:** HomeBase
-  - **address:** Address
+- **`Worker`**:  
+  - **name:** String - Nome do trabalhador.  
+  - **region:** String - Região onde o trabalhador atua.  
+  - **zone:** Zone - Objeto "Zone" que detalha a zona do trabalhador.  
+  - **initHour:** long - Hora de início do turno do trabalhador (em formato numérico ou timestamp simplificado).  
+  - **endHour:** long - Hora de término do turno do trabalhador.  
+  - **homeBase:** HomeBase - Ponto de início do turno do trabalhador.  
+  - **address:** Address - Objeto que traz os dados sobre a localização atual do gasista.  
 <br>
 
-- **`Service`**: 
-  - **occurrenceUnix:** long
-  - **initUnix:** long
-  - **endUnix:** long
-  - **typeCode:** String
-  - **category:** char
-  - **idNote:** String
-  - **city:** String
-  - **region:** String
-  - **status:** String
-  - **severity:** String
-  - **worker:** Worker
-  - **address:** Address
+- **`Service`**:  
+  - **occurrenceUnix:** long - Data e hora que registra o momento em que o chamado ocorreu.  
+  - **initUnix:** long - Data e hora do início da prestação do serviço.
+  - **endUnix:** long - Data e hora do término da prestação do serviço.  
+  - **typeCode:** String - Descrição da categoria do tipo de serviço.
+  - **category:** char - Caracter que define qual a categoria do serviço.
+  - **idNote:** String - Identificador referente ao tipo de serviço.  
+  - **city:** String - Cidade onde o serviço é realizado.  
+  - **region:** String - Região onde o serviço é realizado.  
+  - **status:** String - Status atual do serviço (ex.: pendente, em andamento, concluído).  
+  - **severity:** String - Nível de severidade ou criticidade do serviço.  
+  - **worker:** Worker - Objeto que representa o trabalhador designado para o serviço.  
+  - **address:** Address - Endereço onde o serviço será ou foi realizado.  
 <br>
 
-- **`Zone`**: 
-  - **region:** string
-  - **city:** string
+- **`Zone`**:  
+  - **region:** string - Região associada à zona.  
+  - **city:** string - Cidade que se localiza a zona.  
 <br>
 
-- **`HomeBase`**: 
-  - **id:** int
-  - **address:** Address
+- **`HomeBase`**:
+  - **id:** int - Identificador único da HomeBase.  
+  - **address:** Address - Endereço da HomeBase.  
 <br>
 
-- **`Address`**: 
-  - **latitude:** long
-  - **longitude:** long
-  - **street:** string
-  - **city:** string
-  - **state:** string
-  - **cep:** long
-  - **zone:** Zone
-
+- **`Address`**:  
+  - **latitude:** long - Coordenada de latitude do endereço.  
+  - **longitude:** long - Coordenada de longitude do endereço.  
+  - **street:** string - Nome da rua do endereço.  
+  - **city:** string - Cidade do endereço.  
+  - **state:** string - Estado ou região do endereço.  
+  - **cep:** long - Código postal (CEP) do endereço.  
+  - **zone:** Zone - Objeto que indica a zona vinculada ao endereço.  
 <br>
 
 ### Relacionamentos:
