@@ -1,0 +1,10 @@
+target
+.vscode
+*.class
+
+node_modules
+build
+npm_debug.log
+.env
+
+.DS_Store
