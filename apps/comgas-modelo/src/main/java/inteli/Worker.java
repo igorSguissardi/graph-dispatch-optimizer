@@ -6,8 +6,8 @@ public class Worker {
 
     private String name;
     private String region;
-    private int initHour;
-    private int endHour;
+    private long initHour;
+    private long endHour;
     private Homebase homeBase;
 
     /**
@@ -19,7 +19,7 @@ public class Worker {
      * @param endHour  o horário de término do trabalho
      * @param homeBase a base de atuação do trabalhador
      */
-    public Worker(String name, String region, int initHour, int endHour, Homebase homeBase) {
+    public Worker(String name, String region, long initHour, long endHour, Homebase homeBase) {
         setName(name);
         setRegion(region);
         setInitHour(initHour);
@@ -68,7 +68,7 @@ public class Worker {
      *
      * @return o horário de início
      */
-    public int getInitHour() {
+    public long getInitHour() {
         return initHour;
     }
 
@@ -77,7 +77,7 @@ public class Worker {
      *
      * @param initHour o novo horário de início
      */
-    public void setInitHour(int initHour) {
+    public void setInitHour(long initHour) {
         this.initHour = initHour;
     }
 
@@ -86,7 +86,7 @@ public class Worker {
      *
      * @return o horário de término
      */
-    public int getEndHour() {
+    public long getEndHour() {
         return endHour;
     }
 
@@ -95,7 +95,7 @@ public class Worker {
      *
      * @param endHour o novo horário de término
      */
-    public void setEndHour(int endHour) {
+    public void setEndHour(long endHour) {
         this.endHour = endHour;
     }
 
