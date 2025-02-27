@@ -4,19 +4,28 @@
 
 ### a) Contexto do Problema
 
-&emsp;A Comgás tem como necessidade cumprir a TAE (Tempo de Atendimento à Emergência) em caso de qualquer chamado emergencial feito por um de seus clientes, ou seja, em caso de alguma emergência, como vazamentos, por exemplo, nossos parceiros devem enviar um gasista em até uma hora do momento de chamado. Dito isso, existem diversas formas pelas quais o tempo de atendimento pode ser otimizado e reduzido. Em função disso a nossa solução pode se dividir em três formas de utilziação de algoritmos e grafos para otimização desse processo:
+&emsp;A Comgás tem como necessidade cumprir a TAE (Tempo de Atendimento à Emergência) em caso de qualquer chamado emergencial feito por um de seus clientes, ou seja, em caso de alguma emergência, como vazamentos, por exemplo, nossos parceiros devem enviar um gasista em até uma hora do momento de chamado. Dito isso, existem diversas formas pelas quais o tempo de atendimento pode ser otimizado e reduzido. Em função disso a nossa solução pode se dividir em três estágios de aplicação demonstrados a seguir:
 
-- Designar dinamicamente os gasistas em atendimentos.
+#### Pré-processamento de Dados
 
-&emsp;Um algoritmo de designação que define qual o melhor gasista para atender um chamado. Leva-se em conta fatores como gravidade do chamado, distância do gasista, tempo de TAE, entre outros, para definir automaticamente qual o melhor gasista para um atendimento.
+- Alocar a quantidade correta de gasista nas diferentes zonas, considerando a quantidade de chamados abertos no passado. 
+
+&emsp;Levando em conta a demanda histórica dos chamados da Comgás, um algoritmo (que não utiliza grafos) irá analizar qual é a proporção de números de chamados que ocorreram em cada Zona de Atendimento, e nos baseando nesse número de ocorrências, é possível alocar proporcionalmente os gasistas para as zonas. As zonas com maior quantidade de chamados abertos receberão uma maior quantidade de gasistas, as zonas com menos quantidade de chamados abertos receberão menos gasistas.
 
 - Decidir as home bases dos gasistas de maneira a maximizar a eficiência.
 
-&emsp;Baseado nos dados históricos de chamados da Comgás, será desenvolvido um algoritmo para definir o ponto inicial (_home base_) de um gasista para otimizar seu tempo de resposta a possíveis chamados na zona.
+&emsp;Baseado-se nos dados históricos de chamados da Comgás, será aplicado um algoritmo de *Machine Learning*, como o K-means, por exemplo, para dividir os atendimentos dentro de uma zona em diferentes  *clusters* (agrupam dados semelhantes e aproximados em zonas menores). Esses *clusters* serão utilizados como base para definir o ponto inicial (_home base_) de cada gasista. Será feito um algoritmo que triangula a localização dos chamados que foram abertos em um mesmo *cluster*, e baseando-se nessas localizações, ele irá definir qual é o melhor local que as home bases devem ser alocadas.
 
-- Alocar gasistas em diferentes zonas, considerando a demanda em tempo real. 
+##### Observação <br>
+&emsp;É importante ressaltar que o objetivo principal dos alunos que estão realizando esse projeto é construir o algoritmo de grafos (que resolve o problema de designação descrito no tópico a seguir), por isso será colocada prioridade de execução na criação desse algoritmo de grafos. No entanto, como o parceiro de projeto Comgás demonstrou interesse na resolução desses problemas de pré-processamento que não estão relacionados diretamente com algoritmos de grafos, o grupo também trabalhará nesses estágios de Pré-processamento de Dados, para que possamos entregar uma resolução satisfatória do problema como um todo. 
 
-&emsp;Levando em conta a demanda momentânea e histórica dos chamados da Comgás, gasistas devem ser destinados as zonas que tem mais demandas no momento. 
+&emsp;Ademais, é importante ressaltar que os algoritmos utilizados no pré-processamento de dados podem não ser ótimos, ou seja, podem não ser os melhores possíveis para a implementação. Isso se deve ao fato de que o grupo não realizará pesquisas matemáticas aprofundadas nem testes de validação extensivos nesses algoritmos. Em vez disso, conduziremos pesquisas breves para identificar os algoritmos mais adequados às nossas necessidades, implementaremos aqueles que parecerem mais promissores e, em seguida, realizaremos testes para validar sua eficácia no contexto do nosso projeto.
+
+#### Criação do algoritmo de grafos
+
+- Designar dinamicamente os gasistas em atendimentos.
+
+&emsp;Um algoritmo de designação que define qual o melhor gasista para atender um chamado. Leva-se em conta fatores como gravidade do chamado, distância do gasista, tempo de TAE, entre outros, para definir automaticamente qual o melhor gasista para ser designado a um atendimento. A modelagem matemática e as escolhas dos algoritmos que podem ser utilizados estão bem detalhadas nos tópicos seguintes desse mesmo documento.
 
 ### b) Dados Disponíveis e Relevantes
 
@@ -189,11 +198,19 @@ A restrição que cada variavel deve seguir são:
 
 ### b) Indicação de uma Solução Viável
 
-&emsp;Nesse projeto, a necessidade de definir uma alocação de gasistas entre diversas chamadas de emergências diferentes, analisando as informações disponíveis em grafos, nos fez optar pelo desenvolvimento de um algoritmo de designação.
+#### Pré-processamento de Dados
 
-&emsp;O algoritmo de designação é uma técnica que busca a melhor correspondência entre dois conjuntos, no nosso contexto, definindo qual gasista deve ficar reponsável pelo atendimento das emergências. Este algoritmo permite determinar, a alocação ótima que atende às restrições e objetivos estabelecidos. Uma dessas restrições, por exemplo, seria o tempo mínimo necessário para chegar a um atendimento, e a somatórias dos fatores (dados) de um gasista com um chamado não poderiam exedê-la, e caso o fizessem ele não seria designado para atende-lo.
+&emsp; Com o objetivo de otimizarmos o atendimento como um todo, faremos um pré-processamento de dados. Primeiro vamos designar a quantidade correta de gasistas para cada zona, nos baseando nas demandas passadas de requisições de atendimento que ocorreram no último ano (utilizaremos os registros que nos foram disponibilizados nas tabelas de dados enviadas pelo parceiro), fazendo com que consigamos tornar satisfatório o alocamento e a disponibilidade dos gasistas para o atendimento. Nessa parte do desenvolvimento não iremos recorrer a técnicas avançadas de modelagem matemática ou teoria dos grafos.
 
-&emsp;Para a tomada de decisão, serão utilizados diversos dados relacionados ao gasista e o chamado de emergência como: gravidade, tempo, categorias, entre outros. Dessa forma, as decisões de alocação não são feitas de forma arbitrária, mas sim através de um processo que busca sempre a eficiência máxima, cumprindo sempre as restrições definidas previamente.
+&emsp;Após a quantidade determinada de gasistas estarem posicionados em suas respectivas zonas, dividiremos os chamados passados de atendimento em *clusters* específicos, por meio de um algoritmo de *Machine Learning* de Clusterização. Dessa forma, podemos calcular qual é o melhor local onde a home base será definida dentro ou nas redondezas do *cluster*, tal cálculo será feito por meio de um algoritmo (utilizaremos a técnica de Triangulação ou similar, o algoritmo em específico ainda não foi escolhido) que estima esse local ideial, nesse espaço será alocada a home base do gasista. Repetindo esse cálculo várias vezes com gasista e *cluster* diferentes, iremos definir suas homebases.
+
+#### Modelagem de Algoritmo Gráfico (parte principal)
+
+&emsp;Para resolvermos o problema de Alocação Ótima de Gasistas em Chamados, a necessidade de definir uma alocação de gasistas entre diversas chamadas de emergências diferentes, e a análise das informações disponíveis em grafos, nos fez optar pelo desenvolvimento de um Algoritmo de Designação, que é utilizado após as homebases já terem sido delimitadas e os gasistas estarem alocados nelas.
+
+&emsp;O algoritmo de designação é uma técnica que busca a melhor correspondência entre dois conjuntos, no nosso contexto, definindo qual gasista deve ficar reponsável pelo atendimento das emergências. Este algoritmo permite determinar, a alocação ótima que atende às restrições e objetivos estabelecidos. Uma dessas restrições, por exemplo, seria o tempo mínimo necessário para chegar a um atendimento, e as somatórias dos fatores (dados) de um gasista com um chamado não poderiam exedê-la, e caso o fizessem ele não seria designado para atendê-lo.
+
+&emsp;Para a tomada de decisão, serão utilizados diversos dados relacionados ao gasista e o chamado de emergência como: gravidade, tempo, categorias, entre outros. Dessa forma, as decisões de alocação não são feitas de forma arbitrária, mas sim através de um processo que busca sempre a eficiência máxima, cumprindo as restrições definidas previamente.
 
 ## 3. Seleção de Algoritmos
 
