@@ -72,7 +72,7 @@ $$ \text{Percentual p/ Zona} = \frac{\text{Número de chamados na zona Z}}{\text
 - **Pontos de Maior Densidade**: Densidade: complementa-se a análise, aplicando-se métricas de densidade local (ex.: DBSCAN ou mapa de calor) para identificar sub-regiões de maior volume de chamados;  
 - **Distância Média**: Define-se a localização final da homebase de forma a reduzir a distância média entre o ponto de partida do gasista e os chamados no cluster.
 
-&emsp;Assim, cada cluster recebe um gasistas (de acordo com a densidade de chamados ali presente) e uma homebase geograficamente posicionada para otimizar coberturas.
+&emsp;Assim, cada cluster recebe um gasista (de acordo com a densidade de chamados ali presente) e uma homebase geograficamente posicionada para otimizar coberturas.
 </p>
 
 #### 1.2.4 Atualização das Homebases e Alocação por Turnos
