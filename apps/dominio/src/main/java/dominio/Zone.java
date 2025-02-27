@@ -8,7 +8,7 @@ class Zone {
 
     public Zone(String region, int number) {
         setRegion(region);
-        setRegion(region);
+        setNumber(number);
     }
 
     public String getRegion() {
