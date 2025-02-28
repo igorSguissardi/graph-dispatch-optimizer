@@ -8,11 +8,11 @@
 
 #### Pré-processamento de Dados
 
-- Alocar a quantidade correta de gasista nas diferentes zonas, considerando a quantidade de chamados abertos no passado. 
+- Alocar a quantidade correta de gasista nas diferentes zonas, considerando a quantidade de chamados abertos no passado (PROBLEMA 2). 
 
 &emsp;Levando em conta a demanda histórica dos chamados da Comgás, um algoritmo (que não utiliza grafos) irá analizar qual é a proporção de números de chamados que ocorreram em cada Zona de Atendimento, e nos baseando nesse número de ocorrências, é possível alocar proporcionalmente os gasistas para as zonas. As zonas com maior quantidade de chamados abertos receberão uma maior quantidade de gasistas, as zonas com menos quantidade de chamados abertos receberão menos gasistas.
 
-- Decidir as home bases dos gasistas de maneira a maximizar a eficiência.
+- Decidir as home bases dos gasistas de maneira a maximizar a eficiência (PROBLEMA 1). 
 
 &emsp;Baseado-se nos dados históricos de chamados da Comgás, será aplicado um algoritmo de *Machine Learning*, como o K-means, por exemplo, para dividir os atendimentos dentro de uma zona em diferentes  *clusters* (agrupam dados semelhantes e aproximados em zonas menores). Esses *clusters* serão utilizados como base para definir o ponto inicial (_home base_) de cada gasista. Será feito um algoritmo que triangula a localização dos chamados que foram abertos em um mesmo *cluster*, e baseando-se nessas localizações, ele irá definir qual é o melhor local que as home bases devem ser alocadas.
 
@@ -23,7 +23,7 @@
 
 #### Criação do algoritmo de grafos
 
-- Designar dinamicamente os gasistas em atendimentos.
+- Designar dinamicamente os gasistas em atendimentos (PROBLEMA 3). 
 
 &emsp;Um algoritmo de designação que define qual o melhor gasista para atender um chamado. Leva-se em conta fatores como gravidade do chamado, distância do gasista, tempo de TAE, entre outros, para definir automaticamente qual o melhor gasista para ser designado a um atendimento. A modelagem matemática e as escolhas dos algoritmos que podem ser utilizados estão bem detalhadas nos tópicos seguintes desse mesmo documento.
 
