@@ -6,6 +6,7 @@
 
 [2. User Stories](#c2)
 
+[3. Front End](#c3)
 
 
 ## <a name="c1"></a>1. Personas
@@ -20,71 +21,67 @@
 </div>
 
 
-### Persona 01 - Sandro Macedo dos Santos
+### 1.1 Persona 01 - Sandro Macedo dos Santos
 <div align="center">
 
 <sub>Figura XX - Persona 01</sub>
 
-![Persona 01](./assets/persona_gestor.png)
+![Persona 01](./assets/ux/persona_gestor.png)
 
 <sup>Fonte: Material produzido pelo Grupo 3 (2025)</sup>
 
 </div>
 
-#### Metas:
+#### 1.1.1 Metas:
 - Ter filhos
 - Melhorar a satisfação de seus clientes
 - Garantir a segurança de seus colaboradores
 - Conseguir uma promoção
 - Manter a empresa em que trabalha nos rankings de qualidade
 
-#### Dores:
+#### 1.1.2 Dores:
 - Cansaço com a alocação manual de gasistas.
 - Dificuldade em reduzir o tempo de atendimento (TAE).
 - Ferramenta atual insuficiente para as necessidades.
 - Erros de alocação que aumentam o TAE.
 
-#### Necessidades:
+#### 1.1.3 Necessidades:
 - Garantir atendimentos seguros e dentro do prazo regulatório.
 - Alocar gasistas dinamicamente.
 - Distribuir gasistas por região.
 - Reduzir o tempo médio de atendimento em emergências.
 
-#### Como a solução afeta a persona / Conclusão:
+#### 1.1.4 Como a solução afeta a persona / Conclusão:
 &emsp;A solução entregará mais agilidade para o dia a dia do Sandro dado que ele não precisará mais prestar constantemente atenção nas localizações e chamados de seus gasistas. Além disso, o uso de um algoritmo reduz o risco de que haja erros humanos que afetem o SLA de atendimento da empresa. O projeto resolve a principal dor de Sandro que está no cumprimento do TAE.
 
-### Persona 02 - Jackson Silva
+### 1.2 Persona 02 - Jackson Silva
 
 <div align="center">
 
-<sub>Figura 02 - Persona 02</sub>
+<sub>Figura xx - Persona 02</sub>
 
-![Persona 02](./assets/personaGasista.png)
+![Persona 02](./assets/ux/personaGasista.png)
 
 <sup>Fonte: Material produzido pelo Grupo 3 (2025)</sup>
 
 </div>
 
-#### Metas:
-- Se casar com a noiva;
-- Aumentar seu investimento financeiro pessoal;
-- Ter filhos;
-- Assistir no estádio a final do campeonato brasileiro de futebol;
+#### 1.2.1 Metas:
+- Reduzir o tempo de deslocamento;
+- Aumentar a eficiência no atendimento;
+- Diminuir o estresse no dia a dia;
 
-#### Dores:
-- O trânsito é algo que lhe estressa;
-- Falta de conexão com Wi-fi e lentidão dos aplicativos é um problema pra ele;
-- Tem dificuldade em utilizar o celular;
+#### 1.2.2 Dores:
+- Deslocamento demorado e estressante;
+- Dificuldade com tecnologia;
+- Falta de previsibilidade na rotina;
 
-#### Necessidades:
-- Chegar no local indicado no tempo previsto;
-- Resolver o problema dentro do prazo;
-- Se deslocar com segurança até o destino correto;
-- Ficar atento às demandas do aplicativo;
-- Atualizar o status do atendimento;
-- Reduzir erros no trabalho;
+#### 1.2.3 Necessidades:
+- Iniciar o dia de trabalho a partir de sua home base;
+- Receber as ordens de serviço diretamente no sistema;
+- Atualizar seu status de forma mais fácil ao chegar ao local da ocorrência;
 
-#### Como a solução afeta a persona / Conclusão:
+#### 1.2.4 Como a solução afeta a persona / Conclusão:
 
 &emsp;Desenvolver a documentação da persona Jackson Silva é importante para compreender melhor quem será diretamente impactado pela nossa solução. Isso nos auxilia a direcionar esforços para atender suas necessidades específicas e resolver suas dores de maneira eficiente.
 
@@ -94,19 +91,23 @@
 
 ## <a name="c2"></a>User Stories
 
-### Introdução
+### 2.1 Introdução
 
 &emsp;As User Stories são uma ferramenta útil no desenvolvimento ágil, pois traduzem as necessidades reais dos usuários em requisitos funcionais claros e de fácil compreensão para todas as partes envolvidas no projeto. Elas fornecem uma maneira simples e eficaz de capturar o que o usuário deseja alcançar, permitindo que as equipes de desenvolvimento e negócios alinhem suas expectativas e trabalhem de forma colaborativa para atender às demandas do cliente.
 
 &emsp;Além disso, as User Stories facilitam a priorização de funcionalidades, garantindo que os itens mais valiosos e relevantes sejam entregues primeiro. Elas ajudam a manter o foco no valor gerado para o usuário, promovendo uma abordagem iterativa e incremental na entrega de software. 
 
-#### Gasista
-
-- **Como gasista**, quero chegar nas chamadas o mais rápido possível, para que eu atenda a emergência de forma rápida e segura.
-- **Como gasista**, quero ser designado a chamados na minha própria zona de atendimento, para que eu não tenha que me deslocar por muito tempo até o local de atendimento.
-
-#### Gestor
+### 2.2 Gestor
 
 - **Como gestor**, quero ter acesso a dados sobre qual gasista vai ser enviado para qual local de ocorrência, para que eu consiga tomar decisões mais certeiras de como vou definir as 'home bases' estrategicamente.
 - **Como gestor**, quero que o gasista que está melhor posicionado seja designado à chamada, para que o deslocamento até o local de atendimento não ultrapasse o Tempo de Atendimento de Emergência (TAE).
 - **Como gestor**, quero que as alocações dos gasistas sejam feitas automaticamente, para que essa tarefa fique menos propensa a erros humanos e eu consiga direcionar meus esforços para outras atividades.
+
+### 2.3 Gasista
+
+- **Como gasista**, quero chegar nas chamadas o mais rápido possível, para que eu atenda a emergência de forma rápida e segura.
+- **Como gasista**, quero ser designado a chamados na minha própria zona de atendimento, para que eu não tenha que me deslocar por muito tempo até o local de atendimento.
+
+
+
+
