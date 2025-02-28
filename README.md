@@ -2,13 +2,20 @@
 Repositório do grupo 2025-1A-T11-CC05-G03
 
 <table>
-<tr>
-<td>
-<a href= "" alt="Congas" border="0" width="60%"></a>
-</td>
-<td><a href= "https://www.inteli.edu.br/"><img src="./artefatos/assets/logo_inteli_branco.png" alt="Inteli - Instituto de Tecnologia e Liderança" border="0" width="40%"></a>
-</td>
-</tr>
+    <tr>
+        <td>
+            <a href="https://www.comgas.com.br/">
+                <img src="./artefatos/assets/logos/logo_comgás_colorido.png" alt="Inteli - Instituto de Tecnologia e Liderança" border="0" width="20%">
+            </a>
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <a href="https://www.inteli.edu.br/">
+                <img src="./artefatos/assets/logos/logo_inteli_branco.png" alt="Inteli - Instituto de Tecnologia e Liderança" border="0" width="20%">
+            </a>
+        </td>
+    </tr>
 </table>
 
 # Introdução
@@ -16,13 +23,11 @@ Repositório do grupo 2025-1A-T11-CC05-G03
 Este é um dos repositórios do projeto de alunos do Inteli em parceria com a Vale no 1º semestre de 2025. Este projeto está sendo desenvolvido por alunos do Módulo 5 do curso de Ciência da Computação.
 
 
-# Projeto: 
+# Projeto: Roteirização de Equipes de Emergência para Distribuição de Gasistas em Pontos de Demanda
 
-# Grupo: *100gas*
+# Grupo: *100gas (Grupo 3)* 
 
 # Integrantes:
-
-
 
 * <a href="https://www.linkedin.com/in/igor-sguissardi/">Igor Sguissardi</a>
 * <a href="https://www.linkedin.com/in/pedro-auler-a3b23021a/">Pedro Auler</a>
@@ -32,12 +37,25 @@ Este é um dos repositórios do projeto de alunos do Inteli em parceria com a Va
 * <a href="https://www.linkedin.com/in/pedro-pinheiro-rodrigues-b129b62b7/">Pedro Pinheiro Rodrigues</a>
 
 # Descrição
-
+&emsp;A Comgás enfrenta desafios na roteirização de suas equipes de emergência, que precisam atender chamados de vazamento ou falta de gás dentro dos prazos regulatórios para evitar penalidades. Atualmente, a alocação dos técnicos depende fortemente de decisões manuais, limitando a eficiência operacional. O grupo desenvolveu um modelo de otimização baseado na Teoria dos Grafos para distribuir as equipes de forma mais eficiente, reduzindo o tempo de deslocamento e garantindo uma melhor alocação dos recursos. A solução automatiza a roteirização, aumentando a produtividade e melhorando a experiência dos clientes.
 
 
 # Configuração de desenvolvimento
+Todo o código se encontra dentro da pasta /apps
 
-*Procedimento para baixar e executar o código deste projeto.*
+### Dominio da aplicação:
+**Ferramentas:**
+- Java 11.0.26
+- JDK 21.0.6
+- IDE de código
+- Um computador com acesso a internet
+- Git
+
+#### Como executar:
+- Baixe o repositório:
+  `git clone https://github.com/Inteli-College/2025-1A-T11-CC05-G03.git`
+- Acesse a pasta /app
+- Através de uma IDE de código com as devidas extensões instaladas, execute o arquivo `apps/comgas-modelo/src/main/java/inteli/Application.java` clicando em `run`
 
 # Releases
 
