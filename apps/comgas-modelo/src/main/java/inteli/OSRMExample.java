@@ -4,6 +4,7 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.util.Locale;
 
 public class OSRMExample {
 
@@ -19,15 +20,14 @@ public class OSRMExample {
      */
     public static String getRouteJSON(long longitudeOrigem, long latitudeOrigem,
                                       long longitudeDestino, long latitudeDestino) throws Exception {
-
         // Converte micrograus para graus
         double lonOrig = longitudeOrigem / 1e6;
         double latOrig = latitudeOrigem / 1e6;
         double lonDest = longitudeDestino / 1e6;
         double latDest = latitudeDestino / 1e6;
 
-        // Monta a URL para a requisição utilizando os valores convertidos
-        String urlStr = String.format(
+        // Monta a URL para a requisição usando Locale.US para garantir o ponto como separador decimal
+        String urlStr = String.format(Locale.US,
             "http://router.project-osrm.org/route/v1/driving/%f,%f;%f,%f?overview=false&steps=false",
             lonOrig, latOrig, lonDest, latDest);
 
@@ -52,12 +52,10 @@ public class OSRMExample {
 
     public static void main(String[] args) {
         try {
-            // Exemplo de coordenadas em micrograus:
-            // Por exemplo, -73.891890° é representado como -73891890
             long longitudeOrigem = -73891890;
-            long latitudeOrigem = 406655101; // Exemplo: 40.6655101° representado como 406655101
+            long latitudeOrigem = 40665510;
             long longitudeDestino = -73933783;
-            long latitudeDestino = 406595690; // Exemplo: 40.659569° representado como 406595690
+            long latitudeDestino = 40659569; 
 
             String jsonResponse = getRouteJSON(longitudeOrigem, latitudeOrigem, longitudeDestino, latitudeDestino);
             System.out.println("JSON retornado: " + jsonResponse);
