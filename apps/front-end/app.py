@@ -1,6 +1,6 @@
 import streamlit as st
 import pandas as pd
-
+from pages import Homebase, infos, Gasistas
 # Configura a página para modo "wide"
 st.set_page_config(page_title="Gasista", layout="wide", initial_sidebar_state="collapsed")
 
@@ -47,16 +47,15 @@ st.markdown("""
 /* Tabela translúcida: container do st.dataframe */
 [data-testid="stDataFrameContainer"] {
     background-color: rgba(255,255,255,0.2) !important; /* fundo semi-transparente */
-    color: #0D0A0B !important; /* texto dentro da tabela em cor escura */
+    color: #0D0A0B !important; /* texto dentro da tabela em cor escura */       
 }
 </style>
 """, unsafe_allow_html=True)
 
-# Cria abas de navegação
-tabs = st.tabs(["Gasista", "Home Base", "Infos"])
+
 
 # --------------------- ABA GASISTA ---------------------
-with tabs[0]:
+def show():
     # Ocultamos o label do text_input para alinhá-lo na mesma linha dos botões
     col1, col2, col3 = st.columns([3, 1, 1])
 
@@ -109,3 +108,24 @@ with tabs[0]:
         file_name="alocacao.csv",
         mime="text/csv"
     )
+#---------------------------------------------------------
+# Cria abas de navegação
+
+#tabs = st.tabs(["Gasista", "Home Base", "Infos"])
+def main():
+    tab1, tab2, tab3 = st.tabs(["Gasista", "Home Base", "Infos"])
+
+    with tab1:
+        Gasistas.show()
+
+    with tab2:
+        Homebase.show()
+
+    with tab3:
+        infos.show()
+
+if __name__ == "__main__":
+    main()
+
+
+
