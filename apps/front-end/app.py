@@ -2,7 +2,7 @@ import streamlit as st
 import pandas as pd
 
 # Configura a página para modo "wide"
-st.set_page_config(page_title="Gasista", layout="wide")
+st.set_page_config(page_title="Gasista", layout="wide", initial_sidebar_state="collapsed")
 
 # Carrega a fonte Roboto Mono e injeta CSS para:
 # - Fundo azul (#004b87)
@@ -18,6 +18,20 @@ st.markdown("""
     color: white !important;             /* Texto fora da tabela em branco */
     font-family: 'Roboto Mono', monospace !important;
 }
+/*Oculta completamente a barra lateral*/
+[data-testid="stSidebar"][aria-expanded="true"] {
+    display: none !important;
+}
+
+[data-testid="stSidebarContent"][aria-expanded="false"] {
+    display: none !important;
+}
+
+/* Remove o botão de expansão da barra lateral*/
+    [data-testid="collapsedControl"] {
+        display: none
+}
+            
 /* Remove fundo do cabeçalho do Streamlit */
 [data-testid="stHeader"] {
     background: none !important;
