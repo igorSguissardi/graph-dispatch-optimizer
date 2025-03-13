@@ -2,11 +2,9 @@ import streamlit as st
 import folium
 from streamlit_folium import st_folium
 
-def show():
 # Configurações iniciais de página
 st.set_page_config(
-    page_title="Home Base",
-    layout="wide",
+    layout ="wide"
 )
     
 # Botão para 'Gerar Homebases'
