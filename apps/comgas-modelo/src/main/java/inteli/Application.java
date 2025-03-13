@@ -16,16 +16,26 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
+import org.apache.commons.csv.*;
 
 import static java.lang.System.out;
 
 public class Application {
 
     public static void main(String[] args) {
-        List<Worker> workers = instantiateWorkers();
-        if (workers == null) {
-            out.println("Falha ao instanciar os gasistas");
-            return; 
+        int maxRegister = 100;
+        try (Reader reader = new FileReader("apps/comgas-modelo/data/t_notas_um_ano.csv");
+            CSVParser csvParser = new CSVParser(reader, CSVFormat.DEFAULT.withFirstRecordAsHeader())) {
+
+            int count = 0;
+            for (CSVRecord record : csvParser) {
+                if(count >= maxRegister) break;
+                System.out.println("LATITUDE: " + record.get("LATITUDE") + " - LONGITUDE: " + record.get("LONGITUDE"));
+                count++;
+            }
+
+        } catch (IOException e) {
+            e.printStackTrace();
         }
     }
 
