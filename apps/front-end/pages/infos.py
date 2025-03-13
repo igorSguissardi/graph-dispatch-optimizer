@@ -1,7 +1,8 @@
 import streamlit as st
 import pandas as pd
-import matplotlib.pyplot as plt
 import numpy as np
+import matplotlib.pyplot as plt
+from matplotlib.colors import LinearSegmentedColormap
 
 
 st.set_page_config(
@@ -13,14 +14,20 @@ st.set_page_config(
 
 st.markdown("""
 <style>
-    /* Main background and text colors */
+    /* Main background with gradient */
     .stApp {
         background: linear-gradient(117deg, #004B87 -6.26%, #001221 171.2%);
-        color: white;
     }
     
-    /* Header styling */
-    .nav-container {
+    /* Remove default Streamlit padding and margins */
+    .appview-container .main .block-container {
+        padding: 1rem;
+        max-width: 100%;
+    }
+    #MainMenu, footer, header {display: none;}
+    
+    /* Navigation buttons */
+    .nav-bar {
         display: flex;
         justify-content: space-between;
         margin-bottom: 20px;
@@ -28,72 +35,70 @@ st.markdown("""
     .nav-button {
         background-color: #022132;
         color: white;
+        border-radius: 6px;
         padding: 10px 30px;
-        text-align: center;
-        border-radius: 5px;
         font-weight: bold;
-        font-size: 20px;
-        width: 200px;
+        font-size: 18px;
+        text-align: center;
+        min-width: 160px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.2);
     }
     
-    /* Section title styling */
+    /* Typography for section titles */
     .section-title {
         color: white;
-        text-align: left;
-        font-size: 24px;
+        font-size: 22px;
         font-weight: bold;
-        margin: 15px 0;
-        letter-spacing: 2px;
+        letter-spacing: 1px;
+        margin: 20px 0 10px 0;
+        text-align: center;
     }
     
-    /* Panel styling */
-    .panel-container {
+    /* Card styles */
+    .card-container {
         background-color: rgba(214, 224, 241, 0.3);
-        border-radius: 10px;
-        margin-bottom: 15px;
-        padding: 5px;
-    }
-    .content-panel {
-        background-color: #F8F9FA;
-        border-radius: 8px;
+        border-radius: 12px;
         padding: 10px;
-        margin: 5px 0;
+        margin-bottom: 15px;
+        height: auto;
     }
     
-    /* Dropdown styling */
+    /* Dropdown menu (caso utilizado em outros blocos) */
     .dropdown {
         background-color: #022132;
         color: white;
-        border-radius: 5px;
-        padding: 8px;
+        padding: 8px 15px;
+        border-radius: 6px;
         margin: 5px 0;
+        font-weight: bold;
         text-align: center;
         position: relative;
     }
-    .dropdown-icon {
-        position: absolute;
-        right: 10px;
-        top: 50%;
-        transform: translateY(-50%);
+    
+    /* Inner white panel */
+    .inner-panel {
+        background-color: #F8F9FA;
+        border-radius: 8px;
+        padding: 10px;
+        margin-top: 10px;
     }
     
-    /* Status box styling */
-    .status-box {
-        background-color: #F8F9FA;
-        border-radius: 5px;
-        padding: 8px;
-        margin: 10px 0;
-        text-align: center;
-    }
+    /* Status label */
     .status-label {
+        text-align: center;
         font-weight: bold;
         margin-bottom: 10px;
+        color: #022132;
     }
-    .time-indicator {
+    
+    /* Time indicators */
+    .time-box {
         border-radius: 10px;
-        padding: 5px 10px;
-        display: inline-block;
+        padding: 8px 10px;
+        text-align: center;
         font-weight: bold;
+        width: 80px;
+        margin: 0 auto;
     }
     .red-time {
         background-color: #82213A;
@@ -104,7 +109,7 @@ st.markdown("""
         color: black;
     }
     
-    /* Progress bar styling */
+    /* Progress bar */
     .progress-container {
         display: flex;
         height: 30px;
@@ -115,20 +120,22 @@ st.markdown("""
     .progress-green {
         background-color: #7EE954;
         color: black;
-        text-align: center;
-        line-height: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
         font-weight: bold;
     }
     .progress-red {
         background-color: #82213A;
         color: white;
-        text-align: center;
-        line-height: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
         font-weight: bold;
     }
     
-    /* Status indicators */
-    .status-indicators {
+    /* Status indicators with dots */
+    .status-group {
         display: flex;
         margin: 10px 0;
     }
@@ -142,6 +149,7 @@ st.markdown("""
         height: 16px;
         border-radius: 50%;
         margin-right: 8px;
+        display: inline-block;
     }
     .green-dot {
         background-color: #7EE954;
@@ -150,33 +158,20 @@ st.markdown("""
         background-color: #82213A;
     }
     
-    /* Chart container */
-    .chart-container {
+    /* Chart panel */
+    .chart-panel {
         background-color: #F8F9FA;
         border-radius: 8px;
         padding: 10px;
-        margin-top: 5px;
-        height: 300px;
-    }
-    
-    /* Hide default streamlit elements */
-    #MainMenu {visibility: hidden;}
-    footer {visibility: hidden;}
-    .stDeployButton {display:none;}
-    
-    /* Override Streamlit's default padding */
-    .appview-container .main .block-container {
-        padding-top: 1rem;
-        padding-left: 1rem;
-        padding-right: 1rem;
-        padding-bottom: 1rem;
+        height: 280px;
+        margin-top: 10px;
     }
 </style>
 """, unsafe_allow_html=True)
 
 
 st.markdown("""
-<div class="nav-container">
+<div class="nav-bar">
     <div class="nav-button">GASISTA</div>
     <div class="nav-button">HOME BASE</div>
     <div class="nav-button">INFOS</div>
@@ -184,98 +179,123 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 
+
+data_zonas = {
+    "Zona 01": {"vazamento": "3h 46m", "falta": "3h 45m"},
+    "Zona 02": {"vazamento": "2h 30m", "falta": "2h 15m"},
+    "Zona 03": {"vazamento": "4h 10m", "falta": "4h 05m"}
+}
+
+
+def parse_time_string(time_str):
+    parts = time_str.split()
+    hours = int(parts[0].replace('h', ''))
+    minutes = int(parts[1].replace('m', ''))
+    return hours * 60 + minutes
+
+def minutes_to_time_str(total_minutes):
+    h = total_minutes // 60
+    m = total_minutes % 60
+    return f"{h}h {m}m"
+
+def calcular_media_geral(data_zonas):
+    total_vazamento = 0
+    total_falta = 0
+    n = len(data_zonas)
+    for valores in data_zonas.values():
+        total_vazamento += parse_time_string(valores["vazamento"])
+        total_falta += parse_time_string(valores["falta"])
+    media_vazamento_min = total_vazamento // n
+    media_falta_min = total_falta // n
+    return minutes_to_time_str(media_vazamento_min), minutes_to_time_str(media_falta_min)
+
+
 col1, col2, col3 = st.columns(3)
 
-# TAE ESPECÍFICO
+
+# TAE ESPECÍFICO (Coluna 1)
 with col1:
     st.markdown('<div class="section-title">TAE ESPECÍFICO</div>', unsafe_allow_html=True)
-    st.markdown('<div class="panel-container">', unsafe_allow_html=True)
-    st.markdown("""
-        <div class="dropdown">
-            Zona 01 <span class="dropdown-icon">▼</span>
-        </div>
-    """, unsafe_allow_html=True)
+    st.markdown('<div class="card-container">', unsafe_allow_html=True)
     
-    # Create two columns for the status boxes
+    # Selectbox para escolher a zona (label oculto, sem customização de estilo adicional)
+    zona_selecionada = st.selectbox(
+        "",
+        list(data_zonas.keys()),
+        key="tae_especifico_zona",
+        label_visibility="collapsed"
+    )
+    
+   
+    tempo_vazamento = data_zonas[zona_selecionada]["vazamento"]
+    tempo_falta = data_zonas[zona_selecionada]["falta"]
+    
     col1_1, col1_2 = st.columns(2)
-    
     with col1_1:
-        st.markdown("""
-            <div class="status-box">
+        st.markdown(f"""
+            <div class="inner-panel">
                 <div class="status-label">VAZAMENTO</div>
-                <div class="time-indicator red-time">3h 46m</div>
+                <div class="time-box red-time">{tempo_vazamento}</div>
             </div>
         """, unsafe_allow_html=True)
-    
     with col1_2:
-        st.markdown("""
-            <div class="status-box">
+        st.markdown(f"""
+            <div class="inner-panel">
                 <div class="status-label">FALTA DE GÁS</div>
-                <div class="time-indicator green-time">3h 45m</div>
+                <div class="time-box green-time">{tempo_falta}</div>
             </div>
         """, unsafe_allow_html=True)
     
     st.markdown('</div>', unsafe_allow_html=True)
 
-# GASISTAS
+
+# GASISTAS (Coluna 2)
 with col2:
     st.markdown('<div class="section-title">GASISTAS</div>', unsafe_allow_html=True)
-    st.markdown('<div class="panel-container">', unsafe_allow_html=True)
-    st.markdown("""
-        <div class="dropdown">
-            Todas as zonas <span class="dropdown-icon">▼</span>
-        </div>
-    """, unsafe_allow_html=True)
+    st.markdown('<div class="card-container">', unsafe_allow_html=True)
     
-  
+    st.markdown('<div class="dropdown">Todas as zonas ▼</div>', unsafe_allow_html=True)
+    
     st.markdown("""
         <div class="progress-container">
             <div class="progress-green" style="width: 75%;">30</div>
             <div class="progress-red" style="width: 25%;">10</div>
         </div>
-    """, unsafe_allow_html=True)
-    
-    # Status indicators
-    st.markdown("""
-        <div class="status-indicators">
+        
+        <div class="status-group">
             <div class="status-item">
                 <div class="status-dot green-dot"></div>
-                <div>Livres</div>
+                <span>Livres</span>
             </div>
             <div class="status-item">
                 <div class="status-dot red-dot"></div>
-                <div>Ocupados</div>
+                <span>Ocupados</span>
             </div>
         </div>
     """, unsafe_allow_html=True)
     
     st.markdown('</div>', unsafe_allow_html=True)
 
-# TAE GERAL
+
+# TAE GERAL 
+media_vazamento_str, media_falta_str = calcular_media_geral(data_zonas)
 with col3:
     st.markdown('<div class="section-title">TAE GERAL</div>', unsafe_allow_html=True)
-    st.markdown('<div class="panel-container">', unsafe_allow_html=True)
+    st.markdown('<div class="card-container">', unsafe_allow_html=True)
     
-
     col3_1, col3_2 = st.columns(2)
-    
     with col3_1:
-        st.markdown("""
-            <div class="content-panel">
+        st.markdown(f"""
+            <div class="inner-panel">
                 <div class="status-label">VAZAMENTO</div>
-                <div style="text-align: center;">
-                    <div class="time-indicator red-time">3h 46m</div>
-                </div>
+                <div class="time-box red-time">{media_vazamento_str}</div>
             </div>
         """, unsafe_allow_html=True)
-    
     with col3_2:
-        st.markdown("""
-            <div class="content-panel">
+        st.markdown(f"""
+            <div class="inner-panel">
                 <div class="status-label">FALTA DE GÁS</div>
-                <div style="text-align: center;">
-                    <div class="time-indicator green-time">3h 45m</div>
-                </div>
+                <div class="time-box green-time">{media_falta_str}</div>
             </div>
         """, unsafe_allow_html=True)
     
@@ -284,93 +304,86 @@ with col3:
 
 chart_col1, chart_col2 = st.columns(2)
 
-# CHAMADOS POR ZONA
+
 with chart_col1:
     st.markdown('<div class="section-title">CHAMADOS POR ZONA</div>', unsafe_allow_html=True)
-    st.markdown('<div class="panel-container">', unsafe_allow_html=True)
+    st.markdown('<div class="card-container">', unsafe_allow_html=True)
     
-
-    fig1, ax1 = plt.subplots(figsize=(10, 6))
 
     labels = ['Total', '01', '03', '03']
     values = [80, 20, 30, 30]
     
-
-    bars = ax1.bar(labels, values, color='#006AA7', width=0.6)
+    fig, ax = plt.subplots(figsize=(10, 5))
+    fig.patch.set_facecolor('#F8F9FA')
+    ax.set_facecolor('#F8F9FA')
     
-
+    bars = ax.bar(labels, values, color='#006AA7', width=0.5)
     for bar in bars:
         height = bar.get_height()
-        ax1.text(bar.get_x() + bar.get_width()/2., height + 1,
-                 f'{int(height)}', ha='center', va='bottom', fontsize=10)
+        ax.text(bar.get_x() + bar.get_width()/2., height + 1,
+                f'{int(height)}', ha='center', va='bottom', color='black')
     
-
-    ax1.spines['top'].set_visible(False)
-    ax1.spines['right'].set_visible(False)
-    ax1.set_ylabel('Número de Chamados', fontsize=10)
-    ax1.set_ylim(0, max(values) * 1.15)  
-    ax1.grid(False)
-
-    st.pyplot(fig1)
+    ax.set_ylabel('Número de Chamados', fontsize=10)
+    ax.set_ylim(0, max(values) * 1.2)
+    ax.spines['top'].set_visible(False)
+    ax.spines['right'].set_visible(False)
+    ax.tick_params(axis='x', colors='black')
+    ax.tick_params(axis='y', colors='black')
+    ax.grid(False)
+    plt.tight_layout()
     
+    st.pyplot(fig)
     st.markdown('</div>', unsafe_allow_html=True)
 
-# CHAMADOS EM ANDAMENTO
+# CHAMADOS EM ANDAMENTO (Chart Coluna 2)
 with chart_col2:
     st.markdown('<div class="section-title">CHAMADOS EM ANDAMENTO</div>', unsafe_allow_html=True)
-    st.markdown('<div class="panel-container">', unsafe_allow_html=True)
+    st.markdown('<div class="card-container">', unsafe_allow_html=True)
     
+    st.markdown('<div class="dropdown">Todas as zonas ▼</div>', unsafe_allow_html=True)
     
-    st.markdown("""
-        <div class="dropdown">
-            Todas as zonas <span class="dropdown-icon">▼</span>
-        </div>
-    """, unsafe_allow_html=True)
-
-    fig2, ax2 = plt.subplots(figsize=(10, 6))
-
+    fig, ax = plt.subplots(figsize=(10, 5))
+    fig.patch.set_facecolor('#F8F9FA')
+    ax.set_facecolor('#F8F9FA')
+    
     categories = ['Total', 'Falta de gás', 'Vazamento']
-    atendimento = [50, 30, 20]  # "Em atendimento" - in service
-    pendentes = [40, 30, 10]    # "Pendentes" - pending
-
+    em_atendimento = [50, 30, 20]  
+    pendentes = [40, 30, 10]       
     x = np.arange(len(categories))
     width = 0.35
-
-    bars1 = ax2.bar(x - width/2, atendimento, width, label='Em atendimento', color='#7EE954')
-    bars2 = ax2.bar(x + width/2, pendentes, width, label='Pendentes', color='#82213A')
     
-
+    bars1 = ax.bar(x - width/2, em_atendimento, width, label='Em atendimento', color='#7EE954')
+    bars2 = ax.bar(x + width/2, pendentes, width, label='Pendentes', color='#82213A')
+    
     for bars in [bars1, bars2]:
         for bar in bars:
             height = bar.get_height()
-            ax2.text(bar.get_x() + bar.get_width()/2., height + 1,
-                    f'{int(height)}', ha='center', va='bottom', fontsize=10)
+            ax.text(bar.get_x() + bar.get_width()/2., height + 1,
+                    f'{int(height)}', ha='center', va='bottom', color='black')
     
-
-    ax2.set_xticks(x)
-    ax2.set_xticklabels(categories)
-    ax2.set_ylabel('Número de Chamados', fontsize=10)
-    ax2.set_ylim(0, max(max(atendimento), max(pendentes)) * 1.15)
-    ax2.spines['top'].set_visible(False)
-    ax2.spines['right'].set_visible(False)
-    ax2.grid(False)
+    ax.set_xticks(x)
+    ax.set_xticklabels(categories)
+    ax.set_ylabel('Número de Chamados', fontsize=10)
+    ax.set_ylim(0, max(max(em_atendimento), max(pendentes)) * 1.2)
+    ax.spines['top'].set_visible(False)
+    ax.spines['right'].set_visible(False)
+    ax.legend(loc='upper right')
+    ax.tick_params(axis='x', colors='black')
+    ax.tick_params(axis='y', colors='black')
+    ax.grid(False)
+    plt.tight_layout()
     
-
-    ax2.legend(loc='upper right')
+    st.pyplot(fig)
     
-
-    st.pyplot(fig2)
-    
-
     st.markdown("""
-        <div class="status-indicators">
+        <div class="status-group">
             <div class="status-item">
                 <div class="status-dot red-dot"></div>
-                <div>Pendentes</div>
+                <span>Pendentes</span>
             </div>
             <div class="status-item">
                 <div class="status-dot green-dot"></div>
-                <div>Em atendimento</div>
+                <span>Em atendimento</span>
             </div>
         </div>
     """, unsafe_allow_html=True)
