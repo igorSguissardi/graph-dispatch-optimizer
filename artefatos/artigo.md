@@ -6,11 +6,21 @@
 
 </div>
 
+## X Introdução
+
+&emsp;Esse artigo explora o modelo de distribuição e alocação de gasistas em chamados de emergência relacionados a gás encanado. O modelo tem como objetivo otimizar o processo de atendimento de chamados emergenciais por gasistas e, por conseguinte, diminuir o tempo de atendimento de emergências (TAE). Esse problema é relevante pois ele otimiza o tempo de atendimento diminuindo a possibilidade de acidentes como vazamentos ou a falta de gás.
+
+&emsp;Dessa forma, a relevância desse problema está na busca por uma abordagem que otimize e proporcione maior agilidade na gestão dos gasistas. Uma solução eficiente pode contribuir para a redução de custos operacionais, a melhora na qualidade do serviço prestado, a diminuição de riscos associados a vazamentos de gás, outras emergências, além de proporcionar melhor escalabilidade e reduzir o TAE.
+
+&emsp;Para minimizar esse problema, o modelo busca otimizar três diferentes partes do processo de alocação de gasistas em chamados. Primeiramente, ele define quantos gasistas devem ser alocados em cada Zona de Atendimento (de acordo com a demanda de cada zona), em sequência, são definidos os pontos onde cada gasista deve iniciar seu horário de trabalho, as _home bases_. Por fim, à medida que surgem chamados, dentre os gasistas disponíveis, o modelo define qual o melhor funcionário para cada chamado. Para isso, leva-se em conta dados como a distância, tempo, gravidade e zona de atendimento do chamado e do gasista.
+
+&emsp;Na primeira etapa, a distribuição dos gasistas nas zonas de atendimento garante que o número de profissionais esteja alinhado à demanda real de cada área, evitando sobrecarga ou ociosidade. Na segunda etapa, a definição dos pontos iniciais (home bases) permite reduzir os tempos de deslocamento iniciais dos profissionais, melhorando assim o tempo de resposta a chamados. Finalmente, a utilização de dados reais para designar o profissional mais adequado para cada chamado garante maior eficiência operacional e contribui diretamente para a diminuição de riscos relacionados a vazamentos e incidentes, promovendo, assim, maior segurança pública e qualidade no atendimento.
+͏
 <br>
 
-## 1. MATERIAIS E MÉTODOS
+## X MATERIAIS E MÉTODOS
 
-### 1.1 Materiais e Fonte de dados
+### X Materiais e Fonte de dados
 <p align="justify">
 &emsp;Para o desenvolvimento desta solução, utilizou-se o histórico de chamados fornecido pela Comgás, contendo informações como data, horário, tipo de ocorrência, gravidade, localização (coordenadas geográficas ou endereços) e etc. Cada chamado foi previamente categorizado de acordo com a zona de atendimento, permitindo a análise estatística e geoespacial dos dados. As principais ferramentas utilizadas para o processamento e análise dos chamados foram:
 </p>
@@ -35,9 +45,9 @@
   - Google Colab 1.2.0 
   - IntelliJ IDEA 2024.3.2.2
 
-### 1.2 Métodos:
+### X Métodos:
 
-#### 1.2.1 Método de Alocação de Gasistas por Zona
+#### X Método de Alocação de Gasistas por Zona
 <p align="justify">
 &emsp;Inicialmente, agregam-se os chamados por região para calcular seu total. Com base nesse total realizamos uma divisão por zona (Z) que diz a porcentagem de chamados que correspondem a cada uma delas. Como na Equação 1:
 </p>
@@ -54,7 +64,7 @@ $$ \text{Percentual p/ Zona} = \frac{\text{Número de chamados na zona Z}}{\text
 &emsp;A partir desses valores, procede-se à alocação proporcional de gasistas, de forma que, se uma zona representa 5% dos chamados, então 5% do efetivo total de gasistas disponíveis é destinado a essa mesma zona. Este procedimento assegura uma distribuição inicial coerente com a demanda histórica, otimizando a disponibilidade de equipes em relação ao volume de ocorrências.
 </p>
 
-#### 1.2.2 Clusterização Intra-Zona (K-Means)
+#### X Clusterização Intra-Zona (K-Means)
 <p align="justify">
 &emsp;Após a alocação macro por zona, analisa-se cada zona individualmente para melhor distribuição interna de gasistas. Para isso, utiliza-se o algoritmo de K-Means, que encontra o ponto K mais próximo de todos pontos de chamados com base em suas coordenadas geográficas. O processo de clusterização segue os seguintes passos:
 
@@ -64,7 +74,7 @@ $$ \text{Percentual p/ Zona} = \frac{\text{Número de chamados na zona Z}}{\text
 4. **Identificação de Clusters**: cada cluster representa uma região de maior concentração de chamados dentro da zona analisada.
 </p>
 
-#### 1.2.3 Determinação das Homebases
+#### X Determinação das Homebases
 <p align="justify">
 &emsp;Com os clusters formados, determina-se a posição ideal para as homebases, com foco em minimizar o tempo de deslocamento dos gasistas e maximizar a cobertura de cada cluster. Para tanto, avaliam-se:
 
@@ -75,7 +85,7 @@ $$ \text{Percentual p/ Zona} = \frac{\text{Número de chamados na zona Z}}{\text
 &emsp;Assim, cada cluster recebe um gasista (de acordo com a densidade de chamados ali presente) e uma homebase geograficamente posicionada para otimizar coberturas.
 </p>
 
-#### 1.2.4 Atualização das Homebases e Alocação por Turnos
+#### X Atualização das Homebases e Alocação por Turnos
 <p align="justify">
 &emsp;Visando manter o sistema responsivo às variações de demanda, a aplicação prevê que a cada virada de turno as homebases sejam reavaliadas. Incorporam-se novos dados de chamados ao algoritmo, resultando em nova execução do processo de clusterização e consequente reajuste das posições das homebases. Esse procedimento possibilita uma alocação dinâmica dos gasistas, garantindo que, em cenários de mudança brusca de demanda ou realocação de efetivo, as homebases estejam em locais estratégicos para o atendimento.
 
@@ -84,9 +94,9 @@ $$ \text{Percentual p/ Zona} = \frac{\text{Número de chamados na zona Z}}{\text
 
 <br>
 
-## 2. Trabalhos Relacionados 
+## X Trabalhos Relacionados 
 
-### 2.1 Primeiro Artigo  
+### X Primeiro Artigo  
 ### Título: Designação de Veículos Autônomos em Abordagens Monoobjetivo e Multiobjetivo  
 
 **Referência:**  <br>
@@ -101,7 +111,7 @@ OLIVEIRA, S.; PEREIRA, M. A. Designação de veículos autônomos em abordagens 
 (OLIVEIRA; PEREIRA, 2020)
 <br>
 
-#### 2.1.1 Pontos Positivos  
+#### X Pontos Positivos  
 <p align="justify">
 &emsp;De acordo com (OLIVEIRA; PEREIRA, 2020), no contexto de carros por aplicativo, a mescla do algoritmo húngaro com um algoritmo guloso reduziu em 90% o tempo de execução e 15% o tempo de atendimento para um pedido. O problema que eles abordaram estava diretamente ligado à grande ordem de execução do algoritmo húngaro, que tem uma complexidade de $O(n³)$, e à incapacidade do algoritmo guloso em usar dados mais complexos ou resolver problemas multiobjetivo na designação de novos veículos.
 
@@ -110,7 +120,7 @@ OLIVEIRA, S.; PEREIRA, M. A. Designação de veículos autônomos em abordagens 
 &emsp;A aplicação dessa abordagem ao nosso projeto oferece uma nova perspectiva para a resolução do problema, considerando que atualmente utilizamos um algoritmo monoobjetivo com três variáveis de entrada e uma de saída. A implementação de um modelo multiobjetivo poderia potencialmente melhorar a eficiência e a qualidade das soluções encontradas para o problema de designação de veículos autônomos no contexto da Comgás.
 </p>
 
-#### 2.1.2 Pontos Negativos 
+#### X Pontos Negativos 
 <p align="justify"> 
 &emsp;A implementação do algoritmo húngaro-guloso exigiria uma customização significativa para atender às necessidades específicas da Comgás, o que poderia resultar em um processo custoso e demorado de desenvolvimento e implementação.
 
@@ -119,7 +129,7 @@ OLIVEIRA, S.; PEREIRA, M. A. Designação de veículos autônomos em abordagens 
 &emsp;O algoritmo atualmente utilizado tem como objetivo único e exclusivo o cumprimento do Tempo de Atendimento à Emergência (TAE), não havendo uma necessidade de reduzir custos operacionais ou otimizar o tempo de atendimento e as distâncias. Assim, a implementação de um algoritmo multiobjetivo poderia ser considerada desnecessária e complexa para o contexto específico do problema.
 </p>
 
-### 2.2 Segundo Artigo
+### X Segundo Artigo
 ### Título: O PROBLEMA DE ALOCAÇÃO DE DISCIPLINAS E PROFESSORES USANDO O MÉTODO HÚNGARO
 **Referência:**  <br>
 ARAUJO, A.; CECILIA; CASTRO, O. O PROBLEMA DE ALOCAÇÃO DE DISCIPLINAS E PROFESSORES USANDO O MÉTODO HÚNGARO. [s.l: s.n.]. Disponível em: <https://iea.unifesspa.edu.br/images/EVENTOS/2019/I-CONARA/anais/artigo-matematica/2.2-O-PROBLEMA-DE-ALOCAO-DE-DISCIPLINAS-E-PROFESSORES-USANDO-O-MTODO-HNGARO.pdf>. Acesso em: 25 fev. 2025.
@@ -137,7 +147,7 @@ que seja admissível uma alocação ótima.
 > 
 (ARAUJO; CASTRO, 2020)
 
-#### 2.2.1 Pontos positivos
+#### X Pontos positivos
 <p align="justify"> 
 &emsp;De modo análogo à abordagem proposta no artigo, a solução desenvolvida para a Comgás pode valer-se da representação do problema de atribuição em formato de matriz, aliada à aplicação de uma técnica de otimização, como o Método Húngaro, para obtenção de alocações ótimas. Esse procedimento mostra-se particularmente relevante na etapa em que se busca determinar “qual gasista atende qual chamado, de modo a minimizar custo ou distância?”, sobretudo quando houver correspondência 1 a 1 entre agentes e tarefas. 
 <br>
@@ -145,7 +155,7 @@ que seja admissível uma alocação ótima.
 </p>
 <br>
 
-#### 2.2.2 Pontos negativos
+#### X Pontos negativos
 <p align="justify">
 &emsp;Observa-se, todavia, uma divergência quanto à dinamicidade dos problemas. Enquanto no artigo a alocação de professores às disciplinas ocorre apenas uma vez, na solução proposta para a Comgás torna-se necessária a realocação recorrente de diferentes gasistas para diferentes homebases, cuja localização também é recalculada a cada turno. Ademais, o escopo da solução exigida pela Comgás é mais amplo, visto que envolve não apenas técnicas baseadas em grafos, mas também um pré-processamento focado em clusterização e problemas de localização.
 <br>
@@ -154,7 +164,7 @@ que seja admissível uma alocação ótima.
 <br>
 
 
-### 2.3 Terceiro Artigo
+### X Terceiro Artigo
 ### Título: A Novel One-to-Many Matching Method for the Assignment Problem: An ENEM Case Study
 
 **Referência:**  <br>
@@ -169,7 +179,7 @@ SANTOS, H. G. et al. A Novel One-to-Many Matching Method for the Assignment Prob
 
 (NETO; MIRANDA; MELLO; NASCIMENTO, 2022)
 
-#### 2.3.1 Pontos Positivos
+#### X Pontos Positivos
 <p align="justify"> 
 &emsp;O algoritmo O2MSM demonstrou superioridade em relação às abordagens tradicionais, como alocação aleatória e K-means iterativo, ao equilibrar eficientemente a maximização da taxa de ocupação e a minimização do número de locais de prova. Esta capacidade de otimização multiobjetivo pode ser valiosa para o projeto da Comgás, potencialmente melhorando a alocação de recursos e reduzindo custos operacionais.
 
@@ -178,7 +188,7 @@ SANTOS, H. G. et al. A Novel One-to-Many Matching Method for the Assignment Prob
 &emsp;O método proposto demonstrou capacidade de lidar com um grande volume de dados (88 mil candidatos e 100 locais), sugerindo sua potencial aplicabilidade em cenários de larga escala, como o da Comgás, que lida com múltiplas equipes e chamados em uma extensa área geográfica.
 </p>
 
-#### 2.3.2 Pontos Negativos
+#### X Pontos Negativos
 
 <p align="justify"> 
 &emsp;O algoritmo foi desenvolvido para um cenário estático de alocação acadêmica, diferindo significativamente do ambiente dinâmico e em tempo real enfrentado pela Comgás na distribuição de equipes de emergência. A adaptação para um contexto de alocação em tempo real pode exigir modificações substanciais no algoritmo.
