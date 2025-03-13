@@ -27,7 +27,7 @@ st.markdown("""
 }
 /* Barra lateral também azul */
 [data-testid="stSidebar"] {
-    background-color: #004b87 !important;
+    background-color: #00008B !important;
 }
 /* Reduz padding superior */
 .block-container {
