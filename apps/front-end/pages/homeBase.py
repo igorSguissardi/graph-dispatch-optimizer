@@ -4,6 +4,7 @@ from streamlit_folium import st_folium
 
 # Configurações iniciais de página
 st.set_page_config(
+    page_title="Home Base",
     layout="wide",
 )
     
