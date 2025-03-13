@@ -1,14 +1,12 @@
 package inteli;
 
-import java.time.ZonedDateTime;
-
 /**
  * Representa um serviço de atendimento, incluindo informações sobre a ocorrência,
  * categoria, região, status, severidade, trabalhador responsável e endereço.
  */
 public class Service {
 
-    private ZonedDateTime occurrenceDate;
+    private long occurrenceUnix;
     private long initUnix;
     private long endUnix;
     private int typeCode;
@@ -22,7 +20,7 @@ public class Service {
     /**
      * Constrói um objeto Service com os dados especificados.
      *
-     * @param occurrenceDate o timestamp da ocorrência em formato Unix
+     * @param occurrenceUnix o timestamp da ocorrência em formato Unix
      * @param initUnix       o timestamp de início do serviço em formato Unix
      * @param endUnix        o timestamp de término do serviço em formato Unix
      * @param typeCode       o código do tipo do serviço
@@ -33,25 +31,12 @@ public class Service {
      * @param worker         o trabalhador responsável pelo serviço
      * @param address        o endereço onde o serviço foi realizado
      */
-    public Service(ZonedDateTime occurrenceDate, long initUnix, long endUnix, int typeCode, 
+    public Service(long occurrenceUnix, long initUnix, long endUnix, int typeCode, 
                    String category, String region, String status, int severity, 
                    Worker worker, Address address) {
-        this.setOccurrenceUnix(occurrenceDate);
+        this.setOccurrenceUnix(occurrenceUnix);
         this.setInitUnix(initUnix);
         this.setEndUnix(endUnix);
-        this.setTypeCode(typeCode);
-        this.setCategory(category);
-        this.setRegion(region);
-        this.setStatus(status);
-        this.setSeverity(severity);
-        this.setWorker(worker);
-        this.setAddress(address);
-    }
-
-    public Service(ZonedDateTime occurrenceDate, int typeCode, 
-                   String category, String region, String status, int severity, 
-                   Worker worker, Address address) {
-        this.setOccurrenceUnix(occurrenceDate);
         this.setTypeCode(typeCode);
         this.setCategory(category);
         this.setRegion(region);
@@ -66,17 +51,17 @@ public class Service {
      *
      * @return o timestamp da ocorrência em formato Unix
      */
-    public ZonedDateTime getOccurrenceUnix() {
-        return occurrenceDate;
+    public long getOccurrenceUnix() {
+        return occurrenceUnix;
     }
 
     /**
      * Define o timestamp da ocorrência.
      *
-     * @param occurrenceDate o novo timestamp da ocorrência em formato Unix
+     * @param occurrenceUnix o novo timestamp da ocorrência em formato Unix
      */
-    public void setOccurrenceUnix(ZonedDateTime occurrenceDate) {
-        this.occurrenceDate = occurrenceDate;
+    public void setOccurrenceUnix(long occurrenceUnix) {
+        this.occurrenceUnix = occurrenceUnix;
     }
 
     /**

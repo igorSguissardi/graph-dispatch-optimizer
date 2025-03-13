@@ -62,8 +62,7 @@ public class Application {
 
             int countNotes = 0;
             for (CSVRecord nota : csvNotas) {
-                if (countNotes >= maxNotes)
-                    break;
+                if (countNotes >= maxNotes) break;
                 int countWorkers = 0;
 
                 DateTimeFormatter isoFormatter = DateTimeFormatter.ISO_DATE_TIME;
@@ -71,18 +70,17 @@ public class Application {
                 LocalTime horaNota = dateTime.toLocalTime();  
 
                 for (CSVRecord gasista : csvHB) {
-                    if (countWorkers >= maxWorkers)
-                        break;
+                    if (countWorkers >= maxWorkers) break;
 
                     List<Integer> relatedZones = new ArrayList<>();
 
                     LocalTime inicioExpediente = LocalTime.parse(gasista.get("hora_inicio"));
                     LocalTime fimExpediente = LocalTime.parse(gasista.get("hora_fim"));
 
-                    if(horaNota.isAfter(inicioExpediente) || horaNota.isBefore(fimExpediente)) {
-                        matrixCusto[countNotes][countWorkers] = Double.POSITIVE_INFINITY;
-                        break;
-                    }
+                    // if(horaNota.isAfter(inicioExpediente) || horaNota.isBefore(fimExpediente)) {
+                    //     matrixCusto[countNotes][countWorkers] = Double.POSITIVE_INFINITY;
+                    //     break;
+                    // }
 
                     String query = "MATCH (:Zone {id: $zoneId})-[:HAS_CURRENCY]->(related:Zone) RETURN related.id AS id";
                     var result = driver.executableQuery(query)
@@ -122,11 +120,18 @@ public class Application {
                     int currGrav = coefGravidade.get(nota.get("Gravidade"));
 
                     int custo = (int) ((routeResponse.getDistance() * coefZona) / currGrav);
-                    
+
                     matrixCusto[countNotes][countWorkers] = custo;
                     countWorkers++;
                 }
                 countNotes++;
+            }
+
+            for (int i = 0; i < maxNotes; i++) {
+                for (int j = 0; j < maxWorkers; j++) {
+                    out.print(matrixCusto[i][j] + " ");
+                }
+                out.println();
             }
 
             HungarianBipartiteMatching hbm = new HungarianBipartiteMatching(matrixCusto);
