@@ -82,9 +82,29 @@ $$ \text{Percentual p/ Zona} = \frac{\text{Número de chamados na zona Z}}{\text
 &emsp;Dessa forma, o conjunto de materiais (dados históricos, coordenadas geográficas e ferramentas de análise) e métodos (cálculo de porcentagens por zona, alocação proporcional de gasistas e clusterização via K-Means) fornece uma solução robusta e adaptável para determinar o local ótimo das homebases e a distribuição adequada de equipes em cada turno.
 </p>
 
+#### 1.2.5 Designação de Gasistas para atendimentos emergenciais
+
+<p align="justify">
+&emsp;Buscando otimizar a distribuição dos gasistas para os atendimentos, será realizada através de uma modelagem matemática desenvolvida para atender as restrições e especificações do problema. O objetivo dessa função é minimizar a soma dos pesos das relações entre os gasistas e os atendimentos. Isso é feito para que a alocação seja feita de maneira eficiente e que o gasista mais próximo do chamado, seja alocado, considerando fatores como gravidade do chamado e distância.
+
+#### Restrições do Modelo:
+
+As restrições do problema, mencionadas anteriormente, são:
+
+1. **Cada chamado deve ser atendido por exatamente um gasista**: nenhuma ocorrência pode ficar sem atendimento, e um mesmo chamado não pode ser atribuído a mais de um gasista.
+
+2. **Cada gasista pode atender no máximo um chamado por vez**: O modelo deve garantir que um gasista não seja alocado para múltiplos atendimentos em simultâneo.
+
+3. **O atendimento deve respeitar o tempo máximo de resposta**: chamados de vazamentos devem ser atendidos em até 1 hora, já a falta de gás deve ser atendida em até 4 horas.
+
+4. **A distância deve ser minimizada**: a alocação deve priorizar gasistas mais próximos do chamado, reduzindo o tempo de deslocamento.
+</p>
+
 <br>
 
 ## 2. Trabalhos Relacionados 
+
+Nessa seção, serão apresentados três artigos recentes que abordam problemas relacionados ao tema dessa pesquisa. Para cada trabalho a seguir serão destacados pontos positivos e negativos de como ele se assemelha com o nosso projeto. A pesquisa desses artigos foram feitas a partir do Google Acadêmico.
 
 ### 2.1 Primeiro Artigo  
 ### Título: Designação de Veículos Autônomos em Abordagens Monoobjetivo e Multiobjetivo  
@@ -158,7 +178,7 @@ que seja admissível uma alocação ótima.
 ### Título: A Novel One-to-Many Matching Method for the Assignment Problem: An ENEM Case Study
 
 **Referência:**  <br>
-SANTOS, H. G. et al. A Novel One-to-Many Matching Method for the Assignment Problem: An ENEM Case Study. In: ENCONTRO NACIONAL DE INTELIGÊNCIA ARTIFICIAL E COMPUTACIONAL (ENIAC), 2022, São Paulo. Anais [...]. Porto Alegre: Sociedade Brasileira de Computação, 2022. p. 506-517.
+SANTOS, H. G. et al. (2022). A Novel One-to-Many Matching Method for the Assignment Problem: An ENEM Case Study. Disponivel em: https://doi.org/10.5753/eniac.2022.227548
 
 **Palavras-chave utilizadas na pesquisa:**
 
@@ -309,3 +329,5 @@ SANTOS, H. G. et al. A Novel One-to-Many Matching Method for the Assignment Prob
 OLIVEIRA, S.; PEREIRA, M. A. Designação de Veículos Autônomos em Abordagens Monoobjetivo e Multiobjetivo. In: BRAZILIAN SYMPOSIUM ON GEOINFORMATICS, XXI, 2020. Disponível em: https://www.researchgate.net/publication/347031809_Designacao_de_Veiculos_Autonomos_em_Abordagens_Mono-_objetivo_e_Multiobjetivo. Acesso em: 25 fev. 2025.
 
 ARAUJO, A.; CECILIA; CASTRO, O. O PROBLEMA DE ALOCAÇÃO DE DISCIPLINAS E PROFESSORES USANDO O MÉTODO HÚNGARO. [s.l: s.n.]. Disponível em: https://iea.unifesspa.edu.br/images/EVENTOS/2019/I-CONARA/anais/artigo-matematica/2.2-O-PROBLEMA-DE-ALOCAO-DE-DISCIPLINAS-E-PROFESSORES-USANDO-O-MTODO-HNGARO.pdf. Acesso em: 25 fev. 2025.
+
+F. NETO, Giuseppe; MIRANDA, Péricles B. C.; MELLO, Rafael Ferreira; NASCIMENTO, André C. A.. A Novel One-to-Many Matching Method for the Assignment Problem: An ENEM Case Study. In: ENCONTRO NACIONAL DE INTELIGÊNCIA ARTIFICIAL E COMPUTACIONAL (ENIAC), 19. , 2022, Campinas/SP. Anais [...]. Porto Alegre: Sociedade Brasileira de Computação, 2022 . p. 164-173. ISSN 2763-9061. DOI: https://doi.org/10.5753/eniac.2022.227548. Acesso em: 25 fev. 2025.
