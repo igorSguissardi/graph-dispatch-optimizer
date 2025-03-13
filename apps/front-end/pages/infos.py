@@ -310,7 +310,7 @@ with chart_col1:
     st.markdown('<div class="card-container">', unsafe_allow_html=True)
     
 
-    labels = ['Total', '01', '03', '03']
+    labels = ['Total', '01', '02', '03']
     values = [80, 20, 30, 30]
     
     fig, ax = plt.subplots(figsize=(10, 5))
