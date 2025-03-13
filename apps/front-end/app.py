@@ -10,7 +10,6 @@ st.markdown("""
 <style>
 /* Fonte e fundo azul para o app */
 [data-testid="stAppViewContainer"] {
-    background-color: #4682B4 !important;
     color: white !important;
     font-family: 'Roboto Mono', monospace !important;
 }
@@ -20,7 +19,6 @@ st.markdown("""
 }
 /* Barra lateral azul */
 [data-testid="stSidebar"] {
-    background-color: #4682B4 !important;
 }
 .block-container {
     padding-top: 1rem; /* Menos espaçamento no topo */
