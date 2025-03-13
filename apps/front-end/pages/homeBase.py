@@ -4,7 +4,8 @@ from streamlit_folium import st_folium
 
 # Configurações iniciais de página
 st.set_page_config(
-    layout ="wide"
+    page_title="Home Base",
+    layout="wide",
 )
     
 # Botão para 'Gerar Homebases'
