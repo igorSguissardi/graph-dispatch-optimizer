@@ -4,7 +4,6 @@ import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.colors import LinearSegmentedColormap
 
-
 st.set_page_config(
     page_title="GASISTA Dashboard",
     layout="wide",
@@ -25,24 +24,6 @@ st.markdown("""
         max-width: 100%;
     }
     #MainMenu, footer, header {display: none;}
-    
-    /* Navigation buttons */
-    .nav-bar {
-        display: flex;
-        justify-content: space-between;
-        margin-bottom: 20px;
-    }
-    .nav-button {
-        background-color: #022132;
-        color: white;
-        border-radius: 6px;
-        padding: 10px 30px;
-        font-weight: bold;
-        font-size: 18px;
-        text-align: center;
-        min-width: 160px;
-        box-shadow: 0 2px 5px rgba(0,0,0,0.2);
-    }
     
     /* Typography for section titles */
     .section-title {
@@ -170,15 +151,6 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 
-st.markdown("""
-<div class="nav-bar">
-    <div class="nav-button">GASISTA</div>
-    <div class="nav-button">HOME BASE</div>
-    <div class="nav-button">INFOS</div>
-</div>
-""", unsafe_allow_html=True)
-
-
 
 data_zonas = {
     "Zona 01": {"vazamento": "3h 46m", "falta": "3h 45m"},
@@ -213,12 +185,12 @@ def calcular_media_geral(data_zonas):
 col1, col2, col3 = st.columns(3)
 
 
-# TAE ESPECÍFICO (Coluna 1)
+# TAE ESPECÍFICO 
 with col1:
     st.markdown('<div class="section-title">TAE ESPECÍFICO</div>', unsafe_allow_html=True)
     st.markdown('<div class="card-container">', unsafe_allow_html=True)
     
-    # Selectbox para escolher a zona (label oculto, sem customização de estilo adicional)
+   
     zona_selecionada = st.selectbox(
         "",
         list(data_zonas.keys()),
@@ -226,7 +198,7 @@ with col1:
         label_visibility="collapsed"
     )
     
-   
+
     tempo_vazamento = data_zonas[zona_selecionada]["vazamento"]
     tempo_falta = data_zonas[zona_selecionada]["falta"]
     
@@ -249,7 +221,7 @@ with col1:
     st.markdown('</div>', unsafe_allow_html=True)
 
 
-# GASISTAS (Coluna 2)
+# GASISTAS 
 with col2:
     st.markdown('<div class="section-title">GASISTAS</div>', unsafe_allow_html=True)
     st.markdown('<div class="card-container">', unsafe_allow_html=True)
@@ -304,12 +276,12 @@ with col3:
 
 chart_col1, chart_col2 = st.columns(2)
 
-
+# CHAMADOS POR ZONA 
 with chart_col1:
     st.markdown('<div class="section-title">CHAMADOS POR ZONA</div>', unsafe_allow_html=True)
     st.markdown('<div class="card-container">', unsafe_allow_html=True)
     
-
+    
     labels = ['Total', '01', '02', '03']
     values = [80, 20, 30, 30]
     
@@ -335,12 +307,12 @@ with chart_col1:
     st.pyplot(fig)
     st.markdown('</div>', unsafe_allow_html=True)
 
-# CHAMADOS EM ANDAMENTO (Chart Coluna 2)
+# CHAMADOS EM ANDAMENTO 
 with chart_col2:
     st.markdown('<div class="section-title">CHAMADOS EM ANDAMENTO</div>', unsafe_allow_html=True)
     st.markdown('<div class="card-container">', unsafe_allow_html=True)
     
-    st.markdown('<div class="dropdown">Todas as zonas ▼</div>', unsafe_allow_html=True)
+   
     
     fig, ax = plt.subplots(figsize=(10, 5))
     fig.patch.set_facecolor('#F8F9FA')
@@ -348,7 +320,7 @@ with chart_col2:
     
     categories = ['Total', 'Falta de gás', 'Vazamento']
     em_atendimento = [50, 30, 20]  
-    pendentes = [40, 30, 10]       
+    pendentes = [40, 30, 10]      
     x = np.arange(len(categories))
     width = 0.35
     
