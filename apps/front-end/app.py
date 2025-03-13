@@ -8,18 +8,29 @@ st.markdown("""
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@300;400;700&display=swap" rel="stylesheet">
 
 <style>
-/* Fonte e fundo azul para o app */
+/* Aplica o degradê no fundo do site */
+.stApp {
+    background: linear-gradient(117deg, #004B87 -6.26%, #001221 171.2%) !important;
+}
+
+/* Mantemos a cor do texto em branco e fonte Roboto Mono */
 [data-testid="stAppViewContainer"] {
-    color: white !important;
+    background: none !important;  /* Remove background anterior */
+    color: white !important;      /* Texto fora da tabela em branco */
     font-family: 'Roboto Mono', monospace !important;
 }
+
 /* Remove fundo do cabeçalho do Streamlit */
 [data-testid="stHeader"] {
     background: none !important;
 }
-/* Barra lateral azul */
+
+/* Se quiser customizar a barra lateral:
 [data-testid="stSidebar"] {
+    background-color: #004b87 !important;
 }
+*/
+
 .block-container {
     padding-top: 1rem; /* Menos espaçamento no topo */
 }
@@ -30,14 +41,14 @@ st.markdown("""
 [data-testid="stTextInput"] > div > div {
     border: 1px solid black !important;
     border-radius: 4px !important;
-    padding: 4px !important;    /* garante espaçamento interno */
+    padding: 4px !important;    
     box-sizing: border-box !important;
     background-color: #FFFFFF !important; /* fundo claro */
 }
 [data-testid="stTextInput"] input {
-    color: #0D0A0B !important;  /* texto dentro do input em cor escura */
+    color: #0D0A0B !important;  
     background-color: transparent !important;
-    border: none !important;    /* removemos a borda interna do input */
+    border: none !important; 
 }
 
 /* ----------- TABELA (st.dataframe) ----------- */
@@ -46,7 +57,7 @@ st.markdown("""
 [data-testid="stDataFrameContainer"] .stDataFrame table {
     border: 1px solid black !important;
     border-radius: 4px !important;
-    border-collapse: separate !important; /* para respeitar o border-radius */
+    border-collapse: separate !important; 
     overflow: hidden !important;
 }
 
@@ -70,11 +81,10 @@ div.stButton > button, div[data-testid="stDownloadButton"] button {
     margin-top: 30px !important;
     border: 1px solid black !important;
     border-radius: 4px !important;
-    background-color: #FFFFFF !important;  /* se quiser fundo claro */
+    background-color: #FFFFFF !important; 
 }
 </style>
 """, unsafe_allow_html=True)
-
 
 tabs = st.tabs(["GASISTA", "HOME BASE", "INFO"])
 
