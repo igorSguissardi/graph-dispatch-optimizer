@@ -49,8 +49,8 @@ public class Application {
     };
 
     public static void main(String[] args) {
-        int maxNotes = 10;
-        int maxWorkers = 10;
+        int maxNotes = 4;
+        int maxWorkers = 4;
         double[][] matrixCusto = new double[maxNotes][maxWorkers];
 
         try (var driver = GraphDatabase.driver(dbUri, AuthTokens.basic(dbUser, dbPassword))) {
@@ -127,19 +127,32 @@ public class Application {
                 countNotes++;
             }
 
-            for (int i = 0; i < maxNotes; i++) {
-                for (int j = 0; j < maxWorkers; j++) {
-                    out.print(matrixCusto[i][j] + " ");
-                }
-                out.println();
-            }
-
             HungarianBipartiteMatching hbm = new HungarianBipartiteMatching(matrixCusto);
             int[] result = hbm.execute();
-            for (int i = 0; i < result.length; i++) {
-                out.println("Nota " + i + " -> Gasista " + result[i]);
-            }
+            
+            CSVRecord[] notas = csvNotas.getRecords().toArray(new CSVRecord[0]);
+            CSVRecord[] workers = csvHB.getRecords().toArray(new CSVRecord[0]);
+            String csvFile = "apps/comgas-modelo/data/allocations.csv";
 
+            // Suponha que você tenha os dados de alocação
+
+            try (FileWriter writer = new FileWriter(csvFile)) {
+                // Escrevendo cabeçalho
+                writer.append("Nota,Gasista,LatNota,LongNota,LatGas,LongGas\n");
+
+                for (int i = 0; i < maxNotes; i++) {
+                    writer.append(i + ",") // Número da Nota
+                        .append(result[i] + ",") // Nome do Gasista
+                        .append(notas[i].get("LATITUDE") + ",") // Latitude
+                        .append(notas[i].get("LONGITUDE") + ",") // Longitude
+                        .append(workers[result[i]].get("LATITUDE") + ",") // Longitude
+                        .append(workers[result[i]].get("LONGITUDE") + "\n"); // Longitude
+                }
+
+                System.out.println("CSV gerado com sucesso!");
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
         } catch (IOException e) {
             e.printStackTrace();
         }
