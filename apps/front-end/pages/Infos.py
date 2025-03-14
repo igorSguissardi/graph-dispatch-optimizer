@@ -8,7 +8,6 @@ st.set_page_config(
     layout="wide",
 )
 
-
 st.markdown("""
 <style>
             
@@ -153,8 +152,6 @@ st.markdown("""
     }
 </style>
 """, unsafe_allow_html=True)
-
-
 
 data_zonas = {
     "Zona 01": {"vazamento": "3h 46m", "falta": "3h 45m"},
