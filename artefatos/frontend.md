@@ -40,7 +40,7 @@ A estrutura do front-end contempla três telas principais:
     4. **Status** (Ocupado/Livre)  
     5. **Chamado** (caso o gasista esteja ocupado)
 - **Botões de ação**:  
-  - **Botão “Gerar Alocação” ou “Atribuir Chamado”**: abre um pop-up para cadastro do chamado.
+  - **Botão “Gerar Alocação”: gera uma nova alocação de gasistas às homebases.
   - **Filtro/Pesquisa**: localizados acima ou ao lado da tabela, permitem filtrar por zona, status ou buscar pelo nome do gasista.
 
 ### Possíveis casos de uso para a Comgás
