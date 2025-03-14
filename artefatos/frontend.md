@@ -20,7 +20,7 @@ A estrutura do front-end contempla três telas principais:
 
 <sub>Figura x - Página Gasistas</sub>
 
-![gasistas](./assets/ux/front/gasistas.png)
+![gasistas](./assets/ux/front/gasista.png)
 
 <sup>Fonte: Material produzido pelo Grupo 3 (2025)</sup>
 
