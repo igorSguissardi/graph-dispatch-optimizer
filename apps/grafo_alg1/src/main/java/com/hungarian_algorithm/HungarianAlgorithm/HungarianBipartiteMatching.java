@@ -1,4 +1,4 @@
-package com.alg1.HungarianAlgorithm;
+package com.hungarian_algorithm.HungarianAlgorithm;
  
 import java.util.Arrays;
 import java.util.Scanner;

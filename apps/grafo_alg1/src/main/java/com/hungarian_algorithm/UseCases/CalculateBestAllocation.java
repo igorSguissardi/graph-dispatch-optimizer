@@ -1,15 +1,11 @@
-package com.alg1.UseCases;
+package com.hungarian_algorithm.UseCases;
 
 import java.io.FileWriter;
 import java.io.IOException;
 import java.time.LocalTime;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
-import org.apache.commons.csv.CSVRecord;
-
-import com.alg1.Persistence.Zone;
+import com.hungarian_algorithm.Persistence.Zone;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import inteli.Service;
@@ -68,7 +64,7 @@ public class CalculateBestAllocation {
 
     HungarianBipartiteMatching hbm = new HungarianBipartiteMatching(matrixCusto);
     int[] result = hbm.execute();
-    String csvFile = "apps/alg1/data/allocations.csv";
+    String csvFile = "apps/grafo_alg1/data/allocations.csv";
 
     // Suponha que você tenha os dados de alocação
 

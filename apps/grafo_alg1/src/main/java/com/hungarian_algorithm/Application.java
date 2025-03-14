@@ -1,4 +1,4 @@
-package com.alg1;
+package com.hungarian_algorithm;
 
 import java.io.FileReader;
 import java.io.Reader;
@@ -10,7 +10,7 @@ import java.util.Map;
 import org.apache.commons.csv.CSVFormat;
 import org.apache.commons.csv.CSVParser;
 
-import com.alg1.UseCases.CalculateBestAllocation;
+import com.hungarian_algorithm.UseCases.CalculateBestAllocation;
 
 import inteli.Address;
 import inteli.Service;
@@ -30,10 +30,10 @@ public class Application {
     public static void main(String[] args) {
         try {
             int limitMatix = 10;
-            Reader readerNotas = new FileReader("apps/alg1/data/t_notas_um_ano.csv");
+            Reader readerNotas = new FileReader("apps/grafo_alg1/data/t_notas_um_ano.csv");
             CSVParser csvNotas = new CSVParser(readerNotas, CSVFormat.DEFAULT.withFirstRecordAsHeader());
 
-            Reader readerHB = new FileReader("apps/alg1/data/t_home_bases.csv");
+            Reader readerHB = new FileReader("apps/grafo_alg1/data/t_home_bases.csv");
             CSVParser csvHB = new CSVParser(readerHB, CSVFormat.DEFAULT.withFirstRecordAsHeader());
 
             ArrayList<Service> services = new ArrayList<>();     

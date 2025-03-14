@@ -1,4 +1,4 @@
-package com.alg1.Persistence;
+package com.hungarian_algorithm.Persistence;
 
 import java.util.ArrayList;
 import java.util.List;

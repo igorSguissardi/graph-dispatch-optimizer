@@ -1,4 +1,4 @@
-package com.alg1;
+package com.hungarian_algorithm;
 
 import org.junit.jupiter.api.Test;
 
