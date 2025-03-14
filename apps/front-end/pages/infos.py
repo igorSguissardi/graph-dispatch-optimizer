@@ -6,12 +6,17 @@ from matplotlib.colors import LinearSegmentedColormap
 
 st.set_page_config(
     layout="wide",
-    initial_sidebar_state="collapsed"
 )
 
 
 st.markdown("""
 <style>
+            
+    /* Remove fundo do cabeçalho do Streamlit */
+    [data-testid="stHeader"] {
+        background: none !important;
+    }
+            
     /* Main background with gradient */
     .stApp {
         background: linear-gradient(117deg, #004B87 -6.26%, #001221 171.2%);

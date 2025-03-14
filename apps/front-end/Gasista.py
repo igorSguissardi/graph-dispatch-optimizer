@@ -1,7 +1,8 @@
 import streamlit as st
 import pandas as pd
+from pages import Home_Base, Infos
 
-st.set_page_config(page_title="Gasista", layout="wide")
+st.set_page_config( layout="wide")
 
 # CSS customizado
 st.markdown("""
@@ -92,7 +93,10 @@ with st.container():
     # Linha com barra de pesquisa e botões
     col1, col2, col3 = st.columns([3, 1, 1])
     with col1:
-        search_query = st.text_input(label="", placeholder="Pesquisar Gasista...")
+        search_query = st.text_input(
+            label="",
+            placeholder="Pesquisar Gasista..."
+        )
     with col2:
         filtro = st.button("Filtro")
     with col3:

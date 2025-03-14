@@ -4,10 +4,26 @@ from streamlit_folium import st_folium
 
 # Configurações iniciais de página
 st.set_page_config(
-    page_title="Home Base",
     layout="wide",
 )
-    
+
+st.markdown("""
+<style>
+            
+    /* Aplica o degradê no fundo do site */
+    .stApp {
+        background: linear-gradient(117deg, #004B87 -6.26%, #001221 171.2%) !important;
+    }
+    /* Remove fundo do cabeçalho do Streamlit */
+    [data-testid="stHeader"] {
+        background: none !important;
+    }
+</style>
+            
+""", unsafe_allow_html=True)
+
+
+
 # Botão para 'Gerar Homebases'
 if st.button("GERAR HOMEBASES"):
     st.success("Homebases geradas com sucesso! (Exemplo)")
