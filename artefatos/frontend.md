@@ -20,7 +20,7 @@
 
 <div align="center">
 
-<sub>Figura x - Página Gasistas</sub>
+<sub>Figura 1 - Página Gasistas</sub>
 
 ![gasistas](./assets/ux/front/gasista.png)
 
@@ -56,7 +56,7 @@
 
 <div align="center">
 
-<sub>Figura x - Página HomeBases</sub>
+<sub>Figura 2 - Página HomeBases</sub>
 
 ![iconografia](./assets/ux/front/homebase.png)
 
@@ -87,7 +87,7 @@
 
 <div align="center">
 
-<sub>Figura x - Página Infos</sub>
+<sub>Figura 3 - Página Infos</sub>
 
 ![iconografia](./assets/ux/front/info.png)
 
