@@ -16,6 +16,16 @@ A estrutura do front-end contempla três telas principais:
 
 ### 1.1 Página Gasista
 
+<div align="center">
+
+<sub>Figura x - Página Gasistas</sub>
+
+![gasistas](./assets/ux/front/gasistas.png)
+
+<sup>Fonte: Material produzido pelo Grupo 3 (2025)</sup>
+
+</div>
+
 ### Objetivos e Funcionalidades
 - Nessa tela, o gestor é capaz de visualizar informações de cada um de seus gasistas, ativos ou inativos. Os dados são: nome, zona de atuação, endereço da homebase, status (ocupado ou livre) e chamado atribuído.
 - Além disso também pode gerar novas alocações de homebases rapidamente por meio de um botão.
@@ -40,7 +50,18 @@ A estrutura do front-end contempla três telas principais:
 
 ---
 
+
 ### 1.2 Página Home Bases
+
+<div align="center">
+
+<sub>Figura x - Página HomeBases</sub>
+
+![iconografia](./assets/ux/front/homebase.png)
+
+<sup>Fonte: Material produzido pelo Grupo 3 (2025)</sup>
+
+</div>
 
 ### Objetivos e Funcionalidades
 - A segunda tela é dedicada a exibir o mapa da área de atuação da Comgás com as zonas pré-determinadas.
@@ -62,6 +83,17 @@ A estrutura do front-end contempla três telas principais:
 ---
 
 ### 1.3 Página Infos
+
+<div align="center">
+
+<sub>Figura x - Página Infos</sub>
+
+![iconografia](./assets/ux/front/info.png)
+
+<sup>Fonte: Material produzido pelo Grupo 3 (2025)</sup>
+
+</div>
+
 ### Objetivos e Funcionalidades
 - Fornecer visões analíticas dos indicadores operacionais em tempo real, com foco nos principais métricas de atendimento e ocupação.
 - Agregar dados de chamados e status dos gasistas, apresentando-os de forma clara por meio de gráficos e contadores.
