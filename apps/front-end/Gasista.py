@@ -1,6 +1,6 @@
 import streamlit as st
 import pandas as pd
-from pages import Homebase, infos
+from pages import homeBase, infos
 # Configura a página para modo "wide"
 st.set_page_config( layout="wide", initial_sidebar_state="collapsed")
 

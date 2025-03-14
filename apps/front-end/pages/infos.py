@@ -5,7 +5,6 @@ import matplotlib.pyplot as plt
 from matplotlib.colors import LinearSegmentedColormap
 
 st.set_page_config(
-    page_title="GASISTA Dashboard",
     layout="wide",
     initial_sidebar_state="collapsed"
 )
