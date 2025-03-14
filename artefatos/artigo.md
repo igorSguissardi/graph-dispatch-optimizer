@@ -200,21 +200,13 @@ SANTOS, H. G. et al. (2022). A Novel One-to-Many Matching Method for the Assignm
 
 #### 3.3.1 Pontos Positivos
 <p align="justify"> 
-&emsp;O algoritmo O2MSM demonstrou superioridade em relação às abordagens tradicionais, como alocação aleatória e K-means iterativo, ao equilibrar eficientemente a maximização da taxa de ocupação e a minimização do número de locais de prova. Esta capacidade de otimização multiobjetivo pode ser valiosa para o projeto da Comgás, potencialmente melhorando a alocação de recursos e reduzindo custos operacionais.
-
-&emsp;A abordagem iterativa do algoritmo, que progressivamente desabilita locais com baixa taxa de ocupação, resultou em uma significativa melhoria na eficiência da alocação. Na quarta iteração, por exemplo, o número de locais de prova foi reduzido de 100 para 89, atingindo uma taxa de ocupação média de 98,86%. Esta característica adaptativa poderia ser útil para a Comgás na otimização dinâmica da distribuição de equipes de emergência.
-
-&emsp;O método proposto demonstrou capacidade de lidar com um grande volume de dados (88 mil candidatos e 100 locais), sugerindo sua potencial aplicabilidade em cenários de larga escala, como o da Comgás, que lida com múltiplas equipes e chamados em uma extensa área geográfica.
+&emsp;O algoritmo O2MSM teve um melhor resultado a outras abordagens, como alocação aleatória e K-means iterativo, equilibrando a maximmização da taxa de ocupação e minimizando o número de locais de prova. Essa otimização multiobjetivo, feita pelo algoritimo, pode ser benefica para a roterização de equipes de emergência, pois conseguiu lidar com um grande volume de dados (88 mil candidatos e 100 locais), demonstarando um potencial para ser aplicado em larga escala.
 </p>
 
 #### 3.3.2 Pontos Negativos
 
 <p align="justify"> 
-&emsp;O algoritmo foi desenvolvido para um cenário estático de alocação acadêmica, diferindo significativamente do ambiente dinâmico e em tempo real enfrentado pela Comgás na distribuição de equipes de emergência. A adaptação para um contexto de alocação em tempo real pode exigir modificações substanciais no algoritmo.
-
-&emsp;O artigo não aborda restrições temporais específicas, como os limites de 1 hora para vazamentos e 4 horas para falta de gás, que são cruciais no contexto da Comgás. A incorporação dessas restrições no algoritmo pode aumentar significativamente sua complexidade.
-
-&emsp;O foco do estudo está na otimização da ocupação e redução de locais, sem considerar fatores como tempo de deslocamento ou urgência dos atendimentos, que são essenciais para o problema da Comgás. A adaptação do algoritmo para incluir estas variáveis pode requerer um esforço considerável de desenvolvimento e teste.
+&emsp;O algoritmo foi pensado para um cenário estático de alocação e sem restrições de tempo, diferente do ambiente dinamico que o problema a ser resolvido trás. Alem disso, o estudo foca na otimização da ocupação e redução de locais, sem considerar fatores como tempo de deslocamento ou urgência dos atendimentos, que fazem parte do problema desse projeto. A adaptação do algoritmo pode requerer um alto esforço, alem de poder comprometer o custo computacional.
 </p>
 
 ### 3.4 Benchmark
