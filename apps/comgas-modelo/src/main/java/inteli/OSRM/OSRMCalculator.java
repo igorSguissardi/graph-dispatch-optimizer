@@ -1,4 +1,4 @@
-package inteli;
+package inteli.OSRM;
 
 import java.net.URI;
 import java.net.http.HttpClient;
@@ -6,7 +6,7 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.util.Locale;
 
-public class OSRMExample {
+public class OSRMCalculator {
 
     /**
      * Efetua uma requisição à API do OSRM e retorna a resposta JSON completa.
