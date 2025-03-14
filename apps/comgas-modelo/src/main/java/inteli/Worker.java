@@ -1,4 +1,7 @@
 package inteli;
+
+import java.time.LocalTime;
+
 /**
  * Representa um trabalhador com nome, região, horários de início e término e sua base de atuação.
  */
@@ -6,8 +9,8 @@ public class Worker {
 
     private String name;
     private String region;
-    private long initHour;
-    private long endHour;
+    private LocalTime initHour;
+    private LocalTime endHour;
     private Homebase homeBase;
 
     /**
@@ -19,7 +22,7 @@ public class Worker {
      * @param endHour  o horário de término do trabalho
      * @param homeBase a base de atuação do trabalhador
      */
-    public Worker(String name, String region, long initHour, long endHour, Homebase homeBase) {
+    public Worker(String name, String region, LocalTime initHour, LocalTime endHour, Homebase homeBase) {
         setName(name);
         setRegion(region);
         setInitHour(initHour);
@@ -68,7 +71,7 @@ public class Worker {
      *
      * @return o horário de início
      */
-    public long getInitHour() {
+    public LocalTime getInitHour() {
         return initHour;
     }
 
@@ -77,7 +80,7 @@ public class Worker {
      *
      * @param initHour o novo horário de início
      */
-    public void setInitHour(long initHour) {
+    public void setInitHour(LocalTime initHour) {
         this.initHour = initHour;
     }
 
@@ -86,7 +89,7 @@ public class Worker {
      *
      * @return o horário de término
      */
-    public long getEndHour() {
+    public LocalTime getEndHour() {
         return endHour;
     }
 
@@ -95,7 +98,7 @@ public class Worker {
      *
      * @param endHour o novo horário de término
      */
-    public void setEndHour(long endHour) {
+    public void setEndHour(LocalTime endHour) {
         this.endHour = endHour;
     }
 
