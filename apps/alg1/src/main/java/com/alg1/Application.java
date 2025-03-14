@@ -29,6 +29,7 @@ public class Application {
 
     public static void main(String[] args) {
         try {
+            int limitMatix = 10;
             Reader readerNotas = new FileReader("apps/alg1/data/t_notas_um_ano.csv");
             CSVParser csvNotas = new CSVParser(readerNotas, CSVFormat.DEFAULT.withFirstRecordAsHeader());
 
@@ -37,11 +38,17 @@ public class Application {
 
             ArrayList<Service> services = new ArrayList<>();     
             
+            int contNotas = 0;
             for (var nota : csvNotas) {
+                if(contNotas > limitMatix) {
+                    break;
+                }
                 long latNota = (long) (Double.parseDouble(nota.get("LATITUDE")) * 1_000_000);
-                long lonNota = (long) (Double.parseDouble(nota.get("LONGITUDE")) * 1_000_000);  
+                long lonNota = (long) (Double.parseDouble(nota.get("LONGITUDE")) * 1_000_000); 
+                 
                 int gravidade = 1;
-                if (nota.get("Gravidade") != null) {
+                
+                if (coefGravidade.containsKey(nota.get("Gravidade"))) {
                     gravidade = coefGravidade.get(nota.get("Gravidade"));
                 }
                 
@@ -63,6 +70,7 @@ public class Application {
                         )
                     )
                 ));
+                contNotas++;
             }
 
             /** WOrker
@@ -75,7 +83,11 @@ public class Application {
              * @param homeBase a base de atuação do trabalhador
              */
             ArrayList<inteli.Worker> workers = new ArrayList<>();
+            int contWorkers = 0;
             for (var gasista : csvHB) {
+                if(contWorkers > limitMatix) {
+                    break;
+                }
                 long latGasista = (long) (Double.parseDouble(gasista.get("LATITUDE")) * 1_000_000);
                 long lonGasista = (long) (Double.parseDouble(gasista.get("LONGITUDE")) * 1_000_000);
 
@@ -94,12 +106,13 @@ public class Application {
                                 latGasista,
                                 lonGasista,
                                 new inteli.Zone(
-                                    gasista.get("Regio"),
+                                    "RMSP",
                                     Integer.parseInt(gasista.get("ZonaHB"))
                                 )
                             )
                         )
                 ));
+                contWorkers++;
             }
         
             calculateBestAllocation.execute(workers, services);

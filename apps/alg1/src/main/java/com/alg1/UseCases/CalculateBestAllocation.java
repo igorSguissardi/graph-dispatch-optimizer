@@ -1,9 +1,13 @@
 package com.alg1.UseCases;
 
+import java.io.FileWriter;
+import java.io.IOException;
 import java.time.LocalTime;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+
+import org.apache.commons.csv.CSVRecord;
 
 import com.alg1.Persistence.Zone;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -11,6 +15,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import inteli.Service;
 import inteli.Worker;
 import inteli.DTO.RouteResponse;
+import inteli.HungarianAlgorithm.HungarianBipartiteMatching;
 import inteli.OSRM.OSRMCalculator;
 
 public class CalculateBestAllocation {
@@ -59,6 +64,30 @@ public class CalculateBestAllocation {
         matrixCusto[countNotes][countWorkers] = custo;
         countWorkers++;
       }
+    }
+
+    HungarianBipartiteMatching hbm = new HungarianBipartiteMatching(matrixCusto);
+    int[] result = hbm.execute();
+    String csvFile = "apps/alg1/data/allocations.csv";
+
+    // Suponha que você tenha os dados de alocação
+
+    try (FileWriter writer = new FileWriter(csvFile)) {
+        // Escrevendo cabeçalho
+        writer.append("Nota,Gasista,LatNota,LongNota,LatGas,LongGas\n");
+
+        for (int i = 0; i < notes.size(); i++) {
+            writer.append(i + ",") // Número da Nota
+                .append(result[i] + ",") // Nome do Gasista
+                .append(notes.get(i).getAddress().getLatitude() + ",") // Latitude
+                .append(notes.get(i).getAddress().getLongitude() + ",") // Longitude
+                .append(workers.get(result[i]).getHomeBase().getAddress().getLatitude() + ",") // Longitude
+                .append(workers.get(result[i]).getHomeBase().getAddress().getLatitude() + "\n"); // Longitude
+        }
+
+        System.out.println("CSV gerado com sucesso!");
+    } catch (IOException e) {
+        e.printStackTrace();
     }
     return matrixCusto;
   }

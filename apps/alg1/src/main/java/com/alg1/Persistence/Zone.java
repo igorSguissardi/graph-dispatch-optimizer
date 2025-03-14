@@ -16,7 +16,7 @@ public class Zone {
   static String dbUser = "neo4j";
   static String dbPassword = "123abc!@#";
 
-  public void Zone() {
+  public Zone() {
     this.driver = GraphDatabase.driver(dbUri, AuthTokens.basic(dbUser, dbPassword));
   }
 
