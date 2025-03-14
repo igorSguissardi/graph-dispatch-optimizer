@@ -19,11 +19,9 @@ public class Address {
      * @param city      a cidade do endereço
      * @param zone      a zona associada ao endereço
      */
-    public Address(long latitude, long longitude, String street, String city, Zone zone) {
+    public Address(long latitude, long longitude, Zone zone) {
         setLatitude(latitude);
         setLongitude(longitude);
-        setStreet(street);
-        setCity(city);
         setZone(zone);
     }
 

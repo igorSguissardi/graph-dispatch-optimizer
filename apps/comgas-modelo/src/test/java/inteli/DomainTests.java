@@ -2,6 +2,9 @@ package inteli;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.time.LocalTime;
+
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
@@ -17,7 +20,7 @@ public class DomainTests {
     public void testAddress() {
         // Cria uma Zone para ser associada ao Address
         Zone zone = new Zone("Norte", 1);
-        Address address = new Address(123456L, 654321L, "Rua A", "Cidade X", zone);
+        Address address = new Address(123456L, 654321L, zone);
         
         // Verifica se os atributos foram atribuídos corretamente
         assertEquals(123456L, address.getLatitude());
@@ -31,7 +34,7 @@ public class DomainTests {
     public void testHomebase() {
         // Cria um Address para a Homebase
         Zone zone = new Zone("Sul", 2);
-        Address address = new Address(111111L, 222222L, "Rua B", "Cidade Y", zone);
+        Address address = new Address(111111L, 222222L, zone);
         Homebase Homebase = new Homebase(1, address);
         
         // Valida os atributos
@@ -43,15 +46,16 @@ public class DomainTests {
     public void testWorker() {
         // Cria uma Homebase para o Worker
         Zone zone = new Zone("Leste", 3);
-        Address address = new Address(333333L, 444444L, "Rua C", "Cidade Z", zone);
+        Address address = new Address(333333L, 444444L, zone);
         Homebase Homebase = new Homebase(2, address);
-        Worker worker = new Worker("João", "Leste", 8, 17, Homebase);
+        
+        Worker worker = new Worker("João", "Leste", LocalTime.parse("2024-03-31T23:30:00.000Z"), LocalTime.parse("2024-03-31T23:30:00.000Z"), Homebase);
         
         // Verifica os atributos do Worker
         assertEquals("João", worker.getName());
         assertEquals("Leste", worker.getRegion());
-        assertEquals(8, worker.getInitHour());
-        assertEquals(17, worker.getEndHour());
+        assertEquals(LocalTime.parse("2024-03-31T23:30:00.000Z"), worker.getInitHour());
+        assertEquals(LocalTime.parse("2024-03-31T23:30:00.000Z"), worker.getEndHour());
         assertEquals(Homebase, worker.getHomeBase());
     }
     
@@ -59,18 +63,18 @@ public class DomainTests {
     public void testService() {
         // Cria os objetos necessários para o Service
         Zone zoneAddress = new Zone("Oeste", 4);
-        Address address = new Address(555555L, 666666L, "Rua D", "Cidade W", zoneAddress);
+        Address address = new Address(555555L, 666666L, zoneAddress);
         
         Zone zoneWorker = new Zone("Centro", 5);
-        Address workerAddress = new Address(777777L, 888888L, "Rua E", "Cidade V", zoneWorker);
+        Address workerAddress = new Address(777777L, 888888L, zoneWorker);
         Homebase Homebase = new Homebase(3, workerAddress);
-        Worker worker = new Worker("Maria", "Centro", 9, 18, Homebase);
+        Worker worker = new Worker("Maria", "Centro", LocalTime.parse("2024-03-31T23:30:00.000Z"), LocalTime.parse("2024-03-31T23:30:00.000Z"), Homebase);
         
         // Cria um Service com os dados
-        Service service = new Service(1000L, 1100L, 1200L, 101, "Manutenção", "Região 1", "Concluído", 2, worker, address);
+        Service service = new Service("2024-03-31T23:30:00.000Z", 1100L, 1200L, 101, "Manutenção", "Região 1", "Concluído", 2, address);
         
         // Verifica os atributos do Service
-        assertEquals(1000L, service.getOccurrenceUnix());
+        assertEquals(LocalTime.parse("2024-03-31T23:30:00.000Z"), service.getOccurrenceDate());
         assertEquals(1100L, service.getInitUnix());
         assertEquals(1200L, service.getEndUnix());
         assertEquals(101, service.getTypeCode());
