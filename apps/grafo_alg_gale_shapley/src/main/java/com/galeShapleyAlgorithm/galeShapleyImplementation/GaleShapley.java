@@ -1,4 +1,3 @@
-package com.hungarian_algorithm.HungarianAlgorithm;
 
 import java.util.Arrays;
 import java.util.Scanner;
@@ -33,21 +32,23 @@ public class GaleShapley
         while (engagedCount < N)
         {
             int free;
+            //parte que acha qual homem não está casado
             for (free = 0; free < N; free++)
                 if (!menEngaged[free])
                     break;
- 
+
             for (int i = 0; i < N && !menEngaged[free]; i++)
-            {
+            {   
                 int index = womenIndexOf(menPref[free][i]);
+                //Se a mulher está solteira
                 if (womenPartner[index] == null)
-                {
+                {   // Ela é juntada com o homem
                     womenPartner[index] = men[free];
                     menEngaged[free] = true;
                     engagedCount++;
                 }
                 else
-                {
+                {   // Essa é a parte onde a preferência da mulher é verificada, para ver qual parceiro será o definitivo
                     String currentPartner = womenPartner[index];
                     if (morePreference(currentPartner, men[free], index))
                     {
@@ -123,8 +124,3 @@ public class GaleShapley
     }
 }
 
-// Como será que eu implemento isso em ?!?!?!
-HungarianBipartiteMatching hbm = new HungarianBipartiteMatching(cost);
-        int[] result = hbm.execute();
-        System.out.println("Bipartite Matching: " + Arrays.toString(result));
-        sc.close();
