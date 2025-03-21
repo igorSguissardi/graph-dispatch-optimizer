@@ -1,15 +1,17 @@
 package com.inteli.web_api.api.model_neo4j;
 
-import org.neo4j.ogm.annotation.NodeEntity;
-import org.neo4j.ogm.annotation.Id;
-import org.neo4j.ogm.annotation.Relationship;
+import org.springframework.data.neo4j.core.schema.Node;
+import org.springframework.data.neo4j.core.schema.Id;
+import org.springframework.data.neo4j.core.schema.Relationship;
+
+
 
 import java.util.List;
 
 /**
  * Classe que representa a Zona (Zone) no contexto do Neo4j.
  */
-@NodeEntity
+@Node
 public class Zone {
 
     @Id
