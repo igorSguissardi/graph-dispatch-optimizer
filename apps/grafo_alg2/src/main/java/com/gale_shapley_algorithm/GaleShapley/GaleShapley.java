@@ -1,8 +1,9 @@
-
-import java.util.Arrays;
-import java.util.Scanner;
-
- /** Class GaleShapley **/
+package com.gale_shapley_algorithm.GaleShapley;
+/**
+ *    Java Program to Implement Gale Shapley Algorithm 
+ **/
+ 
+/** Class GaleShapley **/
 public class GaleShapley
 {
     private int N, engagedCount;
@@ -24,31 +25,28 @@ public class GaleShapley
         womenPref = wp;
         menEngaged = new boolean[N];
         womenPartner = new String[N];
-        calcMatches();
     }
     /** function to calculate all matches **/
-    private void calcMatches()
+    public String[][] calcMatches()
     {
         while (engagedCount < N)
         {
             int free;
-            //parte que acha qual homem não está casado
             for (free = 0; free < N; free++)
                 if (!menEngaged[free])
                     break;
-
+ 
             for (int i = 0; i < N && !menEngaged[free]; i++)
-            {   
+            {
                 int index = womenIndexOf(menPref[free][i]);
-                //Se a mulher está solteira
                 if (womenPartner[index] == null)
-                {   // Ela é juntada com o homem
+                {
                     womenPartner[index] = men[free];
                     menEngaged[free] = true;
                     engagedCount++;
                 }
                 else
-                {   // Essa é a parte onde a preferência da mulher é verificada, para ver qual parceiro será o definitivo
+                {
                     String currentPartner = womenPartner[index];
                     if (morePreference(currentPartner, men[free], index))
                     {
@@ -59,7 +57,13 @@ public class GaleShapley
                 }
             }            
         }
-        printCouples();
+        String[][] couples = new String[N][2];
+        for (int i = 0; i < N; i++)
+        {
+            couples[i][0] = womenPartner[i];
+            couples[i][1] = women[i];
+        }
+        return couples;
     }
     /** function to check if women prefers new partner over old assigned partner **/
     private boolean morePreference(String curPartner, String newPartner, int index)
@@ -84,9 +88,11 @@ public class GaleShapley
     /** get women index **/
     private int womenIndexOf(String str)
     {
-        for (int i = 0; i < N; i++)
+        for (int i = 0; i < N; i++){
+
             if (women[i].equals(str))
                 return i;
+        }
         return -1;
     }
     /** print couples **/
@@ -123,4 +129,3 @@ public class GaleShapley
         GaleShapley gs = new GaleShapley(m, w, mp, wp);                        
     }
 }
-

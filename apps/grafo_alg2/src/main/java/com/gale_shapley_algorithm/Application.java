@@ -1,4 +1,4 @@
-package com.hungarian_algorithm;
+package com.gale_shapley_algorithm;
 
 import java.io.FileReader;
 import java.io.Reader;
@@ -10,7 +10,7 @@ import java.util.Map;
 import org.apache.commons.csv.CSVFormat;
 import org.apache.commons.csv.CSVParser;
 
-import com.hungarian_algorithm.UseCases.CalculateBestAllocation;
+import com.gale_shapley_algorithm.UseCases.CalculateBestAllocation;
 
 import inteli.Address;
 import inteli.Service;
@@ -68,7 +68,8 @@ public class Application {
                             nota.get("Regio"), 
                             Integer.parseInt(nota.get("CD_ZONA_ATENDIMENTO"))
                         )
-                    )
+                    ),
+                    nota.get("IDNota")
                 ));
                 contNotas++;
             }
@@ -96,6 +97,7 @@ public class Application {
 
                 workers.add(
                     new inteli.Worker(
+                        contWorkers,
                         gasista.get("Nome"),
                         "RMSP",
                         inicioExpediente,

@@ -1,4 +1,4 @@
-package com.hungarian_algorithm.Persistence;
+package com.gale_shapley_algorithm.Persistence;
 
 import java.util.ArrayList;
 import java.util.List;

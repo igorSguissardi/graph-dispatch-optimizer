@@ -12,6 +12,7 @@ public class Worker {
     private LocalTime initHour;
     private LocalTime endHour;
     private Homebase homeBase;
+    private int id;
 
     /**
      * Constrói um objeto Worker com o nome, região, horário de início, horário de término e a base de atuação especificados.
@@ -22,12 +23,31 @@ public class Worker {
      * @param endHour  o horário de término do trabalho
      * @param homeBase a base de atuação do trabalhador
      */
-    public Worker(String name, String region, LocalTime initHour, LocalTime endHour, Homebase homeBase) {
+    public Worker(int id, String name, String region, LocalTime initHour, LocalTime endHour, Homebase homeBase) {
+        setId(id);
         setName(name);
         setRegion(region);
         setInitHour(initHour);
         setEndHour(endHour);
         setHomeBase(homeBase);
+    }
+
+    /**
+     * Retorna o id do trabalhador.
+     *
+     * @return o id do trabalhador
+     */
+    public int getId() {
+        return id;
+    }
+
+    /**
+     * Define o id do trabalhador.
+     *
+     * @param id o novo id do trabalhador
+     */
+    public void setId(int id) {
+        this.id = id;
     }
 
     /**

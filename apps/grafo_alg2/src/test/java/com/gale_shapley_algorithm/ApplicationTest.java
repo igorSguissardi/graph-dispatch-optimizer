@@ -1,4 +1,4 @@
-package com.hungarian_algorithm;
+package com.gale_shapley_algorithm;
 
 import org.junit.jupiter.api.Test;
 
