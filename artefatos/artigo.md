@@ -125,7 +125,7 @@ OLIVEIRA, S.; PEREIRA, M. A. Designação de veículos autônomos em abordagens 
 > "Algoritmo Húngaro" 
 
 **Resumo:**
->Este trabalho propõe alternativas para otimização da designação de veículos autônomos, em termos da distância percorrida pelo veículo até o solicitante e o tempo que este cliente espera para que o veículo chegue para atender ao chamado. O estudo em questão é a continuidade de outro trabalho, o qual focava exclusivamente na minimização da distância que os veículos devem percorrer para atender o cliente. A ferramenta proposta nesse artigo apresenta melhorias tanto no tempo de execução quanto uma análise mais completa: o modelo de otimização usado agora é multiobjetivo, minimizando tanto o tempo de atendimento quanto a distância a ser percorrida. Os resultados apresentam um ganho da ordem de 90% no tempo de execução e em 15% no tempo de atendimento, em relação à versão anterior.
+>O artigo aborda uma otimização no processo de designação de veículos autônomos com foco em reduzir tanto a distância que o veículo precisa percorrer até o cliente quanto o tempo de espera do usuário. Em comparação ao estudo anterior do mesmo autor, que priorizava somente a distância, essa nova abordagem multiobjetiva apresenta melhorias significativas, com redução aproximada de 90% no tempo de execução do algoritmo e de 15% no tempo que o usuário espera pelo atendimento. O modelo proposto proporciona uma visão mais abrangente e eficiente da operação logística dos veículos autônomos.
 
 (OLIVEIRA; PEREIRA, 2020)
 <br>
@@ -157,12 +157,7 @@ ARAUJO, A.; CECILIA; CASTRO, O. O PROBLEMA DE ALOCAÇÃO DE DISCIPLINAS E PROFES
 > "Método Húngaro", "Problema de Alocação"
 >
 **Resumo:**
-> Este trabalho propõe uma forma de resolução para o problema de alocação de professores e disciplinas no curso
-de Licenciatura em Matemática no Instituto de Engenharia do Araguaia da Unifesspa. O problema consiste em
-alocar 23 disciplinas que serão ofertadas em 5 turmas no período 2020.2 para um determinado número de
-docentes disponíveis no instituto. Objetivando a resolução do problema, utiliza-se um algoritmo denominado
-Método Húngaro que consiste em operações realizadas sobre uma matriz-custo com correspondência única até
-que seja admissível uma alocação ótima.
+>Neste estudo, é apresentado o uso do Método Húngaro para solucionar o problema de alocação de disciplinas e professores no curso de Licenciatura em Matemática do Instituto de Engenharia do Araguaia da Unifesspa. Colocando em termos mais específicos, o trabalho consiste em distribuir eficientemente 23 disciplinas entre professores disponíveis para 5 turmas do período 2020.2. Para lidar com esse problema de alocação, a metodologia proposta utiliza uma matriz-custo para estabelecer uma correspondência ideal, resultando em uma alocação ótima e eficaz das disciplinas aos docentes.
 > 
 (ARAUJO; CASTRO, 2020)
 
@@ -194,7 +189,7 @@ SANTOS, H. G. et al. (2022). A Novel One-to-Many Matching Method for the Assignm
 > "Algoritmo Gale–Shapley"
 
 **Resumo:**
->&emsp;A distribuição de candidatos em locais de provas é um problema logístico relevante e afeta diversos países, inclusive o Brasil, que realizam exames de seleção por meio de avaliações presenciais. Definir uma distribuição adequada considerando critérios como distância, custo e ocupação é uma tarefa desafiadora. Este trabalho trata a tarefa em questão como um problema combinatório de casamento estável e propõe um novo algoritmo de otimização (O2MSM) para a distribuição automática de candidatos a locais de teste. O O2MSM visa encontrar uma correspondência estável entre candidatos e locais de prova, minimizando a distância entre eles e o número de locais de prova e maximizando a taxa de ocupação desses locais. Os resultados mostraram que o O2MSM superou a abordagem baseline, sendo mais eficiente, realizando a distribuição dos candidatos em segundos, e mais eficaz, reduzindo ao máximo o número de locais de prova, vagas e distância dos candidatos.
+>O artigo propõe um novo algoritmo chamado O2MSM para resolver a questão da alocação de candidatos em locais de realização de provas presenciais, problema comum em processos seletivos no Brasil e em outros países. O algoritmo trata o desafio como um problema combinatório de casamento estável, buscando otimizar três critérios principais: redução da distância entre candidatos e locais de provas, minimização do número de locais utilizados e aumento da ocupação dos locais disponíveis. Os resultados obtidos demonstram superioridade do algoritmo O2MSM sobre métodos anteriores, sendo mais rápido na execução e eficaz na otimização das alocações.
 
 (NETO; MIRANDA; MELLO; NASCIMENTO, 2022)
 
