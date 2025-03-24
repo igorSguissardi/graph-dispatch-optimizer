@@ -3,7 +3,7 @@ from neo4j import GraphDatabase
 
 uri = "bolt://localhost:7687"
 username = "neo4j"
-password = "semgas100"  
+password = "123teste@"  
 
 driver = GraphDatabase.driver(uri, auth=(username, password))
 
@@ -77,7 +77,7 @@ def create_notaAno_nodes(file_path):
                     "CD_ZONA_ATENDIMENTO: $CD_ZONA_ATENDIMENTO, "
                     "DS_RUA: $DS_RUA, "
                     "LATITUDE: $LATITUDE, "
-                    "LONGITUDE: $LONGITUDE, "
+                    "LONGITUDE: $LONGITUDE "
                     "})"
                 )
                 params = {
@@ -94,7 +94,7 @@ def create_notaAno_nodes(file_path):
 
 if __name__ == "__main__":
     
-    create_homebase_nodes("t_home_bases.csv")
-    create_nota_nodes("t_notas.csv")
-    create_notaAno_nodes("t_notas_ano.csv")
+    create_homebase_nodes("apps/grafo_alg1/data/t_home_bases.csv")
+    create_nota_nodes("apps/grafo_alg1/data/t_notas.csv")
+    create_notaAno_nodes("apps/grafo_alg1/data/t_notas_um_ano.csv")
     driver.close()
