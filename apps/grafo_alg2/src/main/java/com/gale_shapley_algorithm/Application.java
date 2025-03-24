@@ -14,6 +14,7 @@ import com.gale_shapley_algorithm.UseCases.CalculateBestAllocation;
 
 import inteli.Address;
 import inteli.Service;
+import inteli.DTO.Allocation;
 
 public class Application {
 
@@ -30,10 +31,10 @@ public class Application {
     public static void main(String[] args) {
         try {
             int limitMatix = 10;
-            Reader readerNotas = new FileReader("apps/grafo_alg1/data/t_notas_um_ano.csv");
+            Reader readerNotas = new FileReader("apps/grafo_alg2/data/t_notas_um_ano.csv");
             CSVParser csvNotas = new CSVParser(readerNotas, CSVFormat.DEFAULT.withFirstRecordAsHeader());
 
-            Reader readerHB = new FileReader("apps/grafo_alg1/data/t_home_bases.csv");
+            Reader readerHB = new FileReader("apps/grafo_alg2/data/t_home_bases.csv");
             CSVParser csvHB = new CSVParser(readerHB, CSVFormat.DEFAULT.withFirstRecordAsHeader());
 
             ArrayList<Service> services = new ArrayList<>();     
@@ -117,7 +118,10 @@ public class Application {
                 contWorkers++;
             }
         
-            calculateBestAllocation.execute(workers, services);
+            ArrayList<Allocation> allocations = calculateBestAllocation.execute(workers, services);
+            for (var allocation : allocations) {
+                System.out.println(allocation.noteId + " " + allocation.workerId);
+            }
         } catch (Exception e) {
             e.printStackTrace();
         }

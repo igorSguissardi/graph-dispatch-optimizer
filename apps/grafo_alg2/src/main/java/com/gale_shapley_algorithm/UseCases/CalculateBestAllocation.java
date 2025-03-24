@@ -11,15 +11,15 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 import inteli.Service;
 import inteli.Worker;
+import inteli.DTO.Allocation;
 import inteli.DTO.RouteResponse;
-import inteli.HungarianAlgorithm.HungarianBipartiteMatching;
 import inteli.OSRM.OSRMCalculator;
 
 public class CalculateBestAllocation {
 
   private Zone zonePersistence = new Zone();
 
-  public void execute(List<Worker> workers, List<Service> notes) {
+  public ArrayList<Allocation> execute(List<Worker> workers, List<Service> notes) {
     if (workers.size() != notes.size()) {
       throw new IllegalArgumentException("The number of workers must be equal to the number of notes");
     }
@@ -28,11 +28,11 @@ public class CalculateBestAllocation {
     String[] workersIdList = new String[workers.size()];
     String[] notesIdList = new String[notes.size()];
     for (int i = 0; i < workers.size(); i++) {
-      workersIdList[i] = String.valueOf(workers.get(i).getId());
+      workersIdList[i] = String.valueOf(i);
     }
     
     for (int i = 0; i < notes.size(); i++) {
-      notesIdList[i] = notes.get(i).getNoteId();
+      notesIdList[i] = String.valueOf(i);
     }
 
     int countNotes = 0;
@@ -111,9 +111,16 @@ public class CalculateBestAllocation {
     GaleShapley gs = new GaleShapley(workersIdList, notesIdList, mp, wp);
     String[][] matches = gs.calcMatches();
 
-    System.out.println("Couples are : ");
-    for (int i = 0; i < notes.size(); i++) {
+    ArrayList<Allocation> allocations = new ArrayList<>();
+    for (String[] couple: matches) {
+      Allocation allocation = new Allocation();
+      allocation.noteId = Integer.parseInt(couple[0]);
+      allocation.workerId = Integer.parseInt(couple[1]);
+      allocation.noteLocation = notes.get(Integer.parseInt(couple[0])).getAddress();
+      allocation.workerLocation = workers.get(Integer.parseInt(couple[1])).getHomeBase().getAddress();
+      allocations.add(allocation);
     }
+    return allocations;
   }
 
   // Classes auxiliares para armazenar custos e IDs
