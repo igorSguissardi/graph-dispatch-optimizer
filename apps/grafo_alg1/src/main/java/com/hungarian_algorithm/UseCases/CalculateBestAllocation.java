@@ -26,6 +26,15 @@ public class CalculateBestAllocation {
     }
 
     double[][] matrixCusto = new double[workers.size()][notes.size()];
+    String[] workersIdList = new String[workers.size()];
+    String[] notesIdList = new String[notes.size()];
+    for (int i = 0; i < workers.size(); i++) {
+      workersIdList[i] = String.valueOf(i);
+    }
+    
+    for (int i = 0; i < notes.size(); i++) {
+      notesIdList[i] = String.valueOf(i);
+    }
 
     int countNotes = 0;
     for (Service nota : notes) {
@@ -33,10 +42,10 @@ public class CalculateBestAllocation {
 
       int countWorkers = 0;
       for (Worker gasista : workers) {
-        if (horaNota.isAfter(gasista.getEndHour()) || horaNota.isBefore(gasista.getInitHour())) {
-          matrixCusto[countNotes][countWorkers] = Double.POSITIVE_INFINITY;
-          break;
-        }
+        // if (horaNota.isAfter(gasista.getEndHour()) || horaNota.isBefore(gasista.getInitHour())) {
+        //   matrixCusto[countNotes][countWorkers] = Double.POSITIVE_INFINITY;
+        //   break;
+        // }
 
         int coefZona = calculateZoneCoefficient(
             nota.getAddress().getZone().getNumber(),
@@ -59,9 +68,10 @@ public class CalculateBestAllocation {
 
         int custo = (int) ((routeResponse.getDistance() * coefZona) / currCoefGrav);
 
-        matrixCusto[countNotes][countWorkers] = custo;
+        matrixCusto[countNotes][countWorkers] = custo / 100;
         countWorkers++;
       }
+      countNotes++;
     }
 
     HungarianBipartiteMatching hbm = new HungarianBipartiteMatching(matrixCusto);
@@ -70,10 +80,11 @@ public class CalculateBestAllocation {
     ArrayList<Allocation> allocations = new ArrayList<>();
     for (int i = 0; i < result.length; i++) {
       Allocation allocation = new Allocation();
-      allocation.noteId = i;
+      allocation.noteId = String.valueOf(i);
       allocation.workerId = result[i];
       allocation.noteLocation = notes.get(i).getAddress();
       allocation.workerLocation = workers.get(result[i]).getHomeBase().getAddress();
+      allocation.cost = matrixCusto[i][result[i]];
       allocations.add(allocation);
     }
     

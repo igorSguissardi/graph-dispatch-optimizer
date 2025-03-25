@@ -39,6 +39,12 @@
 	<dependencies>
 
 		<dependency>
+			<groupId>com.gale_shapley_algorithm</groupId>
+			<artifactId>grafo_alg2</artifactId>
+			<version>1.0-SNAPSHOT</version>
+		</dependency>
+
+		<dependency>
 			<groupId>inteli</groupId>
 			<artifactId>comgas-modelo</artifactId>
 			<version>1.0</version>
