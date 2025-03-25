@@ -8,11 +8,11 @@
 
 ## 1. Introdução
 
-&emsp;Esse artigo explora o modelo de distribuição e alocação de gasistas em chamados de emergência relacionados a gás encanado. O modelo tem como objetivo otimizar o processo de atendimento de chamados emergenciais por gasistas e, por conseguinte, diminuir o tempo de atendimento de emergências (TAE). Esse problema é relevante pois ele otimiza o tempo de atendimento diminuindo a possibilidade de acidentes como vazamentos ou a falta de gás.
+&emsp;Esse artigo explora o modelo de distribuição e alocação de gasistas em chamados de emergência relacionados a gás encanado. O modelo tem como objetivo otimizar o processo de atendimento de chamados emergenciais por gasistas empregados pela Comgás e, por conseguinte, diminuir o tempo de atendimento de emergências (TAE) a um limite aceitável de 1 hora. Esse problema é relevante pois ele otimiza o tempo de atendimento diminuindo a possibilidade de acidentes como vazamentos ou a falta de gás.
 
 &emsp;Dessa forma, a relevância desse problema está na busca por uma abordagem que otimize e proporcione maior agilidade na gestão dos gasistas. Uma solução eficiente pode contribuir para a redução de custos operacionais, a melhora na qualidade do serviço prestado, a diminuição de riscos associados a vazamentos de gás, outras emergências, além de proporcionar melhor escalabilidade e reduzir o TAE.
 
-&emsp;Para minimizar esse problema, o modelo busca otimizar três diferentes partes do processo de alocação de gasistas em chamados. Primeiramente, ele define quantos gasistas devem ser alocados em cada Zona de Atendimento (de acordo com a demanda de cada zona), em sequência, são definidos os pontos onde cada gasista deve iniciar seu horário de trabalho, as _home bases_. Por fim, à medida que surgem chamados, dentre os gasistas disponíveis, o modelo define qual o melhor funcionário para cada chamado. Para isso, leva-se em conta dados como a distância, tempo, gravidade e zona de atendimento do chamado e do gasista.
+&emsp;Para minimizar esse problema, o modelo busca otimizar três diferentes partes do processo de alocação de gasistas em chamados. Primeiramente, ele define quantos gasistas devem ser alocados em cada Zona de Atendimento (de acordo com a demanda de cada zona), em sequência, são definidos os pontos onde cada gasista deve iniciar seu horário de trabalho, as _home bases_, assim garantimos um início da jornada de trabalho eficiente e estratégico, contemplando a necessidade de otimização de tempo do parceiro. Por fim, à medida que surgem chamados, dentre os gasistas disponíveis, o modelo define qual o melhor funcionário para cada chamado. Para isso, leva-se em conta dados como a distância, tempo, gravidade e zona de atendimento do chamado e do gasista, pois desde o início do projeto, o parceiro explicitou suas preoucupações quanto ao processo de trabalho extremamente manual e propenso a erros humanos, e ao automatizar desde a localização do início do expediente à escolha do pedido mais ótimo a ser atendido, podemos não só atender as necessidades do parceiro como também garantir a segurança de seus clientes.
 
 &emsp;Na primeira etapa, a distribuição dos gasistas nas zonas de atendimento garante que o número de profissionais esteja alinhado à demanda real de cada área, evitando sobrecarga ou ociosidade. Na segunda etapa, a definição dos pontos iniciais (home bases) permite reduzir os tempos de deslocamento iniciais dos profissionais, melhorando assim o tempo de resposta a chamados. Finalmente, a utilização de dados reais para designar o profissional mais adequado para cada chamado garante maior eficiência operacional e contribui diretamente para a diminuição de riscos relacionados a vazamentos e incidentes, promovendo, assim, maior segurança pública e qualidade no atendimento.
 ͏
@@ -125,7 +125,7 @@ OLIVEIRA, S.; PEREIRA, M. A. Designação de veículos autônomos em abordagens 
 > "Algoritmo Húngaro" 
 
 **Resumo:**
->Este trabalho propõe alternativas para otimização da designação de veículos autônomos, em termos da distância percorrida pelo veículo até o solicitante e o tempo que este cliente espera para que o veículo chegue para atender ao chamado. O estudo em questão é a continuidade de outro trabalho, o qual focava exclusivamente na minimização da distância que os veículos devem percorrer para atender o cliente. A ferramenta proposta nesse artigo apresenta melhorias tanto no tempo de execução quanto uma análise mais completa: o modelo de otimização usado agora é multiobjetivo, minimizando tanto o tempo de atendimento quanto a distância a ser percorrida. Os resultados apresentam um ganho da ordem de 90% no tempo de execução e em 15% no tempo de atendimento, em relação à versão anterior.
+>O artigo aborda uma otimização no processo de designação de veículos autônomos com foco em reduzir tanto a distância que o veículo precisa percorrer até o cliente quanto o tempo de espera do usuário. Em comparação ao estudo anterior do mesmo autor, que priorizava somente a distância, essa nova abordagem multiobjetiva apresenta melhorias significativas, com redução aproximada de 90% no tempo de execução do algoritmo e de 15% no tempo que o usuário espera pelo atendimento. O modelo proposto proporciona uma visão mais abrangente e eficiente da operação logística dos veículos autônomos.
 
 (OLIVEIRA; PEREIRA, 2020)
 <br>
@@ -157,12 +157,7 @@ ARAUJO, A.; CECILIA; CASTRO, O. O PROBLEMA DE ALOCAÇÃO DE DISCIPLINAS E PROFES
 > "Método Húngaro", "Problema de Alocação"
 >
 **Resumo:**
-> Este trabalho propõe uma forma de resolução para o problema de alocação de professores e disciplinas no curso
-de Licenciatura em Matemática no Instituto de Engenharia do Araguaia da Unifesspa. O problema consiste em
-alocar 23 disciplinas que serão ofertadas em 5 turmas no período 2020.2 para um determinado número de
-docentes disponíveis no instituto. Objetivando a resolução do problema, utiliza-se um algoritmo denominado
-Método Húngaro que consiste em operações realizadas sobre uma matriz-custo com correspondência única até
-que seja admissível uma alocação ótima.
+>Neste estudo, é apresentado o uso do Método Húngaro para solucionar o problema de alocação de disciplinas e professores no curso de Licenciatura em Matemática do Instituto de Engenharia do Araguaia da Unifesspa. Colocando em termos mais específicos, o trabalho consiste em distribuir eficientemente 23 disciplinas entre professores disponíveis para 5 turmas do período 2020.2. Para lidar com esse problema de alocação, a metodologia proposta utiliza uma matriz-custo para estabelecer uma correspondência ideal, resultando em uma alocação ótima e eficaz das disciplinas aos docentes.
 > 
 (ARAUJO; CASTRO, 2020)
 
@@ -194,7 +189,7 @@ SANTOS, H. G. et al. (2022). A Novel One-to-Many Matching Method for the Assignm
 > "Algoritmo Gale–Shapley"
 
 **Resumo:**
->&emsp;A distribuição de candidatos em locais de provas é um problema logístico relevante e afeta diversos países, inclusive o Brasil, que realizam exames de seleção por meio de avaliações presenciais. Definir uma distribuição adequada considerando critérios como distância, custo e ocupação é uma tarefa desafiadora. Este trabalho trata a tarefa em questão como um problema combinatório de casamento estável e propõe um novo algoritmo de otimização (O2MSM) para a distribuição automática de candidatos a locais de teste. O O2MSM visa encontrar uma correspondência estável entre candidatos e locais de prova, minimizando a distância entre eles e o número de locais de prova e maximizando a taxa de ocupação desses locais. Os resultados mostraram que o O2MSM superou a abordagem baseline, sendo mais eficiente, realizando a distribuição dos candidatos em segundos, e mais eficaz, reduzindo ao máximo o número de locais de prova, vagas e distância dos candidatos.
+>O artigo propõe um novo algoritmo chamado O2MSM para resolver a questão da alocação de candidatos em locais de realização de provas presenciais, problema comum em processos seletivos no Brasil e em outros países. O algoritmo trata o desafio como um problema combinatório de casamento estável, buscando otimizar três critérios principais: redução da distância entre candidatos e locais de provas, minimização do número de locais utilizados e aumento da ocupação dos locais disponíveis. Os resultados obtidos demonstram superioridade do algoritmo O2MSM sobre métodos anteriores, sendo mais rápido na execução e eficaz na otimização das alocações.
 
 (NETO; MIRANDA; MELLO; NASCIMENTO, 2022)
 
