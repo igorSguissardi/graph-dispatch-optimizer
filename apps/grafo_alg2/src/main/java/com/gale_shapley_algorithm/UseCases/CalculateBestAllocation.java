@@ -41,10 +41,10 @@ public class CalculateBestAllocation {
 
       int countWorkers = 0;
       for (Worker gasista : workers) {
-        if (horaNota.isAfter(gasista.getEndHour()) || horaNota.isBefore(gasista.getInitHour())) {
-          matrixCusto[countNotes][countWorkers] = Double.POSITIVE_INFINITY;
-          break;
-        }
+        // if (horaNota.isAfter(gasista.getEndHour()) || horaNota.isBefore(gasista.getInitHour())) {
+        //   matrixCusto[countNotes][countWorkers] = Double.POSITIVE_INFINITY;
+        //   break;
+        // }
 
         int coefZona = calculateZoneCoefficient(
             nota.getAddress().getZone().getNumber(),
@@ -67,9 +67,10 @@ public class CalculateBestAllocation {
 
         int custo = (int) ((routeResponse.getDistance() * coefZona) / currCoefGrav);
 
-        matrixCusto[countNotes][countWorkers] = custo;
+        matrixCusto[countNotes][countWorkers] = custo / 100;
         countWorkers++;
       }
+      countNotes++;
     }
 
     // Gerar matriz de preferências para trabalhadores (mp)
@@ -78,7 +79,7 @@ public class CalculateBestAllocation {
         List<ServiceCost> serviceCosts = new ArrayList<>();
 
         for (int j = 0; j < notes.size(); j++) {
-            serviceCosts.add(new ServiceCost(notesIdList[j], matrixCusto[j][i]));
+          serviceCosts.add(new ServiceCost(notesIdList[j], matrixCusto[j][i]));
         }
 
         // Ordenar serviços por custo (menor custo primeiro)
@@ -114,10 +115,12 @@ public class CalculateBestAllocation {
     ArrayList<Allocation> allocations = new ArrayList<>();
     for (String[] couple: matches) {
       Allocation allocation = new Allocation();
-      allocation.noteId = Integer.parseInt(couple[0]);
+      allocation.noteId = notes.get(Integer.parseInt(couple[0])).getNoteId();
       allocation.workerId = Integer.parseInt(couple[1]);
       allocation.noteLocation = notes.get(Integer.parseInt(couple[0])).getAddress();
       allocation.workerLocation = workers.get(Integer.parseInt(couple[1])).getHomeBase().getAddress();
+      allocation.cost = matrixCusto[Integer.parseInt(couple[0])][Integer.parseInt(couple[1])];
+
       allocations.add(allocation);
     }
     return allocations;

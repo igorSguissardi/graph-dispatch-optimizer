@@ -31,14 +31,15 @@ public class AllocationsController {
     public static CalculateBestAllocation calcBestAlocHA = new CalculateBestAllocation();
     public static com.gale_shapley_algorithm.UseCases.CalculateBestAllocation calcBestAlocGS = new com.gale_shapley_algorithm.UseCases.CalculateBestAllocation();
 
+    private static final int limitMatix = 10;
+
     @GetMapping("/allocations/hungarian-algorithm")
     public ArrayList<Allocation> HungarianAlgorithm() {
         try {
-            int limitMatix = 10;
             Reader readerNotas = new FileReader("apps/data-engineering/data/t_notas_um_ano.csv");
             CSVParser csvNotas = new CSVParser(readerNotas, CSVFormat.DEFAULT.withFirstRecordAsHeader());
 
-            Reader readerHB = new FileReader("apps/data-engineering/data/t_home_bases_atualizado.csv");
+            Reader readerHB = new FileReader("apps/data-engineering/data/t_home_bases_atualizado_com_chance.csv");
             CSVParser csvHB = new CSVParser(readerHB, CSVFormat.DEFAULT.withFirstRecordAsHeader());
 
             ArrayList<Service> services = new ArrayList<>();
@@ -132,11 +133,10 @@ public class AllocationsController {
     @GetMapping("/allocations/gale-shapley")
     public ArrayList<Allocation> GaleShapley() {
         try {
-            int limitMatix = 10;
             Reader readerNotas = new FileReader("apps/data-engineering/data/t_notas_um_ano.csv");
             CSVParser csvNotas = new CSVParser(readerNotas, CSVFormat.DEFAULT.withFirstRecordAsHeader());
 
-            Reader readerHB = new FileReader("apps/data-engineering/data/t_home_bases_atualizado.csv");
+            Reader readerHB = new FileReader("apps/data-engineering/data/t_home_bases_atualizado_com_chance.csv");
             CSVParser csvHB = new CSVParser(readerHB, CSVFormat.DEFAULT.withFirstRecordAsHeader());
 
             ArrayList<Service> services = new ArrayList<>();     
