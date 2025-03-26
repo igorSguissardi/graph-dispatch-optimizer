@@ -4,7 +4,7 @@
 
 &emsp;Esta documentação técnica descreve a implementação e avaliação dos Algoritmos Gráficos implementados no projeto, abrangendo quatro macro-tópicos: Descrição dos algoritmos implantados, métricas de desempenho obtidas, análise comparativa e avaliação da complexidade (notação Big-O, Ômega e Theta). O conteúdo foi criado como material de referência para desenvolvedores e partes interessadas relacionadas à empresa Comgás, organizado em seções dedicadas à especificação técnica das implementações.
 
-# Algorítmos Implementados
+# Algoritmos Implementados
 
 ## O que são algorítmos gráficos?
 
@@ -25,6 +25,11 @@ O Algoritmo Gale-Shapley é um algoritmo que resolve o problema do casamento est
 O uso do Algoritmo Gale-Shapley apresenta vantagens e desvantagens. Entre as vantagens, destaca-se a garantia de uma correspondência estável. Além disso, o algoritmo é relativamente simples de entender e implementar. Ele também oferece uma solução que respeita as preferências individuais das partes, o que pode levar a uma maior satisfação do usuário em cenários de correspondência. Por outro lado, a correspondência resultante pode não ser ótima em termos de uma função de custo global. Adicionalmente, o resultado pode ser tendencioso em relação ao grupo que propõe primeiro (por exemplo, os homens no problema tradicional do casamento estável), que tende a obter um resultado mais favorável.
 
 # Resultados Obtidos e Comparações 
+
+## Testes
+
 ## Pior e Melhor Caso
+## Ajustes
+Ajustes foram feitos? Quais seriam eles?
 
 # Análise de Complexidade
