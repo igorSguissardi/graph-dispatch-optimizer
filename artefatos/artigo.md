@@ -324,7 +324,16 @@ SANTOS, H. G. et al. (2022). A Novel One-to-Many Matching Method for the Assignm
 Nesta seção, são discutidos os resultados obtidos a partir dos algoritmos de designação implementados (Algoritmo Húngaro e Gale-Shapley), cujos dados de saída foram fornecidos em formato JSON. A análise compreende (i) a descrição tabular dos registros, (ii) visualizações gráficas que permitem comparar o custo de alocação em cada abordagem e (iii) uma breve interpretação acerca de como tais resultados podem beneficiar diretamente a Comgás.
 
 ### 4.1 Registro dos resultados
-Ambos os algoritmos retornam uma lista de registros composta pelas chaves: noteId (identificador do chamado ou ocorrência de emergência), workerId (identificador do gasista selecionado para atender aquele chamado), cost (Custo resultante da atribuição gasista-chamado, calculado por fatores como distância, gravidade, zona etc), noteLat/noteLon (coordenadas de latitude e longitude relativas ao local do chamado), zoneNote (número da zona de atendimento na qual o chamado está inserido) workerLat/workerLon (coordenadas de latitude e longitude do gasista, associadas à home base ou posição atual) e zoneWorker (número ou código da zona na qual o gasista ou sua home base estão localizados). A Tabela I apresenta a estrutura em forma de tabela dos dados referentes ao Algoritmo Húngaro, enquanto a Tabela II exibe a do Gale-Shapley.
+Ambos os algoritmos retornam uma lista de registros composta pelas chaves: 
+- noteId (identificador do chamado ou ocorrência de emergência)
+- workerId (identificador do gasista selecionado para atender aquele chamado)
+- cost (custo resultante da atribuição gasista-chamado, calculado por fatores como distância, gravidade, zona)
+- noteLat/noteLon (coordenadas de latitude e longitude relativas ao local do chamado)
+- zoneNote (número da zona de atendimento na qual o chamado está inserido) 
+- workerLat/workerLon (coordenadas de latitude e longitude do gasista, associadas à home base ou posição atual)
+- zoneWorker (número ou código da zona na qual o gasista ou sua home base estão localizados) 
+
+A Tabela I apresenta a estrutura em forma de tabela dos dados referentes ao Algoritmo Húngaro, enquanto a Tabela II exibe a do Gale-Shapley.
 
 Tabela I - Algoritmo Húngaro
 | noteId | workerId | cost  | noteLat   | noteLon   | zoneNote | workerLat  | workerLon   | zoneWorker |
