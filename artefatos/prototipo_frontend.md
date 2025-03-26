@@ -12,7 +12,7 @@
 
 <sub>Figura x - Guia de estilo - Paleta de cores</sub>
 
-![paleta de cores](./assets/ux/front/Cores.png)
+![paleta de cores](./assets/ux/front/prototipo/Cores.png)
 
 <sup>Fonte: Material produzido pelo Grupo 3 (2025)</sup>
 
@@ -28,7 +28,7 @@
 
 <sub>Figura x - Guia de estilo - Tipografia</sub>
 
-![tipografia](./assets/ux/front/tipografia.png)
+![tipografia](./assets/ux/front/prototipo/tipografia.png)
 
 <sup>Fonte: Material produzido pelo Grupo 3 (2025)</sup>
 
@@ -42,7 +42,7 @@
 
 <sub>Figura x - Guia de estilo - iconografia</sub>
 
-![iconografia](./assets/ux/front/ícones.png)
+![iconografia](./assets/ux/front/prototipo/ícones.png)
 
 <sup>Fonte: Material produzido pelo Grupo 3 (2025)</sup>
 
@@ -103,7 +103,7 @@
 
 <sub>Figura x - Tela de gasistas</sub>
 
-![gasista](./assets/ux/front/gasistas.png)
+![gasista](./assets/ux/front/prototipo/gasistas.png)
 
 <sup>Fonte: Material produzido pelo Grupo 3 (2025)</sup>
 
@@ -117,7 +117,7 @@
 
 <sub>Figura x - Tela de homebase</sub>
 
-![Homebase](./assets/ux/front/home%20base.png)
+![Homebase](./assets/ux/front/prototipo/home%20base.png)
 
 <sup>Fonte: Material produzido pelo Grupo 3 (2025)</sup>
 
@@ -129,7 +129,7 @@
 
 <sub>Figura x - Infos</sub>
 
-![Infos](./assets/ux/front/Infos.png)
+![Infos](./assets/ux/front/prototipo/Infos.png)
 
 <sup>Fonte: Material produzido pelo Grupo 3 (2025)</sup>
 
