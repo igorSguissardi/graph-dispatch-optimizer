@@ -68,7 +68,8 @@ public class Application {
                             nota.get("Regio"), 
                             Integer.parseInt(nota.get("CD_ZONA_ATENDIMENTO"))
                         )
-                    )
+                    ),
+                    nota.get("IDNota")
                 ));
                 contNotas++;
             }
@@ -96,6 +97,7 @@ public class Application {
 
                 workers.add(
                     new inteli.Worker(
+                        contWorkers,
                         gasista.get("Nome"),
                         "RMSP",
                         inicioExpediente,

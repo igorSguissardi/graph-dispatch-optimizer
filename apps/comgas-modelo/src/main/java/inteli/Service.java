@@ -9,6 +9,7 @@ import java.time.format.DateTimeFormatter;
  */
 public class Service {
 
+    private String noteId;
     private ZonedDateTime occurrenceUnix;
     private long initUnix;
     private long endUnix;
@@ -36,10 +37,11 @@ public class Service {
      * @param address        o endereço onde o serviço foi realizado
      */
     public Service(String occurrenceDate, long initUnix, long endUnix, int typeCode, 
-                   String category, String region, String status, int severity, Address address) {
+                   String category, String region, String status, int severity, Address address, String noteId) {
 
         ZonedDateTime dateTime = ZonedDateTime.parse(occurrenceDate, isoFormatter);
 
+        this.setNoteId(noteId);
         this.setOccurrenceDate(dateTime);
         this.setInitUnix(initUnix);
         this.setEndUnix(endUnix);
@@ -67,8 +69,9 @@ public class Service {
      * @param address        o endereço onde o serviço foi realizado
      */
     public Service(ZonedDateTime occurrenceDate, long initUnix, long endUnix, int typeCode, 
-                   String category, String region, String status, int severity, Address address) {
+                   String category, String region, String status, int severity, Address address, String noteId) {
         
+        this.setNoteId(noteId);
         this.setOccurrenceDate(occurrenceDate);
         this.setInitUnix(initUnix);
         this.setEndUnix(endUnix);
@@ -78,6 +81,22 @@ public class Service {
         this.setStatus(status);
         this.setSeverity(severity);
         this.setAddress(address);
+    }
+
+    /**
+     * Retorna o id da nota.
+     * @return o id da nota
+     */
+    public String getNoteId() {
+        return noteId;
+    }
+
+    /**
+     * Define o id da nota.
+     * @param noteId o novo id da nota
+     */
+    public void setNoteId(String noteId) {
+        this.noteId = noteId;
     }
 
     /**
