@@ -324,7 +324,7 @@ SANTOS, H. G. et al. (2022). A Novel One-to-Many Matching Method for the Assignm
 &emsp;Nesta seção, são discutidos os resultados obtidos a partir dos algoritmos de designação implementados (Algoritmo Húngaro e Gale-Shapley), cujos dados de saída foram fornecidos em formato JSON. A análise compreende (i) a descrição tabular dos registros, (ii) visualizações gráficas que permitem comparar o custo de alocação em cada abordagem e (iii) uma breve interpretação acerca de como tais resultados podem beneficiar diretamente a Comgás.
 
 ### 4.1 Registro dos resultados
-Ambos os algoritmos retornam uma lista de registros composta pelas chaves: "noteId", "workerId", "noteLocation", "workerLocation" e "cost". A Tabela I apresenta a estrutura em forma de tabela dos dados referentes ao Algoritmo Húngaro, enquanto a Tabela II exibe a do Gale-Shapley.
+Ambos os algoritmos retornam uma lista de registros composta pelas chaves: noteId (identificador do chamado ou ocorrência de emergência), workerId (identificador do gasista selecionado para atender aquele chamado), cost (Custo resultante da atribuição gasista-chamado, calculado por fatores como distância, gravidade, zona etc), noteLat/noteLon (coordenadas de latitude e longitude relativas ao local do chamado), zoneNote (número da zona de atendimento na qual o chamado está inserido) workerLat/workerLon (coordenadas de latitude e longitude do gasista, associadas à home base ou posição atual) e zoneWorker (número ou código da zona na qual o gasista ou sua home base estão localizados). A Tabela I apresenta a estrutura em forma de tabela dos dados referentes ao Algoritmo Húngaro, enquanto a Tabela II exibe a do Gale-Shapley.
 
 Tabela I - Algoritmo Húngaro
 | noteId | workerId | cost  | noteLat   | noteLon   | zoneNote | workerLat  | workerLon   | zoneWorker |
@@ -340,6 +340,8 @@ Tabela I - Algoritmo Húngaro
 | 8      | 8        | 47.0  | -23571285 | -46639087 | 18       | -23600037  | -46661157   | 8          |
 | 9      | 2        | 68.0  | -23532719 | -46731585 | 22       | -23533997  | -46688371   | 3          |
 | 10     | 10       | 83.0  | -23629083 | -46586741 | 30       | -23641759  | -46632341   | 8          |
+
+Os valores de cost variam de aproximadamente 32.0 (mínimo) a 815.0 (máximo), com média de cerca de 240.5, indicando a soma dos fatores distância, gravidade e zona no momento de designar um gasista a um chamado.
 
 <br>
 
@@ -357,6 +359,8 @@ Tabela II - Algoritmo Gale-Shapley
 | 7711227586  | 8        | 673.0 | -23489837 | -46740438 | 38       | -23600037  | -46661157   | 8          |
 | 7711227604  | 9        | 216.0 | -23542217 | -46441028 | 47       | -23548782  | -46624583   | 8          |
 | 7711227568  | 10       | 83.0  | -23629083 | -46586741 | 30       | -23641759  | -46632341   | 8          |
+
+Para o Gale-Shapley, cost variou de 32.0 a 855.0, com média de aproximadamente 332.3. Destaca-se que este algoritmo prioriza estabilidade na alocação, o que não necessariamente minimiza o custo total.
 
 
 
