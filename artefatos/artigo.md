@@ -320,8 +320,47 @@ SANTOS, H. G. et al. (2022). A Novel One-to-Many Matching Method for the Assignm
   </tbody>
 </table>
 
+## 4. Resultados
+&emsp;Nesta seção, são discutidos os resultados obtidos a partir dos algoritmos de designação implementados (Algoritmo Húngaro e Gale-Shapley), cujos dados de saída foram fornecidos em formato JSON. A análise compreende (i) a descrição tabular dos registros, (ii) visualizações gráficas que permitem comparar o custo de alocação em cada abordagem e (iii) uma breve interpretação acerca de como tais resultados podem beneficiar diretamente a Comgás.
 
-## 4. Bibliografia:
+### 4.1 Registro dos resultados
+Ambos os algoritmos retornam uma lista de registros composta pelas chaves: "noteId", "workerId", "noteLocation", "workerLocation" e "cost". A Tabela I apresenta a estrutura em forma de tabela dos dados referentes ao Algoritmo Húngaro, enquanto a Tabela II exibe a do Gale-Shapley.
+
+Tabela I - Algoritmo Húngaro
+| noteId | workerId | cost  | noteLat   | noteLon   | zoneNote | workerLat  | workerLon   | zoneWorker |
+|-------:|---------:|------:|----------:|----------:|---------:|-----------:|------------:|-----------:|
+| 0      | 5        | 314.0 | -23613609 | -46437795 | 23       | -23590774  | -46587219   | 8          |
+| 1      | 4        | 32.0  | -23557708 | -46600105 | 20       | -23548782  | -46624583   | 8          |
+| 2      | 6        | 216.0 | -23542217 | -46441028 | 47       | -23548782  | -46624583   | 8          |
+| 3      | 0        | 443.0 | -23489837 | -46740438 | 38       | -23473952  | -46637849   | 1          |
+| 4      | 3        | 331.0 | -23535291 | -46530170 | 53       | -23548782  | -46624583   | 8          |
+| 5      | 7        | 165.0 | -23585790 | -46727339 | 41       | -23680229  | -46637215   | 8          |
+| 6      | 1        | 815.0 | -23533842 | -46824563 | 124      | -23499393  | -46619842   | 1          |
+| 7      | 9        | 132.0 | -23533252 | -46647365 | 4        | -23548782  | -46624583   | 8          |
+| 8      | 8        | 47.0  | -23571285 | -46639087 | 18       | -23600037  | -46661157   | 8          |
+| 9      | 2        | 68.0  | -23532719 | -46731585 | 22       | -23533997  | -46688371   | 3          |
+| 10     | 10       | 83.0  | -23629083 | -46586741 | 30       | -23641759  | -46632341   | 8          |
+
+<br>
+
+Tabela II - Algoritmo Gale-Shapley
+| noteId      | workerId | cost  | noteLat   | noteLon   | zoneNote | workerLat  | workerLon   | zoneWorker |
+|------------:|---------:|------:|----------:|----------:|---------:|-----------:|------------:|-----------:|
+| 7711227601  | 0        | 261.0 | -23533252 | -46647365 | 4        | -23473952  | -46637849   | 1          |
+| 7711227603  | 1        | 164.0 | -23585790 | -46727339 | 41       | -23499393  | -46619842   | 1          |
+| 7711227595  | 2        | 641.0 | -23533842 | -46824563 | 124      | -23533997  | -46688371   | 3          |
+| 7711227599  | 3        | 390.0 | -23613609 | -46437795 | 23       | -23548782  | -46624583   | 8          |
+| 7711227594  | 4        | 271.0 | -23532719 | -46731585 | 22       | -23548782  | -46624583   | 8          |
+| 7711227600  | 5        | 69.0  | -23571285 | -46639087 | 18       | -23590774  | -46587219   | 8          |
+| 7711227598  | 6        | 32.0  | -23557708 | -46600105 | 20       | -23548782  | -46624583   | 8          |
+| 7711227585  | 7        | 855.0 | -23535291 | -46530170 | 53       | -23680229  | -46637215   | 8          |
+| 7711227586  | 8        | 673.0 | -23489837 | -46740438 | 38       | -23600037  | -46661157   | 8          |
+| 7711227604  | 9        | 216.0 | -23542217 | -46441028 | 47       | -23548782  | -46624583   | 8          |
+| 7711227568  | 10       | 83.0  | -23629083 | -46586741 | 30       | -23641759  | -46632341   | 8          |
+
+
+
+## 5. Bibliografia:
 OLIVEIRA, S.; PEREIRA, M. A. Designação de Veículos Autônomos em Abordagens Monoobjetivo e Multiobjetivo. In: BRAZILIAN SYMPOSIUM ON GEOINFORMATICS, XXI, 2020. Disponível em: https://www.researchgate.net/publication/347031809_Designacao_de_Veiculos_Autonomos_em_Abordagens_Mono-_objetivo_e_Multiobjetivo. Acesso em: 25 fev. 2025.
 
 ARAUJO, A.; CECILIA; CASTRO, O. O PROBLEMA DE ALOCAÇÃO DE DISCIPLINAS E PROFESSORES USANDO O MÉTODO HÚNGARO. [s.l: s.n.]. Disponível em: https://iea.unifesspa.edu.br/images/EVENTOS/2019/I-CONARA/anais/artigo-matematica/2.2-O-PROBLEMA-DE-ALOCAO-DE-DISCIPLINAS-E-PROFESSORES-USANDO-O-MTODO-HNGARO.pdf. Acesso em: 25 fev. 2025.
