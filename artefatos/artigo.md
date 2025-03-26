@@ -385,7 +385,7 @@ As figuras a seguir mostram uma sequência de gráficos de barras comparando os 
 
 <sub>Figura x - Gráfico Algoritmo Húngaro</sub>
 
-![gasistas](./assets/matematica/grafHungaro.png)
+![gasistas](./assets/negocio/grafHungaro.png)
 
 <sup>Fonte: Material produzido pelo Grupo 3 (2025)</sup>
 
@@ -395,7 +395,7 @@ As figuras a seguir mostram uma sequência de gráficos de barras comparando os 
 
 <sub>Figura x - Gráfico Algoritmo Gale-Shapley</sub>
 
-![gasistas](./assets/matematica/grafShapley.png)
+![gasistas](./assets/negocio/grafShapley.png)
 
 <sup>Fonte: Material produzido pelo Grupo 3 (2025)</sup>
 
@@ -405,7 +405,7 @@ As figuras a seguir mostram uma sequência de gráficos de barras comparando os 
 
 <sub>Figura x - Gráfico Húngaro-X-Shapley</sub>
 
-![gasistas](./assets/matematica/grafComparacao.png)
+![gasistas](./assets/negocio/grafComparacao.png)
 
 <sup>Fonte: Material produzido pelo Grupo 3 (2025)</sup>
 
