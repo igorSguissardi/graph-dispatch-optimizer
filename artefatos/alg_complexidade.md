@@ -14,22 +14,58 @@
 
 ## Algoritmo Húngaro
 
-O Algoritmo Húngaro é um algoritmo de tempo polinomial desenvolvido para resolver o problema de designação balanceada, com o objetivo de encontrar uma correspondência perfeita de custo mínimo em um grafo bipartido. Em sua essência, ele estabelece uma correspondência um-para-um entre os nós de um conjunto e os nós de outro conjunto, de forma que o custo total das arestas nessa correspondência seja o menor possível. O termo "alocação ótima"  nesse contexto significa que o Algoritmo Húngaro garante a identificação da atribuição com o menor custo total absoluto entre todas as configurações possíveis, tornando-o ideal para situações onde a eficiência e a minimização de custos são prioridades.
+&emsp;O Algoritmo Húngaro é um algoritmo de tempo polinomial desenvolvido para resolver o problema de designação balanceada, com o objetivo de encontrar uma correspondência perfeita de custo mínimo em um grafo bipartido. Em sua essência, ele estabelece uma correspondência um-para-um entre os nós de um conjunto e os nós de outro conjunto, de forma que o custo total das arestas nessa correspondência seja o menor possível. O termo "alocação ótima"  nesse contexto significa que o Algoritmo Húngaro garante a identificação da atribuição com o menor custo total absoluto entre todas as configurações possíveis, tornando-o ideal para situações onde a eficiência e a minimização de custos são prioridades.
 
-O Algoritmo Húngaro apresenta vantagens e desvantagens em sua utilização. Entre as vantagens, destaca-se a garantia de encontrar a solução ótima para problemas de designação balanceada. Além disso, sua complexidade de tempo polinomial o torna eficiente para problemas de tamanho razoável, especialmente em comparação com abordagens de força bruta que possuem complexidade exponencial. No entanto, o algoritmo é primariamente aplicável a problemas de designação balanceada (com quantidade aproximada de agentes e atendimentos), e problemas não balanceados podem exigir modificações, como a adição de nós ou arestas fictícias, o que aumenta seu tempo de processamento. Adicionalmente, sua implementação e compreensão podem ser mais complexas em comparação com abordagens gulosas mais simples.
+&emsp;O Algoritmo Húngaro apresenta vantagens e desvantagens em sua utilização. Entre as vantagens, destaca-se a garantia de encontrar a solução ótima para problemas de designação balanceada. Além disso, sua complexidade de tempo polinomial o torna eficiente para problemas de tamanho razoável, especialmente em comparação com abordagens de força bruta que possuem complexidade exponencial. No entanto, o algoritmo é primariamente aplicável a problemas de designação balanceada (com quantidade aproximada de agentes e atendimentos), e problemas não balanceados podem exigir modificações, como a adição de nós ou arestas fictícias, o que aumenta seu tempo de processamento. Adicionalmente, sua implementação e compreensão podem ser mais complexas em comparação com abordagens gulosas mais simples.
 
 ## Algoritmo Gale Shapley
 
-O Algoritmo Gale-Shapley é um algoritmo que resolve o problema do casamento estável, que consiste em encontrar uma correspondência estável entre dois conjuntos de preferências de mesmo tamanho (por exemplo, homens e mulheres). Uma correspondência é considerada estável se não houver dois indivíduos que ambos prefeririam estar um com o outro em vez de seus parceiros atuais . O foco do Algoritmo Gale-Shapley na "estabilidade" contrasta com o foco do Algoritmo Húngaro na "otimalidade", indicando que, em alguns cenários de designação, a satisfação mútua e a prevenção de desejos unilaterais de mudança são mais importantes do que alcançar o custo mínimo absoluto.
+&emsp;O Algoritmo Gale-Shapley é um algoritmo que resolve o problema do casamento estável, que consiste em encontrar uma correspondência estável entre dois conjuntos de preferências de mesmo tamanho (por exemplo, homens e mulheres). Uma correspondência é considerada estável se não houver dois indivíduos que ambos prefeririam estar um com o outro em vez de seus parceiros atuais . O foco do Algoritmo Gale-Shapley na "estabilidade" contrasta com o foco do Algoritmo Húngaro na "otimalidade", indicando que, em alguns cenários de designação, a satisfação mútua e a prevenção de desejos unilaterais de mudança são mais importantes do que alcançar o custo mínimo absoluto.
 
-O uso do Algoritmo Gale-Shapley apresenta vantagens e desvantagens. Entre as vantagens, destaca-se a garantia de uma correspondência estável. Além disso, o algoritmo é relativamente simples de entender e implementar. Ele também oferece uma solução que respeita as preferências individuais das partes, o que pode levar a uma maior satisfação do usuário em cenários de correspondência. Por outro lado, a correspondência resultante pode não ser ótima em termos de uma função de custo global. Adicionalmente, o resultado pode ser tendencioso em relação ao grupo que propõe primeiro (por exemplo, os homens no problema tradicional do casamento estável), que tende a obter um resultado mais favorável.
+&emsp;O uso do Algoritmo Gale-Shapley apresenta vantagens e desvantagens. Entre as vantagens, destaca-se a garantia de uma correspondência estável. Além disso, o algoritmo é relativamente simples de entender e implementar. Ele também oferece uma solução que respeita as preferências individuais das partes, o que pode levar a uma maior satisfação do usuário em cenários de correspondência. Por outro lado, a correspondência resultante pode não ser ótima em termos de uma função de custo global. Adicionalmente, o resultado pode ser tendencioso em relação ao grupo que propõe primeiro (por exemplo, os homens no problema tradicional do casamento estável), que tende a obter um resultado mais favorável.
 
 # Resultados Obtidos e Comparações 
 
 ## Testes
 
-## Pior e Melhor Caso
-## Ajustes
-Ajustes foram feitos? Quais seriam eles?
+&emsp;Para demonstrar evidências de testes que foram executados pela equipe e que comprovam que as respostas geradas pelo algoritmo estão corretas nós rodamos o algorítmo com o nosso algoritmo que foi aplicado no projeto e também rodamos o mesmos dados em um simulador do algorítmos Gale Shapley.
 
-# Análise de Complexidade
+&emsp;Para que o algoritmo implementado no projeto fosse utilizado nesse teste de comparações, a matriz limite de entrada de dados foi limitada pra uma matriz quadrada de 3 lados, a qual continha três gasistas diferentes e três chamados diferentes. Esses mesmos dados foram passados para o simulador de Gale Shapley. Na nossa aplicação, esse foi o resultado em formato Json:
+
+… representação em JSON … 
+
+Descrevendo isso forma mais simples, assim fica o resultado dos pareamentos, ambos gasista e atendimento estão na horizontal;
+
+gasista    atendimento
+0       -       2
+1       -       1
+2       -       0
+
+
+&emsp;Como referência controle, para ser comparado com a nossa aplicação de algoritmos, utilizamos um simulador online de Gale Shapley chamado Sephlietz. Também, é  bom ressaltar que foram passados os mesmos dados de gasista e atendimentos para o simulador e a aplicação no nosso projeto. Outro ponto, é que a lista de preferência no simulador foi calculada manualmente por nós da equipe, essa lista de preferência é criada em forma crescente em relação ao custo (o mais preferido é o com menor custo, e assim por diante).
+
+&emsp;Este é link do simulador:
+http://sephlietz.com/gale-shapley/
+
+Esse é o resultado do simulador:
+
+… prints do simulador…
+
+&emsp;Dessa forma, demonstrasse que ambos chegaram ao mesmo resultado de alocação, tendo em vista que o simulador controle está correto, a nossa aplicação também está correta.
+ 
+
+## Comparações 
+
+## Pior e Melhor Caso
+
+# Ajustes e complexidade
+
+## Ajustes
+Um dos ajustes feitos no algorímo é que utilizamos a lista de afinidade 
+
+## Análise de Complexidade
+Foi feita alguma modificassão que altere isso?
+Tem que entender e explicar a complexidade.'
+Falar como a complexidade do projeto foi aplicado no nosso texto.
+Fale se alguma adaptação foi feita.
+
