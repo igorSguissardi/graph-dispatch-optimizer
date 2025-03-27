@@ -1,13 +1,29 @@
+"""
+Aplicação Streamlit para visualização de dados e gráficos customizados.
+
+Este script configura a interface do usuário com um fundo gradiente, 
+definindo estilos customizados para diversos elementos da página. 
+Exibe informações relacionadas a zonas, gasistas e chamados, 
+além de gráficos para visualização de chamados por zona e em andamento.
+
+Requisitos:
+    - streamlit
+    - pandas
+    - numpy
+    - matplotlib
+    - folium (não utilizado neste script, mas pode ser parte de outros módulos)
+"""
+
 import streamlit as st
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.colors import LinearSegmentedColormap
 
-st.set_page_config(
-    layout="wide",
-)
+# Configuração da página do Streamlit para layout "wide"
+st.set_page_config(layout="wide")
 
+# Aplicação de CSS customizado para a interface do Streamlit
 st.markdown("""
 <style>
             
@@ -153,25 +169,52 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
+# Dados de exemplo para as zonas, contendo tempos de "vazamento" e "falta" de gás
 data_zonas = {
     "Zona 01": {"vazamento": "3h 46m", "falta": "3h 45m"},
     "Zona 02": {"vazamento": "2h 30m", "falta": "2h 15m"},
     "Zona 03": {"vazamento": "4h 10m", "falta": "4h 05m"}
 }
 
-
 def parse_time_string(time_str):
+    """
+    Converte uma string de tempo (ex: '3h 46m') em minutos.
+    
+    Parameters:
+        time_str (str): String com o formato '<horas>h <minutos>m'.
+        
+    Returns:
+        int: Tempo total em minutos.
+    """
     parts = time_str.split()
     hours = int(parts[0].replace('h', ''))
     minutes = int(parts[1].replace('m', ''))
     return hours * 60 + minutes
 
 def minutes_to_time_str(total_minutes):
+    """
+    Converte um tempo em minutos para uma string no formato '<horas>h <minutos>m'.
+    
+    Parameters:
+        total_minutes (int): Tempo total em minutos.
+        
+    Returns:
+        str: Tempo formatado.
+    """
     h = total_minutes // 60
     m = total_minutes % 60
     return f"{h}h {m}m"
 
 def calcular_media_geral(data_zonas):
+    """
+    Calcula a média geral dos tempos de vazamento e falta de gás entre as zonas.
+    
+    Parameters:
+        data_zonas (dict): Dicionário contendo os tempos de 'vazamento' e 'falta' para cada zona.
+        
+    Returns:
+        tuple: Duas strings representando a média de vazamento e de falta de gás, respectivamente.
+    """
     total_vazamento = 0
     total_falta = 0
     n = len(data_zonas)
@@ -182,16 +225,15 @@ def calcular_media_geral(data_zonas):
     media_falta_min = total_falta // n
     return minutes_to_time_str(media_vazamento_min), minutes_to_time_str(media_falta_min)
 
-
+# Criação de três colunas para organizar os blocos de informações na interface
 col1, col2, col3 = st.columns(3)
 
-
-# TAE ESPECÍFICO 
+# Bloco "TAE ESPECÍFICO"
 with col1:
     st.markdown('<div class="section-title">TAE ESPECÍFICO</div>', unsafe_allow_html=True)
     st.markdown('<div class="card-container">', unsafe_allow_html=True)
     
-   
+    # Seletor para escolher a zona desejada
     zona_selecionada = st.selectbox(
         "",
         list(data_zonas.keys()),
@@ -199,10 +241,11 @@ with col1:
         label_visibility="collapsed"
     )
     
-
+    # Recupera os tempos de vazamento e falta da zona selecionada
     tempo_vazamento = data_zonas[zona_selecionada]["vazamento"]
     tempo_falta = data_zonas[zona_selecionada]["falta"]
     
+    # Cria duas colunas para exibir os tempos de vazamento e falta separadamente
     col1_1, col1_2 = st.columns(2)
     with col1_1:
         st.markdown(f"""
@@ -221,14 +264,15 @@ with col1:
     
     st.markdown('</div>', unsafe_allow_html=True)
 
-
-# GASISTAS 
+# Bloco "GASISTAS"
 with col2:
     st.markdown('<div class="section-title">GASISTAS</div>', unsafe_allow_html=True)
     st.markdown('<div class="card-container">', unsafe_allow_html=True)
     
+    # Dropdown de seleção (simulado) para todas as zonas
     st.markdown('<div class="dropdown">Todas as zonas ▼</div>', unsafe_allow_html=True)
     
+    # Exibe uma barra de progresso dividida em "Em atendimento" e "Ocupados"
     st.markdown("""
         <div class="progress-container">
             <div class="progress-green" style="width: 75%;">30</div>
@@ -249,13 +293,13 @@ with col2:
     
     st.markdown('</div>', unsafe_allow_html=True)
 
-
-# TAE GERAL 
+# Bloco "TAE GERAL"
 media_vazamento_str, media_falta_str = calcular_media_geral(data_zonas)
 with col3:
     st.markdown('<div class="section-title">TAE GERAL</div>', unsafe_allow_html=True)
     st.markdown('<div class="card-container">', unsafe_allow_html=True)
     
+    # Cria duas colunas para exibir as médias de vazamento e falta
     col3_1, col3_2 = st.columns(2)
     with col3_1:
         st.markdown(f"""
@@ -274,22 +318,24 @@ with col3:
     
     st.markdown('</div>', unsafe_allow_html=True)
 
-
+# Criação de duas colunas para os gráficos
 chart_col1, chart_col2 = st.columns(2)
 
-# CHAMADOS POR ZONA 
+# Bloco "CHAMADOS POR ZONA"
 with chart_col1:
     st.markdown('<div class="section-title">CHAMADOS POR ZONA</div>', unsafe_allow_html=True)
     st.markdown('<div class="card-container">', unsafe_allow_html=True)
     
-    
+    # Define os dados para o gráfico de barras
     labels = ['Total', '01', '02', '03']
     values = [80, 20, 30, 30]
     
+    # Cria a figura e o eixo do gráfico utilizando matplotlib
     fig, ax = plt.subplots(figsize=(10, 5))
     fig.patch.set_facecolor('#F8F9FA')
     ax.set_facecolor('#F8F9FA')
     
+    # Plota o gráfico de barras
     bars = ax.bar(labels, values, color='#006AA7', width=0.5)
     for bar in bars:
         height = bar.get_height()
@@ -305,16 +351,16 @@ with chart_col1:
     ax.grid(False)
     plt.tight_layout()
     
+    # Exibe o gráfico no Streamlit
     st.pyplot(fig)
     st.markdown('</div>', unsafe_allow_html=True)
 
-# CHAMADOS EM ANDAMENTO 
+# Bloco "CHAMADOS EM ANDAMENTO"
 with chart_col2:
     st.markdown('<div class="section-title">CHAMADOS EM ANDAMENTO</div>', unsafe_allow_html=True)
     st.markdown('<div class="card-container">', unsafe_allow_html=True)
     
-   
-    
+    # Cria o gráfico de barras agrupadas para chamados em andamento
     fig, ax = plt.subplots(figsize=(10, 5))
     fig.patch.set_facecolor('#F8F9FA')
     ax.set_facecolor('#F8F9FA')
@@ -325,6 +371,7 @@ with chart_col2:
     x = np.arange(len(categories))
     width = 0.35
     
+    # Plota as barras para "Em atendimento" e "Pendentes"
     bars1 = ax.bar(x - width/2, em_atendimento, width, label='Em atendimento', color='#7EE954')
     bars2 = ax.bar(x + width/2, pendentes, width, label='Pendentes', color='#82213A')
     
@@ -346,8 +393,10 @@ with chart_col2:
     ax.grid(False)
     plt.tight_layout()
     
+    # Exibe o gráfico no Streamlit
     st.pyplot(fig)
     
+    # Exibe a legenda customizada para os status dos chamados
     st.markdown("""
         <div class="status-group">
             <div class="status-item">
