@@ -22,19 +22,37 @@
   </properties>
 
   <dependencies>
-    <!-- Spring Boot Starter Web para criar APIs REST -->
-    <dependency>
-      <groupId>org.springframework.boot</groupId>
-      <artifactId>spring-boot-starter-web</artifactId>
-      <version>3.4.3</version>
-    </dependency>
+    
+		<dependency>
+			<groupId>com.gale_shapley_algorithm</groupId>
+			<artifactId>grafo_alg2</artifactId>
+			<version>1.0-SNAPSHOT</version>
+		</dependency>
 
-    <!-- Spring Data Neo4j para interação com o banco de dados Neo4j -->
-    <dependency>
-      <groupId>org.springframework.boot</groupId>
-      <artifactId>spring-boot-starter-data-neo4j</artifactId>
-      <version>3.4.3</version>
-    </dependency>
+		<dependency>
+			<groupId>inteli</groupId>
+			<artifactId>comgas-modelo</artifactId>
+			<version>1.0</version>
+		</dependency>
+
+		<dependency>
+			<groupId>com.hungarian_algorithm</groupId>
+			<artifactId>grafo_alg1</artifactId>
+			<version>1.0-SNAPSHOT</version>
+		</dependency>
+		
+		<!-- Spring Boot Starter Web for creating REST APIs -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-web</artifactId>
+			<version>3.4.3</version>
+		</dependency>
+
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-data-neo4j</artifactId>
+			<version>3.4.3</version> <!-- This version should match your Spring Boot version -->
+		</dependency>
 
     <!-- Spring Boot Starter Test para testes unitários e de integração -->
     <dependency>
