@@ -6,6 +6,22 @@
 
 </div>
 
+## Abstract
+&emsp;This study addresses the optimization problem of assigning emergency response teams to gas-related calls for Comgás, a major natural gas distributor in São Paulo, Brazil. Given the regulatory requirement for rapid emergency response times, the project aimed to reduce dispatch times, operational costs, and risks associated with manual resource allocation. The developed solution integrates historical emergency call data and geospatial analysis with advanced mathematical modeling, particularly leveraging the Hungarian and Gale-Shapley algorithms to optimally match technicians with emergency calls. 
+
+&emsp;Initial stages involved data preprocessing, including K-means clustering to strategically define home bases for workers based on historical demand distribution. Subsequently, a bipartite matching algorithm determined optimal technician-call pairs by minimizing a weighted cost function incorporating distance, zone proximity, and emergency severity. 
+
+&emsp;Implemented in Java, Neo4J for graph databases, and complemented by OSRM for routing, the solution significantly reduced response times, improved resource utilization, and enhanced scalability. Results indicate that the automated system achieves greater efficiency compared to manual assignment, notably decreasing the average response time and ensuring regulatory compliance. Future developments should focus on algorithm performance optimization and integration with real-time operational dashboards for enhanced decision-making support.
+
+## Resumo
+&emsp;Este trabalho apresenta um modelo de otimização para distribuição e alocação de equipes de emergência da Comgás, com o objetivo de reduzir o Tempo de Atendimento às Emergências (TAE) em casos críticos, como vazamentos de gás e falta de fornecimento. A relevância do problema decorre da necessidade de atender emergências rapidamente, minimizando riscos e garantindo a segurança operacional.
+
+&emsp;Para tanto, foram utilizadas ferramentas como Java, Neo4J, Python e algoritmos de otimização, com destaque para o Algoritmo Húngaro, aplicados sobre dados históricos de chamados disponibilizados pela Comgás. A metodologia envolveu uma abordagem em três etapas: alocação de gasistas por zona de acordo com demandas históricas, definição estratégica das homebases utilizando técnicas de clusterização (K-Means), e designação ótima dos gasistas aos chamados emergenciais com base em um modelo matemático que considera distância, gravidade e localização.
+
+&emsp;Os resultados preliminares indicam que o uso do Algoritmo Húngaro trouxe ganhos significativos em eficiência operacional, reduzindo o tempo médio de deslocamento e aumentando a taxa de atendimento dentro dos prazos estipulados. Conclui-se que a automação proporcionada pelo modelo contribui diretamente para a melhoria na qualidade do serviço prestado pela Comgás, com potencial de reduzir custos operacionais e riscos associados às emergências.
+
+
+
 ## 1. Introdução
 
 &emsp;Esse artigo explora o modelo de distribuição e alocação de gasistas em chamados de emergência relacionados a gás encanado. O modelo tem como objetivo otimizar o processo de atendimento de chamados emergenciais por gasistas empregados pela Comgás e, por conseguinte, diminuir o tempo de atendimento de emergências (TAE) a um limite aceitável de 1 hora. Esse problema é relevante pois ele otimiza o tempo de atendimento diminuindo a possibilidade de acidentes como vazamentos ou a falta de gás.
