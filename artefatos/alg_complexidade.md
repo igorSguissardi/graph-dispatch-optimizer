@@ -28,23 +28,102 @@
 
 ## Testes
 
-&emsp;Para demonstrar evidências de testes que foram executados pela equipe e que comprovam que as respostas geradas pelo algoritmo estão corretas nós rodamos o algorítmo com o nosso algoritmo que foi aplicado no projeto e também rodamos o mesmos dados em um simulador do algorítmos Gale Shapley.
+&emsp;Para demonstrar evidências de testes que foram executados pela equipe e que comprovam que as respostas geradas pelo algoritmo estão corretas foram rodados teste de comparação do algorítmo implementado no projeto e um algoritmo controle, para ser gerada a comparação. Rodamos o algorito Gale Shapley que foi implementado no projeto e também rodamos o mesmos dados em um simulador online que roda o Gale Shapley.
 
-&emsp;Para que o algoritmo implementado no projeto fosse utilizado nesse teste de comparações, a matriz limite de entrada de dados foi limitada pra uma matriz quadrada de 3 lados, a qual continha três gasistas diferentes e três chamados diferentes. Esses mesmos dados foram passados para o simulador de Gale Shapley. Na nossa aplicação, esse foi o resultado em formato Json:
+&emsp;Para que o algoritmo implementado no projeto fosse utilizado nesse teste de comparações, a matriz limite de entrada de dados foi definida como uma matriz quadrada de ordem 3, a qual continha três gasistas diferentes e três chamados diferentes, com todas as possibilidades de custos ja calculadas. Esses mesmos dados foram testados no simulador do Gale Shapley. Na nossa aplicação, esse foi o resultado em formato .Json:
 
-… representação em JSON … 
+```
+[
+  {
+    "noteId": "7711227604",
+    "workerId": 0,
+    "noteLocation": {
+      "latitude": -23542217,
+      "longitude": -46441028,
+      "street": null,
+      "city": null,
+      "zone": {
+        "region": "Região Metropolitana de São Paulo",
+        "number": 47
+      }
+    },
+    "workerLocation": {
+      "latitude": -23473952,
+      "longitude": -46637849,
+      "street": null,
+      "city": null,
+      "zone": {
+        "region": "RMSP",
+        "number": 1
+      }
+    },
+    "cost": 363
+  },
+  {
+    "noteId": "7711227598",
+    "workerId": 1,
+    "noteLocation": {
+      "latitude": -23557708,
+      "longitude": -46600105,
+      "street": null,
+      "city": null,
+      "zone": {
+        "region": "Região Metropolitana de São Paulo",
+        "number": 20
+      }
+    },
+    "workerLocation": {
+      "latitude": -23499393,
+      "longitude": -46619842,
+      "street": null,
+      "city": null,
+      "zone": {
+        "region": "RMSP",
+        "number": 1
+      }
+    },
+    "cost": 103
+  },
+  {
+    "noteId": "7711227599",
+    "workerId": 2,
+    "noteLocation": {
+      "latitude": -23613609,
+      "longitude": -46437795,
+      "street": null,
+      "city": null,
+      "zone": {
+        "region": "Região Metropolitana de São Paulo",
+        "number": 23
+      }
+    },
+    "workerLocation": {
+      "latitude": -23533997,
+      "longitude": -46688371,
+      "street": null,
+      "city": null,
+      "zone": {
+        "region": "RMSP",
+        "number": 3
+      }
+    },
+    "cost": 537
+  }
+]
+```
 
-Descrevendo isso forma mais simples, assim fica o resultado dos pareamentos, ambos gasista e atendimento estão na horizontal;
-
+Descrevendo isso forma visual, assim fica o resultado dos pareamentos, as designações estão na horizontal:
+``` 
 gasista    atendimento
 0       -       2
 1       -       1
 2       -       0
+```
+O gasista 0 foi designado para o atendimento 2; o gasista 1 foi designado para o atendimento 1; O gasista 2 foi designado para o atendimento 0.
 
+&emsp;Como referência controle, para ser comparado com a nossa aplicação do algoritmo, utilizamos um simulador online de Gale Shapley chamado Sephlietz. Também, é  bomssaltar que foram passados os mesmos dados de gasista e atendimentos para o simulador e a aplicação no nosso projeto. Outro ponto, é que a lista de preferência no simulador foi calculada manualmente por nós da equipe, essa lista de preferência é criada em forma crescente em relação ao custo,o atendimento preferido do gasista é aquele com menor custo, e menos preferido é o que contém o maior custo, da mesma forma foi feita a matriz de preferência dos atendimento em relação aos gasistas, o gasista que contém o menor custo de designação é o primeiro da lista de preferência e o gasista com maior custo de designação é o último.
 
-&emsp;Como referência controle, para ser comparado com a nossa aplicação de algoritmos, utilizamos um simulador online de Gale Shapley chamado Sephlietz. Também, é  bom ressaltar que foram passados os mesmos dados de gasista e atendimentos para o simulador e a aplicação no nosso projeto. Outro ponto, é que a lista de preferência no simulador foi calculada manualmente por nós da equipe, essa lista de preferência é criada em forma crescente em relação ao custo (o mais preferido é o com menor custo, e assim por diante).
-
-&emsp;Este é link do simulador:
+&emsp;Este é link do simulador:<br>
 http://sephlietz.com/gale-shapley/
 
 Esse é o resultado do simulador:
