@@ -320,8 +320,99 @@ SANTOS, H. G. et al. (2022). A Novel One-to-Many Matching Method for the Assignm
   </tbody>
 </table>
 
+## 4. Resultados
+&emsp;Nesta seção, são discutidos os resultados obtidos a partir dos algoritmos de designação implementados (Algoritmo Húngaro e Gale-Shapley), cujos dados de saída foram fornecidos em formato JSON. A análise compreende (I) a descrição tabular dos registros, (II) visualizações gráficas que permitem comparar o custo de alocação em cada abordagem e (III) uma breve interpretação acerca de como tais resultados podem beneficiar diretamente a Comgás.
 
-## 4. Bibliografia:
+### 4.1 Registro dos resultados
+Ambos os algoritmos retornam uma lista de registros composta pelas chaves: 
+- noteId (identificador do chamado ou ocorrência de emergência)
+- workerId (identificador do gasista selecionado para atender aquele chamado)
+- cost (custo resultante da atribuição gasista-chamado, calculado por fatores como distância, gravidade, zona)
+- noteLat/noteLon (coordenadas de latitude e longitude relativas ao local do chamado)
+- zoneNote (número da zona de atendimento na qual o chamado está inserido) 
+- workerLat/workerLon (coordenadas de latitude e longitude do gasista, associadas à home base ou posição atual)
+- zoneWorker (número ou código da zona na qual o gasista ou sua home base estão localizados) 
+
+A Tabela I apresenta a estrutura em forma de tabela dos dados referentes ao Algoritmo Húngaro, enquanto a Tabela II exibe a do Gale-Shapley.
+
+Tabela I - Algoritmo Húngaro
+| noteId | workerId | cost  | noteLat   | noteLon   | zoneNote | workerLat  | workerLon   | zoneWorker |
+|-------:|---------:|------:|----------:|----------:|---------:|-----------:|------------:|-----------:|
+| 0      | 5        | 314.0 | -23613609 | -46437795 | 23       | -23590774  | -46587219   | 8          |
+| 1      | 4        | 32.0  | -23557708 | -46600105 | 20       | -23548782  | -46624583   | 8          |
+| 2      | 6        | 216.0 | -23542217 | -46441028 | 47       | -23548782  | -46624583   | 8          |
+| 3      | 0        | 443.0 | -23489837 | -46740438 | 38       | -23473952  | -46637849   | 1          |
+| 4      | 3        | 331.0 | -23535291 | -46530170 | 53       | -23548782  | -46624583   | 8          |
+| 5      | 7        | 165.0 | -23585790 | -46727339 | 41       | -23680229  | -46637215   | 8          |
+| 6      | 1        | 815.0 | -23533842 | -46824563 | 124      | -23499393  | -46619842   | 1          |
+| 7      | 9        | 132.0 | -23533252 | -46647365 | 4        | -23548782  | -46624583   | 8          |
+| 8      | 8        | 47.0  | -23571285 | -46639087 | 18       | -23600037  | -46661157   | 8          |
+| 9      | 2        | 68.0  | -23532719 | -46731585 | 22       | -23533997  | -46688371   | 3          |
+| 10     | 10       | 83.0  | -23629083 | -46586741 | 30       | -23641759  | -46632341   | 8          |
+
+&emsp;Os valores de cost variam de aproximadamente 32.0 (mínimo) a 815.0 (máximo), com média de cerca de 240.5, indicando a soma dos fatores distância, gravidade e zona no momento de designar um gasista a um chamado.
+
+<br>
+
+Tabela II - Algoritmo Gale-Shapley
+| noteId      | workerId | cost  | noteLat   | noteLon   | zoneNote | workerLat  | workerLon   | zoneWorker |
+|------------:|---------:|------:|----------:|----------:|---------:|-----------:|------------:|-----------:|
+| 7711227601  | 0        | 261.0 | -23533252 | -46647365 | 4        | -23473952  | -46637849   | 1          |
+| 7711227603  | 1        | 164.0 | -23585790 | -46727339 | 41       | -23499393  | -46619842   | 1          |
+| 7711227595  | 2        | 641.0 | -23533842 | -46824563 | 124      | -23533997  | -46688371   | 3          |
+| 7711227599  | 3        | 390.0 | -23613609 | -46437795 | 23       | -23548782  | -46624583   | 8          |
+| 7711227594  | 4        | 271.0 | -23532719 | -46731585 | 22       | -23548782  | -46624583   | 8          |
+| 7711227600  | 5        | 69.0  | -23571285 | -46639087 | 18       | -23590774  | -46587219   | 8          |
+| 7711227598  | 6        | 32.0  | -23557708 | -46600105 | 20       | -23548782  | -46624583   | 8          |
+| 7711227585  | 7        | 855.0 | -23535291 | -46530170 | 53       | -23680229  | -46637215   | 8          |
+| 7711227586  | 8        | 673.0 | -23489837 | -46740438 | 38       | -23600037  | -46661157   | 8          |
+| 7711227604  | 9        | 216.0 | -23542217 | -46441028 | 47       | -23548782  | -46624583   | 8          |
+| 7711227568  | 10       | 83.0  | -23629083 | -46586741 | 30       | -23641759  | -46632341   | 8          |
+
+&emsp;Para o Gale-Shapley, o custo variou de 32.0 a 855.0, com média de aproximadamente 332.3. Destaca-se que este algoritmo prioriza estabilidade na alocação, o que não necessariamente minimiza o custo total.
+
+### 4.2 Organização dos resultados de acordo com os objetivos do trabalho
+&emsp;A solução aqui descrita inicia seu fluxo de processamento ao agregar os chamados históricos por região, identificando a fração de ocorrências em cada zona e distribuindo proporcionalmente a quantidade total de gasistas. Dessa maneira, as áreas com maior incidência de atendimentos recebem um efetivo mais robusto, assegurando que a disponibilidade de profissionais reflita, desde o princípio, a demanda real encontrada nos dados históricos.
+
+&emsp;Na sequência, cada zona é analisada separadamente para determinar onde posicionar estrategicamente as equipes. Esse procedimento envolve um algoritmo de clusterização (K-Means), que agrupa os chamados conforme as coordenadas geográficas. O número de clusters coincide com a quantidade de gasistas designados para aquela região, fazendo com que cada grupo represente um espaço de alta concentração de ocorrências. A localização final das homebases é definida pelo cálculo de centróides (média das latitudes e longitudes), pontuado, quando necessário, por técnicas de densidade para refinar a escolha do ponto ótimo.
+
+&emsp;Periodicamente, o sistema permite atualizar essas homebases se fatores como variações de turno ou mudanças sazonais alterarem a concentração de chamados, mantendo o posicionamento de cada gasista alinhado às necessidades mais recentes. Com as equipes devidamente distribuídas, passa-se ao algoritmo de designação das ocorrências emergenciais, no qual a modelagem matemática minimiza os custos de cada alocação (combinação de distância, gravidade e zona), atendendo ainda aos limites temporais de 1 hora para vazamentos e 4 horas para falta de gás. Essa abordagem impede sobrecargas em um mesmo gasista e assegura que cada chamado seja tratado em conformidade com o tempo máximo estipulado.
+
+### 4.3 Representação gráfica dos algoritmos
+&emsp;As figuras a seguir mostram uma sequência de gráficos de barras comparando os custos de cada atribuição, indexados pela ordem de registro. O conjunto do Algoritmo Húngaro encontra, em média, custos menores para a maioria dos chamados, ao passo que o Gale-Shapley apresenta alguns custos mais elevados e outros próximos ao mínimo.
+
+<div align="center">
+
+<sub>Figura x - Gráfico Algoritmo Húngaro</sub>
+
+![gasistas](./assets/negocio/grafHungaro.png)
+
+<sup>Fonte: Material produzido pelo Grupo 3 (2025)</sup>
+
+</div>
+
+<div align="center">
+
+<sub>Figura x - Gráfico Algoritmo Gale-Shapley</sub>
+
+![gasistas](./assets/negocio/grafShapley.png)
+
+<sup>Fonte: Material produzido pelo Grupo 3 (2025)</sup>
+
+</div>
+
+<div align="center">
+
+<sub>Figura x - Gráfico Húngaro-X-Shapley</sub>
+
+![gasistas](./assets/negocio/grafComparacao.png)
+
+<sup>Fonte: Material produzido pelo Grupo 3 (2025)</sup>
+
+</div>
+
+
+## 5. Bibliografia:
 OLIVEIRA, S.; PEREIRA, M. A. Designação de Veículos Autônomos em Abordagens Monoobjetivo e Multiobjetivo. In: BRAZILIAN SYMPOSIUM ON GEOINFORMATICS, XXI, 2020. Disponível em: https://www.researchgate.net/publication/347031809_Designacao_de_Veiculos_Autonomos_em_Abordagens_Mono-_objetivo_e_Multiobjetivo. Acesso em: 25 fev. 2025.
 
 ARAUJO, A.; CECILIA; CASTRO, O. O PROBLEMA DE ALOCAÇÃO DE DISCIPLINAS E PROFESSORES USANDO O MÉTODO HÚNGARO. [s.l: s.n.]. Disponível em: https://iea.unifesspa.edu.br/images/EVENTOS/2019/I-CONARA/anais/artigo-matematica/2.2-O-PROBLEMA-DE-ALOCAO-DE-DISCIPLINAS-E-PROFESSORES-USANDO-O-MTODO-HNGARO.pdf. Acesso em: 25 fev. 2025.
