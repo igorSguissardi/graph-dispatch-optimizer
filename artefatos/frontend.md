@@ -22,7 +22,7 @@
 
 <sub>Figura 1 - Página Gasistas</sub>
 
-![gasistas](./assets/ux/front/gasista.png)
+![gasistas](./assets/ux/front/atual/tela_gasista.jpeg)
 
 <sup>Fonte: Material produzido pelo Grupo 3 (2025)</sup>
 
@@ -58,7 +58,7 @@
 
 <sub>Figura 2 - Página HomeBases</sub>
 
-![iconografia](./assets/ux/front/homebase.png)
+![iconografia](./assets/ux/front/atual/tela_homebase.jpeg)
 
 <sup>Fonte: Material produzido pelo Grupo 3 (2025)</sup>
 
@@ -89,7 +89,7 @@
 
 <sub>Figura 3 - Página Infos</sub>
 
-![iconografia](./assets/ux/front/info.png)
+![iconografia](./assets/ux/front/atual/tela_info.jpeg)
 
 <sup>Fonte: Material produzido pelo Grupo 3 (2025)</sup>
 
@@ -101,23 +101,18 @@
 
 ### Elementos Visuais
 1. **Gráficos Principais**:
-   - **Chamados por Zonas**: exibe quantos chamados ocorreram em cada zona, permitindo identificar demandas concentradas (**User Story 1**).  
-   - **Número de Gasistas (Livres x Ocupados)**: barra ou pizza ilustrando quantos estão disponíveis em cada momento, ajudando na rápida decisão de alocação (**User Story 2**).  
-   - **Chamados em Andamento**: separa os chamados entre “Pendentes” e “Em Atendimento”, com cores distintas. Esses chamados podem ser categorizados como “Falta de Gás”, “Vazamento” ou “Total”.  
-2. **Contadores**:
-   - **TAE Geral**: mostra o Tempo de Atendimento Emergencial médio para todos os chamados em aberto, facilitando o monitoramento global da eficiência (**User Story 2**).  
-   - **TAE por Zona**: possibilita filtrar e verificar o desempenho de cada região, respeitando prazos como 1h para vazamento e 4h para falta de gás (**User Story 2**).
+   - **Número de Gasistas (Livres x Ocupados)**: barras ilustrando quantos estão disponíveis em cada momento, ajudando na rápida decisão de alocação, sendo possivel alterar a visualização para filtrar por cada zona (**User Story 2**).  
+   - **Chamados em Andamento**: separa os chamados entre “Pendentes” e “Em Atendimento”, com cores distintas, é possivel alterar a vizualização para filtrar por zonas
 
 ### Possíveis casos de uso para a Comgás
 - Gerentes acompanham a performance em tempo real, detectando gargalos de atendimento rapidamente (**User Story 2**).  
-- Zonas com altos índices de espera podem receber gasistas adicionais rapidamente.  
 - Métricas claras para tomada de decisão e justificativas de realocação automática de pessoal (**User Story 3**).
 ---
 
 ## 2. Tecnologias Usadas
 
-&emsp;Para o desenvolvimento das páginas do nosso Front-End, a tecnologia majoritariamente utilizada foi o **Streamlit**. Trata-se de um _framework_ em Python que proporciona simplicidade e rapidez no desenvolvimento de aplicações web, destacando-se na criação de interfaces para representação e visualização de dados. Sua escolha como principal ferramenta para o desenvolvimento do nosso Front-End partiu da necessidade de oferecer uma solução rápida e altamente visual, objetivando um fácil entendimento dos dados e do nosso algoritmo pelos usuários finais. 
+&emsp;Para o desenvolvimento das páginas do nosso Front-End, a tecnologia majoritariamente utilizada foi o **Streamlit**. Trata-se de um _framework_ em Python que proporciona simplicidade e rapidez no desenvolvimento de aplicações web, destacando-se na criação de interfaces para representação e visualização de dados. Sua escolha como principal ferramenta para o desenvolvimento do nosso Front-End partiu da necessidade de oferecer uma solução rápida e altamente visual, objetivando um fácil entendimento dos dados e do nosso algoritmo pelos usuários finais.
 
-&emsp;Em sequência, foi utilizado, na página de **Gasista**, o _framework_ **Folium** para o desenvolvimento de um mapa contendo as localidades dos chamados e _home bases_ dos gasistas. Ele foi escolhido por também ser desenvolvido em Python, a mesma linguagem utilizada anteriormente com **Streamlit**, além de ser de fácil utilização, possuir integração eficiente com outros _frameworks_ e criar um mapa interativo, no qual o usuário pode facilmente explorar, sem estar limitado por uma definição inicial, visualizar as ruas e ver os chamados e gasistas dispostos no mapa. Com isso, o usuário pode compreender mais facilmente como estão dispostos seus recursos e suas demandas apenas ao enxergar o mapa.
+&emsp;Na página de **Gasista** e **Home base** foi utilizado a biblioteca Pandas para ler arquivos csv. Em sequência, foi utilizado, na página de **Home base**, o _framework_ **Folium** para o desenvolvimento de um mapa contendo as localidades dos chamados e _home bases_ dos gasistas. Ele foi escolhido por também ser desenvolvido em Python, a mesma linguagem utilizada anteriormente com **Streamlit**, além de ser de fácil utilização, possuir integração eficiente com outros _frameworks_ e criar um mapa interativo, no qual o usuário pode facilmente explorar, sem estar limitado por uma definição inicial, visualizar as ruas e ver os chamados e gasistas dispostos no mapa. Com isso, o usuário pode compreender mais facilmente como estão dispostos seus recursos e suas demandas apenas ao enxergar o mapa.
 
-&emsp;Por fim, na página de **Infos**, foi utilizado o _framework_ **Matplotlib**, que tem como função a criação de gráficos. O fato de ser também desenvolvido em Python facilita sua integração com outras ferramentas utilizadas no projeto, como o **Streamlit**. Além disso, o **Matplotlib** permite a geração de visualizações customizáveis, possibilitando que o usuário acompanhe dados da operação em tempo real, como o número de chamados em andamento, a distribuição por zonas de atendimento e a porcentagem dos status dos gasistas. Essa abordagem garante uma análise rápida e acessível das informações pelos gestores — nossas personas —, contribuindo para uma melhor tomada de decisão.
+&emsp;Por fim, na página de **Infos**, foi utilizado o _framework_ **Plotly**, que tem como função a criação de gráficos interativos. O fato de ser também desenvolvido em Python facilita sua integração com outras ferramentas utilizadas no projeto, como o Streamlit. Além disso, o **Plotly** permite a geração de visualizações altamente customizáveis e dinâmicas, possibilitando que o usuário acompanhe dados da operação em tempo real, como o número de chamados em andamento, a distribuição por zonas de atendimento e a porcentagem dos status dos gasistas. Essa abordagem garante uma análise rápida e acessível das informações pelos gestores — nossas personas —, contribuindo para uma melhor tomada de decisão.

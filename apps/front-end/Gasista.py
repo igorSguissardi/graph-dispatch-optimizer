@@ -1,36 +1,42 @@
 import streamlit as st
 import pandas as pd
 
-st.markdown("""
-<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@300;400;700&display=swap" rel="stylesheet">
+st.set_page_config(
+    layout="wide",
+)
 
-<style>
-/* Aplica o degradê no fundo do site */
-.stApp {
-    background: linear-gradient(117deg, #004B87 -6.26%, #001221 171.2%) !important;
-}
-</style>
-""", unsafe_allow_html=True)
+# Função para carregar o CSS global
+def carregar_css():
+    with open("styles.css", "r") as f:
+        css = f.read()
+    st.markdown(f"<style>{css}</style>", unsafe_allow_html=True)
 
-with st.container():
-    col1, col2, col3 = st.columns([3, 1, 1])
+# Aplica o CSS global
+carregar_css()
+
+# Container principal estilizado via CSS
+with st.container(border=False, key="dashboard_container"):
+    st.title("📊 Dashboard de Alocação de Gasistas")
+    
+    col1, col2, col3 = st.columns([8, 2, 3])
+
     with col1:
-        search_query = st.text_input(
-            label="",
-            placeholder="Pesquisar Gasista..."
-        )
+        search_query = st.text_input(label="", placeholder="Pesquisar Gasista...")
     with col2:
+        st.markdown("<div style='height: 28px;'></div>", unsafe_allow_html=True)
         filtro = st.button("Filtro")
     with col3:
+        st.markdown("<div style='height: 28px;'></div>", unsafe_allow_html=True)
         gerar_aloc = st.button("Gerar Alocação")
 
     # Exemplo de dados
     data = [
         {"Gasista": "Cleiton", "Zona": "023", "Home Base": "Rua M.M.D.C", "Status": "OCUPADO", "Chamado": "0987653"},
-        {"Gasista": "Cleiton", "Zona": "023", "Home Base": "Rua M.M.D.C", "Status": "LIVRE",   "Chamado": "---"},
-        {"Gasista": "Cleiton", "Zona": "023", "Home Base": "Rua M.M.D.C", "Status": "OCUPADO", "Chamado": "0988888"},
-        {"Gasista": "Cleiton", "Zona": "023", "Home Base": "Rua M.M.D.C", "Status": "LIVRE",   "Chamado": "---"},
+        {"Gasista": "Vitor", "Zona": "030", "Home Base": "Rua ali", "Status": "LIVRE", "Chamado": "---"},
+        {"Gasista": "Roberto", "Zona": "010", "Home Base": "Rua paca", "Status": "OCUPADO", "Chamado": "0986888"},
+        {"Gasista": "Guilherme", "Zona": "078", "Home Base": "Rua pequepe", "Status": "LIVRE", "Chamado": "---"},
     ]
+
     df = pd.DataFrame(data)
     df.columns = [c.upper() for c in df.columns]  # Colunas em maiúsculo
 
