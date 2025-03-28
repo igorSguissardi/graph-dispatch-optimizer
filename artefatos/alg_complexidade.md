@@ -126,13 +126,30 @@ O gasista 0 foi designado para o atendimento 2; o gasista 1 foi designado para o
 &emsp;Este é link do simulador:<br>
 http://sephlietz.com/gale-shapley/
 
+Esse são os parâmetros utilizados no simulador:
+
+<div align="center">
+
+<sub>Figura 1 - Parâmetros utilizados no simulador</sub>
+
+<img src="assets\docsGerais\SetupSimulação.png"  class="img-responsive" alt="parâmetros simulação" width="400">
+
+<sup>Fonte: Material produzido pelos autores 2025</sup>
+</div>
+
 Esse é o resultado do simulador:
+<div align="center">
 
-… prints do simulador…
+<sub>Figura 1 - Parâmetros utilizados no simulador</sub>
 
-&emsp;Dessa forma, demonstrasse que ambos chegaram ao mesmo resultado de alocação, tendo em vista que o simulador controle está correto, a nossa aplicação também está correta.
+<img src="assets\docsGerais\resultados.png"  class="img-responsive" alt="parâmetros simulação" width="400">
+
+<sup>Fonte: Material produzido pelos autores 2025</sup>
+</div>
+
+&emsp;O gasista 0 foi designado para o atendimento 2; o gasista 1 foi designado para o atendimento 1; O gasista 2 foi designado para o atendimento 0. Assim como o resultado obtido na nossa implementação.
+&emsp;Dessa forma, demonstrasse que ambos chegaram ao mesmo resultado de alocação, tendo em vista que o simulador controle está tem um resultado correto, a nossa aplicação também está correta.
  
-
 ## Comparações 
 
 ## Pior e Melhor Caso
@@ -140,7 +157,24 @@ Esse é o resultado do simulador:
 # Ajustes e complexidade
 
 ## Ajustes
-Um dos ajustes feitos no algorímo é que utilizamos a lista de afinidade 
+
+&emsp;O algoritmo implementado no projeto é muito parecido com a literatura clássica, e quase não fizemos adaptações a ele, no entanto, existe um ajuste que é relevante ser citado, que é a forma na qual utilizamos a lista de preferências das duas partes envolvidas no algoritmo.
+
+### Funcionamento padrão
+
+&emsp;Explicando mais sobre o estilo clássico de funcionamento, o algoritmo Gale-Shapley utiliza a lista de preferência como um elemento central para definir as prioridades de cada participante na busca por uma combinação estável. Na prática, cada indivíduo organiza uma lista com os possíveis parceiros em ordem de preferência, de forma que os candidatos mais desejados apareçam no topo.
+
+&emsp;Durante o funcionamento do algoritmo, os participantes de um dos grupos iniciam o processo de "propostas" aos parceiros preferenciais, começando pelo primeiro da sua lista. Se o parceiro proposto ainda não estiver comprometido, a união é estabelecida; caso contrário, ele avalia o novo candidato comparando-o com o atual compromisso. Se o novo candidato for considerado mais adequado de acordo com os seus critérios de preferência, ele aceita a nova proposta, e o antigo parceiro torna-se disponível para novas propostas. Este ciclo se repete até que todos os elementos de um dos grupos tenham sido emparelhados de maneira que nenhuma troca de parceiros beneficie ambos os lados, garantindo assim a estabilidade do resultado.
+
+### Nossa aplicação
+
+&emsp;Para que o algoritmo fosse adequado ao nosso projeto, fizemos com que duas listas de preferência sejam criadas com base nos custos calculados entre elas. Primeiramente, teremos estes dois lados que irão escolher seus “parceiros estáveis”, um dos lados são os gasistas, que vão escolher primeiro seus ‘parceiros’ e por isso terão melhores resultados na sua lista de preferências (seus parceiros estarão mais bem alocados na lista de preferência, comparando com as alocações dos chamados), o outro lado são os chamados, que também tem a sua lista de preferências com os seus gasistas preferidos.
+
+&emsp;A lista de preferências é constituída da seguinte forma, os custos de designação são calculados entre todos os gasistas e chamados que entram na conta, ou seja, adicionamos os custos de um gasista ser deslocado para todos os diferentes chamados e isso ocorre com todos os gasistas. A lista de preferências é construída de forma crescente com os custos, o chamado preferido pelo gasista é o que tem menor custo, o menos preferido é o que tem maior custo. Da mesma forma, a lista de preferências das chamadas está organizada em ordem crescente, com o menor custo de deslocamento do gasista sendo o seu preferido, e o com maior custo sendo o seu menos preferido, e entre esses dois extremos da lista estão todos os outros custos organizados em ordem crescente.
+
+&emsp;Diante disso, esse é o ajuste que fizemos ao nosso algoritmo. Esse tipo de organização das preferências e cálculo de custos fez com que o nosso algoritmo pudesse funcionar nesse cenário de aplicação do projeto. Essas adaptações acabam funcionando bem e conseguem rodar um resultado satisfatório de designação do gasista ao chamado.
+
+
 
 ## Análise de Complexidade
 Foi feita alguma modificassão que altere isso?
