@@ -96,12 +96,14 @@ with st.container(key="map_container"):
         ).add_to(map_object)
 
     if "markers" not in st.session_state:
-        st.session_state.markers = [
-            {"loc": [-23.55, -46.63], "nome": "Cleiton", "homebase": "Rua Abubble"},
-            {"loc": [-23.56, -46.65], "nome": "Exemplo", "homebase": "Outro lugar"},
-        ]
+        st.session_state.markers = []
 
-    if st.button("GERAR HOMEBASES"):
+    if "df_homebases" not in st.session_state:
+        st.session_state.df_homebases = pd.DataFrame()
+
+    gerar, limpar, salvar = st.columns(3)
+
+    if gerar.button("GERAR HOMEBASES"):
         try:
             # Gera as homebases e obtém o DataFrame diretamente
             df_homebases = gerar_homebases()
@@ -120,6 +122,18 @@ with st.container(key="map_container"):
             st.success("Markers atualizados com os dados do DataFrame!")
         except Exception as e:
             st.error("Erro ao gerar homebases: " + str(e))
+
+    if limpar.button("LIMPAR HOMEBASES"):
+        st.session_state.markers = []
+        st.session_state.df_homebases = None
+        st.success("Homebases limpas com sucesso!")
+
+    salvar.download_button(
+        label="BAIXAR HOMEBASES",
+        data=st.session_state.df_homebases.to_csv(index=False),
+        file_name="homebases.csv",
+        mime="text/csv"
+    )        
 
     # Cria o mapa base
     m = folium.Map(location=[-23.55, -46.63], zoom_start=12)
