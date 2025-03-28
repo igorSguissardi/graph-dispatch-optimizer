@@ -31,7 +31,7 @@ public class AllocationsController {
     public static CalculateBestAllocation calcBestAlocHA = new CalculateBestAllocation();
     public static com.gale_shapley_algorithm.UseCases.CalculateBestAllocation calcBestAlocGS = new com.gale_shapley_algorithm.UseCases.CalculateBestAllocation();
 
-    private static final int limitMatix =2;
+    private static final int limitMatix = 6;
 
     @GetMapping("/allocations/hungarian-algorithm")
     public ArrayList<Allocation> HungarianAlgorithm() {
