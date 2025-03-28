@@ -125,7 +125,7 @@ with st.container(key="map_container"):
 
     if limpar.button("LIMPAR HOMEBASES"):
         st.session_state.markers = []
-        st.session_state.df_homebases = None
+        st.session_state.df_homebases = pd.DataFrame()
         st.success("Homebases limpas com sucesso!")
 
     salvar.download_button(
