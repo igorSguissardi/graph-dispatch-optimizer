@@ -8,7 +8,7 @@
 
 ## O que são algorítmos gráficos?
 
-&emsp;Um algoritmo de grafos consiste em um conjunto de instruções ou um procedimento elaborado para solucionar um problema ou executar uma tarefa em uma estrutura de dados de grafo. Essas ferramentas computacionais são extremamente valiosas em uma vasta gama de aplicações onde os dados são naturalmente representados como um grafo, alguns exemplos de aplicações envolvem pontos em mapas, aplicações em tubulações complexas e otimizaçãop de caminhos de entrega de produtos. Em essência, os algoritmos de grafos resolvem problemas como encontrar o caminho mais curto entre dois pontos ou identificar máximo fluxo de elementos dentro de uma rede.
+&emsp;Um algoritmo de grafos consiste em um conjunto de instruções ou um procedimento elaborado para solucionar um problema ou executar uma tarefa em uma estrutura de dados de grafo. Essas ferramentas computacionais são extremamente valiosas em uma vasta gama de aplicações onde os dados são naturalmente representados como um grafo, alguns exemplos de aplicações envolvem pontos em mapas, aplicações em tubulações complexas e otimização de caminhos de entrega de produtos. Em essência, os algoritmos de grafos resolvem problemas como encontrar o caminho mais curto entre dois pontos ou identificar máximo fluxo de elementos dentro de uma rede.
 
 &emsp;Os algoritmos de designação, que são o tipo de algoritmos utilizados no projeto, lidam com o problema de encontrar uma correspondência ótima ou estável entre dois conjuntos de nós em um grafo. Suas aplicações incluem alocação de recursos, atribuição de tarefas e problemas de correspondência em diversos domínios. O objetivo principal dos algoritmos de designação  é estabelecer uma correspondência um-para-um (ou, as vezes,  muitos-para-muitos) entre entidades com base em determinados critérios, buscando o melhor resultado possível (ótimo) ou um arranjo mutuamente aceitável (estável). 
 
@@ -28,7 +28,7 @@
 
 ## Testes
 
-&emsp;Para demonstrar evidências de testes que foram executados pela equipe e que comprovam que as respostas geradas pelo algoritmo estão corretas foram rodados teste de comparação do algorítmo implementado no projeto e um algoritmo controle, para ser gerada a comparação. Rodamos o algorito Gale Shapley que foi implementado no projeto e também rodamos o mesmos dados em um simulador online que roda o Gale Shapley.
+&emsp;Para demonstrar evidências de testes que foram executados pela equipe e que comprovam que as respostas geradas pelo algoritmo estão corretas foram rodados teste de comparação do algorítmo implementado no projeto e um algoritmo controle, para ser gerada a comparação. Rodamos o algoritmo Gale Shapley que foi implementado no projeto e também rodamos o mesmos dados em um simulador online que roda o Gale Shapley.
 
 &emsp;Para que o algoritmo implementado no projeto fosse utilizado nesse teste de comparações, a matriz limite de entrada de dados foi definida como uma matriz quadrada de ordem 3, a qual continha três gasistas diferentes e três chamados diferentes, com todas as possibilidades de custos ja calculadas. Esses mesmos dados foram testados no simulador do Gale Shapley. Na nossa aplicação, esse foi o resultado em formato .Json:
 
@@ -121,7 +121,7 @@ gasista    atendimento
 ```
 O gasista 0 foi designado para o atendimento 2; o gasista 1 foi designado para o atendimento 1; O gasista 2 foi designado para o atendimento 0.
 
-&emsp;Como referência controle, para ser comparado com a nossa aplicação do algoritmo, utilizamos um simulador online de Gale Shapley chamado Sephlietz. Também, é  bomssaltar que foram passados os mesmos dados de gasista e atendimentos para o simulador e a aplicação no nosso projeto. Outro ponto, é que a lista de preferência no simulador foi calculada manualmente por nós da equipe, essa lista de preferência é criada em forma crescente em relação ao custo,o atendimento preferido do gasista é aquele com menor custo, e menos preferido é o que contém o maior custo, da mesma forma foi feita a matriz de preferência dos atendimento em relação aos gasistas, o gasista que contém o menor custo de designação é o primeiro da lista de preferência e o gasista com maior custo de designação é o último.
+&emsp;Como referência controle, para ser comparado com a nossa aplicação do algoritmo, utilizamos um simulador online de Gale Shapley chamado Sephlietz. Também, é  bom ressaltar que foram passados os mesmos dados de gasista e atendimentos para o simulador e a aplicação no nosso projeto. Outro ponto, é que a lista de preferência no simulador foi calculada manualmente por nós da equipe, essa lista de preferência é criada em forma crescente em relação ao custo, o atendimento preferido do gasista é aquele com menor custo, e menos preferido é o que contém o maior custo, da mesma forma foi feita a matriz de preferência dos atendimento em relação aos gasistas, o gasista que contém o menor custo de designação é o primeiro da lista de preferência e o gasista com maior custo de designação é o último.
 
 &emsp;Este é link do simulador:<br>
 http://sephlietz.com/gale-shapley/
@@ -132,7 +132,7 @@ Esse são os parâmetros utilizados no simulador:
 
 <sub>Figura 1 - Parâmetros utilizados no simulador</sub>
 
-<img src="assets\docsGerais\SetupSimulação.png"  class="img-responsive" alt="parâmetros simulação" width="400">
+<img src="assets\docsGerais\SetupSimulação.png"  class="img-responsive" alt="parâmetros simulação" width="800">
 
 <sup>Fonte: Material produzido pelos autores 2025</sup>
 </div>
@@ -140,14 +140,14 @@ Esse são os parâmetros utilizados no simulador:
 Esse é o resultado do simulador:
 <div align="center">
 
-<sub>Figura 1 - Parâmetros utilizados no simulador</sub>
+<sub>Figura 2 - Resultados do simulador</sub>
 
 <img src="assets\docsGerais\resultados.png"  class="img-responsive" alt="parâmetros simulação" width="400">
 
 <sup>Fonte: Material produzido pelos autores 2025</sup>
 </div>
 
-&emsp;O gasista 0 foi designado para o atendimento 2; o gasista 1 foi designado para o atendimento 1; O gasista 2 foi designado para o atendimento 0. Assim como o resultado obtido na nossa implementação.
+&emsp;O gasista 0 foi designado para o atendimento 2; o gasista 1 foi designado para o atendimento 1; O gasista 2 foi designado para o atendimento 0. Assim como o resultado obtido na nossa implementação. <br>
 &emsp;Dessa forma, demonstrasse que ambos chegaram ao mesmo resultado de alocação, tendo em vista que o simulador controle está tem um resultado correto, a nossa aplicação também está correta.
  
 
@@ -183,7 +183,7 @@ A tabela a seguir apresenta os custos da atribuição conforme os algoritmos de 
 - Como o **parceiro trocou os trabalhadores das notas 1 e 2**, o **custo total pode ser diferente**.
 - Os métodos **Húngaro e Gale-Shapley minimizaram os custos de forma idêntica**.
 
-# Pior e Melhor Caso
+# Análises de Complexidade
 
 ## Introdução à Análise de Complexidade
 
@@ -201,27 +201,42 @@ A tabela a seguir apresenta os custos da atribuição conforme os algoritmos de 
 
 &emsp;O Algoritmo Gale-Shapley, tem como proposta resolver o problema do casamento estável e tem uma complexidade de **$O(n^2)$** que independe da configuração inicial dos dados.
 
-- **Melhor Caso ($Ω(n^2)$)**: Ocorre quando as preferências são perfeitamente ordenadas e o emparelhamento é encontrado com o menor número possível de propostas.
-- **Pior Caso ($O(n^2)$)**: Mesmo nas piores condições, onde cada agente precisa percorrer toda a lista de preferência antes de encontrar um emparelhamento estável, a complexidade permanece $O(n^2)$.
-- **Caso Médio ($Θ(n^2)$)**: Em entradas de dados aleatórias, o algoritmo segue o mesmo caminho de execução, mantendo-se dentro da mesma complexidade.
+### Melhor Caso
+- **($Ω(n^2)$)**: Ocorre quando as preferências são perfeitamente ordenadas e o emparelhamento é encontrado com o menor número possível de propostas.
 
-Apesar de mais rápido o algoritmo Gale-Shapley não garante a solução ótima, mas sim uma solução estável, o que pode ser mais interessante em alguns casos.
+&emsp;O melhor caso, é situação em que os candidatos possuem listas de preferência ordenadas de forma exata, ou seja, o primeiro candidato de cada lista acaba sendo o par ideal para o outro lado. Assim, na primeira rodada de propostas, cada agente propõe e é imediatamente aceito pelo parceiro que está no topo da sua lista, resultando num emparelhamento estável sem a necessidade de repetições ou recusas.
 
-## Complexidade da Geração da Matriz de Custo
 
-&emsp;Para a execução dos algoritmos há necessidade de gerarmos os dados de relacionamento entre os pontos. No contexto do nosso projeto a geração da matriz de custo ocorre a partir de uma equação que leva em conta diversos fatores como distancia e coeficientes de zona e gravidade. A complexidade da geração da matriz de custo é de **$O(n^2)$**.
+### Pior Caso 
+- **($O(n^2)$)**: Mesmo nas piores condições, onde cada agente precisa percorrer toda a lista de preferência antes de encontrar um emparelhamento estável, a complexidade permanece $O(n^2)$.
 
-## Ajustes
+&emsp; Um exemplo do pior caso seria quando os candidatos do primeiro grupo têm, em suas listas, todos os membros do segundo grupo em ordem inversa ao desejado, fazendo com que cada proposta seja inicialmente recusada até que se chegue à última opção disponível
+
+### Caso Médio 
+
+- **($Θ(n^2)$)**: Em entradas de dados aleatórias, o algoritmo segue o mesmo caminho de execução, mantendo-se dentro da mesma complexidade.
+
+&emsp;No caso médio, as listas de preferência são formadas de maneira aleatória. Aqui, o algoritmo ainda realiza, em geral, O(n²) operações, mas com um fluxo de execução misto, onde alguns agentes encontram seus parceiros favoráveis nas primeiras tentativas, enquanto outros precisam propor para vários candidatos antes de encontrar um encaixe estável.
+
+Apesar de mais rápido o algoritmo Gale-Shapley não garante a solução ótima, mas sim uma solução estável, o que pode ser mais interessante em alguns casos com grande entrada de dados para alocação, por exemplo.
+
+## Complexidade da Geração das Matrizes de Custo
+
+&emsp;Para a execução dos algoritmos há necessidade de gerarmos os dados de relacionamento entre os pontos. No contexto do nosso projeto a geração das matrizes de custo ocorre a partir de uma equação que leva em conta diversos fatores como distancia e coeficientes de zona e gravidade. Também, é bom ressaltar que as matrizes de custo utilizada no Algoritmo Gale Shapley é composta pelas listas de preferência, e pelos arrays que contém todos os gasistas e atendimentos utilizados no cálculo, enquanto o algoritmo Húngaro utiliza apenas uma matriz de custo que contém  os custo das designações entre os gasistas e os chamados.
+ 
+&emsp;No entanto, a complexidade da geração das matriz de custo é de **$O(n^2)$** para ambos os algoritmos.
+
+# Ajustes
 
 &emsp;O algoritmo implementado no projeto é muito parecido com a literatura clássica, e quase não fizemos adaptações a ele, no entanto, existe um ajuste que é relevante ser citado, que é a forma na qual utilizamos a lista de preferências das duas partes envolvidas no algoritmo.
 
-### Funcionamento padrão
+## Funcionamento padrão
 
 &emsp;Explicando mais sobre o estilo clássico de funcionamento, o algoritmo Gale-Shapley utiliza a lista de preferência como um elemento central para definir as prioridades de cada participante na busca por uma combinação estável. Na prática, cada indivíduo organiza uma lista com os possíveis parceiros em ordem de preferência, de forma que os candidatos mais desejados apareçam no topo.
 
 &emsp;Durante o funcionamento do algoritmo, os participantes de um dos grupos iniciam o processo de "propostas" aos parceiros preferenciais, começando pelo primeiro da sua lista. Se o parceiro proposto ainda não estiver comprometido, a união é estabelecida; caso contrário, ele avalia o novo candidato comparando-o com o atual compromisso. Se o novo candidato for considerado mais adequado de acordo com os seus critérios de preferência, ele aceita a nova proposta, e o antigo parceiro torna-se disponível para novas propostas. Este ciclo se repete até que todos os elementos de um dos grupos tenham sido emparelhados de maneira que nenhuma troca de parceiros beneficie ambos os lados, garantindo assim a estabilidade do resultado.
 
-### Nossa aplicação
+## Nossa aplicação
 
 &emsp;Para que o algoritmo fosse adequado ao nosso projeto, fizemos com que duas listas de preferência sejam criadas com base nos custos calculados entre elas. Primeiramente, teremos estes dois lados que irão escolher seus “parceiros estáveis”, um dos lados são os gasistas, que vão escolher primeiro seus ‘parceiros’ e por isso terão melhores resultados na sua lista de preferências (seus parceiros estarão mais bem alocados na lista de preferência, comparando com as alocações dos chamados), o outro lado são os chamados, que também tem a sua lista de preferências com os seus gasistas preferidos.
 
@@ -229,11 +244,4 @@ Apesar de mais rápido o algoritmo Gale-Shapley não garante a solução ótima,
 
 &emsp;Diante disso, esse é o ajuste que fizemos ao nosso algoritmo. Esse tipo de organização das preferências e cálculo de custos fez com que o nosso algoritmo pudesse funcionar nesse cenário de aplicação do projeto. Essas adaptações acabam funcionando bem e conseguem rodar um resultado satisfatório de designação do gasista ao chamado.
 
-
-
-## Análise de Complexidade
-Foi feita alguma modificassão que altere isso?
-Tem que entender e explicar a complexidade.'
-Falar como a complexidade do projeto foi aplicado no nosso texto.
-Fale se alguma adaptação foi feita.
 
