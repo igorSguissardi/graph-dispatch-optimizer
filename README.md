@@ -12,7 +12,7 @@ Repositório do grupo 2025-1A-T11-CC05-G03
     <tr>
         <td>
             <a href="https://www.inteli.edu.br/">
-                <img src="./artefatos/assets/logos/logo_inteli_branco.png" alt="Inteli - Instituto de Tecnologia e Liderança" border="0" width="20%">
+                <img src="./artefatos/assets/logos/logo_inteli.png" alt="Inteli - Instituto de Tecnologia e Liderança" border="0" width="20%">
             </a>
         </td>
     </tr>
@@ -20,7 +20,7 @@ Repositório do grupo 2025-1A-T11-CC05-G03
 
 # Introdução
 
-Este é um dos repositórios do projeto de alunos do Inteli em parceria com a Vale no 1º semestre de 2025. Este projeto está sendo desenvolvido por alunos do Módulo 5 do curso de Ciência da Computação.
+Este é um dos repositórios do projeto de alunos do Inteli em parceria com a Comgás no 1º semestre de 2025. Este projeto está sendo desenvolvido por alunos do Módulo 5 do curso de Ciência da Computação.
 
 
 # Projeto: Roteirização de Equipes de Emergência para Distribuição de Gasistas em Pontos de Demanda
@@ -55,7 +55,10 @@ Todo o código se encontra dentro da pasta /apps
 - Baixe o repositório:
   `git clone https://github.com/Inteli-College/2025-1A-T11-CC05-G03.git`
 - Acesse a pasta /app
-- Através de uma IDE de código com as devidas extensões instaladas, execute o arquivo `apps/comgas-modelo/src/main/java/inteli/Application.java` clicando em `run`
+- Recomendamos o uso da IDE **IntelliJ IDEA** (Community ou Ultimate), com suporte a projetos **Maven** e **Java 11+**.
+- Certifique-se de que a extensão **Java Language Support** esteja habilitada.
+- Com a IDE aberta, navegue até o arquivo `apps/comgas-modelo/src/main/java/inteli/Application.java` e clique em `run`.
+
 
 # Releases
 
@@ -85,4 +88,4 @@ Todo o código se encontra dentro da pasta /apps
 
 <img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/cc.svg?ref=chooser-v1"><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/by.svg?ref=chooser-v1"><p xmlns:cc="http://creativecommons.org/ns#" xmlns:dct="http://purl.org/dc/terms/">
 
-<a property="dct:title" rel="cc:attributionURL">Dell Vale</a> by <a rel="cc:attributionURL dct:creator" property="cc:attributionName">Inteli, <a href="https://www.linkedin.com/in/igor-sguissardi/">Igor Sguissardi</a>,* <a href="https://www.linkedin.com/in/lucas-ramenzoni-jorge-083770302/">Lucas Ramenzoni</a>, <a href="https://www.linkedin.com/in/felipe-elgenneni/">Felipe Elgennenu</a>, <a href="https://www.linkedin.com/in/pedro-auler-a3b23021a/">Pedro Auler</a></a> is licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener noreferrer" style="display:inline-block;">Attribution 4.0 International</a>.</p>
+<a property="dct:title" rel="cc:attributionURL">Comgás</a> by <a rel="cc:attributionURL dct:creator" property="cc:attributionName">Inteli, <a href="https://www.linkedin.com/in/igor-sguissardi/">Igor Sguissardi</a>,* <a href="https://www.linkedin.com/in/lucas-ramenzoni-jorge-083770302/">Lucas Ramenzoni</a>, <a href="https://www.linkedin.com/in/felipe-elgenneni/">Felipe Elgennenu</a>, <a href="https://www.linkedin.com/in/pedro-auler-a3b23021a/">Pedro Auler</a></a> is licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener noreferrer" style="display:inline-block;">Attribution 4.0 International</a>.</p>

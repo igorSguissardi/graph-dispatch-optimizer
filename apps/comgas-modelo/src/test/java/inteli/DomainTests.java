@@ -49,7 +49,7 @@ public class DomainTests {
         Address address = new Address(333333L, 444444L, zone);
         Homebase Homebase = new Homebase(2, address);
         
-        Worker worker = new Worker("João", "Leste", LocalTime.parse("2024-03-31T23:30:00.000Z"), LocalTime.parse("2024-03-31T23:30:00.000Z"), Homebase);
+        Worker worker = new Worker(0, "João", "Leste", LocalTime.parse("2024-03-31T23:30:00.000Z"), LocalTime.parse("2024-03-31T23:30:00.000Z"), Homebase);
         
         // Verifica os atributos do Worker
         assertEquals("João", worker.getName());
@@ -68,10 +68,10 @@ public class DomainTests {
         Zone zoneWorker = new Zone("Centro", 5);
         Address workerAddress = new Address(777777L, 888888L, zoneWorker);
         Homebase Homebase = new Homebase(3, workerAddress);
-        Worker worker = new Worker("Maria", "Centro", LocalTime.parse("2024-03-31T23:30:00.000Z"), LocalTime.parse("2024-03-31T23:30:00.000Z"), Homebase);
+        Worker worker = new Worker(0,"Maria", "Centro", LocalTime.parse("2024-03-31T23:30:00.000Z"), LocalTime.parse("2024-03-31T23:30:00.000Z"), Homebase);
         
         // Cria um Service com os dados
-        Service service = new Service("2024-03-31T23:30:00.000Z", 1100L, 1200L, 101, "Manutenção", "Região 1", "Concluído", 2, address);
+        Service service = new Service("2024-03-31T23:30:00.000Z", 1100L, 1200L, 101, "Manutenção", "Região 1", "Concluído", 2, address, "01");
         
         // Verifica os atributos do Service
         assertEquals(LocalTime.parse("2024-03-31T23:30:00.000Z"), service.getOccurrenceDate());

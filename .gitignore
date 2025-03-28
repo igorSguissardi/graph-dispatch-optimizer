@@ -11,3 +11,4 @@ npm_debug.log
 
 __pycache__
 *.pyc
+requirements.txt 

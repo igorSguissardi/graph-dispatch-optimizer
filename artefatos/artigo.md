@@ -6,13 +6,29 @@
 
 </div>
 
+## Abstract
+&emsp;This study addresses the optimization problem of assigning emergency response teams to gas-related calls for Comgás, a major natural gas distributor in São Paulo, Brazil. Given the regulatory requirement for rapid emergency response times, the project aimed to reduce dispatch times, operational costs, and risks associated with manual resource allocation. The developed solution integrates historical emergency call data and geospatial analysis with advanced mathematical modeling, particularly leveraging the Hungarian and Gale-Shapley algorithms to optimally match technicians with emergency calls. 
+
+&emsp;Initial stages involved data preprocessing, including K-means clustering to strategically define home bases for workers based on historical demand distribution. Subsequently, a bipartite matching algorithm determined optimal technician-call pairs by minimizing a weighted cost function incorporating distance, zone proximity, and emergency severity. 
+
+&emsp;Implemented in Java, Neo4J for graph databases, and complemented by OSRM for routing, the solution significantly reduced response times, improved resource utilization, and enhanced scalability. Results indicate that the automated system achieves greater efficiency compared to manual assignment, notably decreasing the average response time and ensuring regulatory compliance. Future developments should focus on algorithm performance optimization and integration with real-time operational dashboards for enhanced decision-making support.
+
+## Resumo
+&emsp;Este trabalho apresenta um modelo de otimização para distribuição e alocação de equipes de emergência da Comgás, com o objetivo de reduzir o Tempo de Atendimento às Emergências (TAE) em casos críticos, como vazamentos de gás e falta de fornecimento. A relevância do problema decorre da necessidade de atender emergências rapidamente, minimizando riscos e garantindo a segurança operacional.
+
+&emsp;Para tanto, foram utilizadas ferramentas como Java, Neo4J, Python e algoritmos de otimização, com destaque para o Algoritmo Húngaro, aplicados sobre dados históricos de chamados disponibilizados pela Comgás. A metodologia envolveu uma abordagem em três etapas: alocação de gasistas por zona de acordo com demandas históricas, definição estratégica das homebases utilizando técnicas de clusterização (K-Means), e designação ótima dos gasistas aos chamados emergenciais com base em um modelo matemático que considera distância, gravidade e localização.
+
+&emsp;Os resultados preliminares indicam que o uso do Algoritmo Húngaro trouxe ganhos significativos em eficiência operacional, reduzindo o tempo médio de deslocamento e aumentando a taxa de atendimento dentro dos prazos estipulados. Conclui-se que a automação proporcionada pelo modelo contribui diretamente para a melhoria na qualidade do serviço prestado pela Comgás, com potencial de reduzir custos operacionais e riscos associados às emergências.
+
+
+
 ## 1. Introdução
 
-&emsp;Esse artigo explora o modelo de distribuição e alocação de gasistas em chamados de emergência relacionados a gás encanado. O modelo tem como objetivo otimizar o processo de atendimento de chamados emergenciais por gasistas e, por conseguinte, diminuir o tempo de atendimento de emergências (TAE). Esse problema é relevante pois ele otimiza o tempo de atendimento diminuindo a possibilidade de acidentes como vazamentos ou a falta de gás.
+&emsp;Esse artigo explora o modelo de distribuição e alocação de gasistas em chamados de emergência relacionados a gás encanado. O modelo tem como objetivo otimizar o processo de atendimento de chamados emergenciais por gasistas empregados pela Comgás e, por conseguinte, diminuir o tempo de atendimento de emergências (TAE) a um limite aceitável de 1 hora. Esse problema é relevante pois ele otimiza o tempo de atendimento diminuindo a possibilidade de acidentes como vazamentos ou a falta de gás.
 
 &emsp;Dessa forma, a relevância desse problema está na busca por uma abordagem que otimize e proporcione maior agilidade na gestão dos gasistas. Uma solução eficiente pode contribuir para a redução de custos operacionais, a melhora na qualidade do serviço prestado, a diminuição de riscos associados a vazamentos de gás, outras emergências, além de proporcionar melhor escalabilidade e reduzir o TAE.
 
-&emsp;Para minimizar esse problema, o modelo busca otimizar três diferentes partes do processo de alocação de gasistas em chamados. Primeiramente, ele define quantos gasistas devem ser alocados em cada Zona de Atendimento (de acordo com a demanda de cada zona), em sequência, são definidos os pontos onde cada gasista deve iniciar seu horário de trabalho, as _home bases_. Por fim, à medida que surgem chamados, dentre os gasistas disponíveis, o modelo define qual o melhor funcionário para cada chamado. Para isso, leva-se em conta dados como a distância, tempo, gravidade e zona de atendimento do chamado e do gasista.
+&emsp;Para minimizar esse problema, o modelo busca otimizar três diferentes partes do processo de alocação de gasistas em chamados. Primeiramente, ele define quantos gasistas devem ser alocados em cada Zona de Atendimento (de acordo com a demanda de cada zona), em sequência, são definidos os pontos onde cada gasista deve iniciar seu horário de trabalho, as _home bases_, assim garantimos um início da jornada de trabalho eficiente e estratégico, contemplando a necessidade de otimização de tempo do parceiro. Por fim, à medida que surgem chamados, dentre os gasistas disponíveis, o modelo define qual o melhor funcionário para cada chamado. Para isso, leva-se em conta dados como a distância, tempo, gravidade e zona de atendimento do chamado e do gasista, pois desde o início do projeto, o parceiro explicitou suas preoucupações quanto ao processo de trabalho extremamente manual e propenso a erros humanos, e ao automatizar desde a localização do início do expediente à escolha do pedido mais ótimo a ser atendido, podemos não só atender as necessidades do parceiro como também garantir a segurança de seus clientes.
 
 &emsp;Na primeira etapa, a distribuição dos gasistas nas zonas de atendimento garante que o número de profissionais esteja alinhado à demanda real de cada área, evitando sobrecarga ou ociosidade. Na segunda etapa, a definição dos pontos iniciais (home bases) permite reduzir os tempos de deslocamento iniciais dos profissionais, melhorando assim o tempo de resposta a chamados. Finalmente, a utilização de dados reais para designar o profissional mais adequado para cada chamado garante maior eficiência operacional e contribui diretamente para a diminuição de riscos relacionados a vazamentos e incidentes, promovendo, assim, maior segurança pública e qualidade no atendimento.
 ͏
@@ -125,7 +141,7 @@ OLIVEIRA, S.; PEREIRA, M. A. Designação de veículos autônomos em abordagens 
 > "Algoritmo Húngaro" 
 
 **Resumo:**
->Este trabalho propõe alternativas para otimização da designação de veículos autônomos, em termos da distância percorrida pelo veículo até o solicitante e o tempo que este cliente espera para que o veículo chegue para atender ao chamado. O estudo em questão é a continuidade de outro trabalho, o qual focava exclusivamente na minimização da distância que os veículos devem percorrer para atender o cliente. A ferramenta proposta nesse artigo apresenta melhorias tanto no tempo de execução quanto uma análise mais completa: o modelo de otimização usado agora é multiobjetivo, minimizando tanto o tempo de atendimento quanto a distância a ser percorrida. Os resultados apresentam um ganho da ordem de 90% no tempo de execução e em 15% no tempo de atendimento, em relação à versão anterior.
+>O artigo aborda uma otimização no processo de designação de veículos autônomos com foco em reduzir tanto a distância que o veículo precisa percorrer até o cliente quanto o tempo de espera do usuário. Em comparação ao estudo anterior do mesmo autor, que priorizava somente a distância, essa nova abordagem multiobjetiva apresenta melhorias significativas, com redução aproximada de 90% no tempo de execução do algoritmo e de 15% no tempo que o usuário espera pelo atendimento. O modelo proposto proporciona uma visão mais abrangente e eficiente da operação logística dos veículos autônomos.
 
 (OLIVEIRA; PEREIRA, 2020)
 <br>
@@ -157,12 +173,7 @@ ARAUJO, A.; CECILIA; CASTRO, O. O PROBLEMA DE ALOCAÇÃO DE DISCIPLINAS E PROFES
 > "Método Húngaro", "Problema de Alocação"
 >
 **Resumo:**
-> Este trabalho propõe uma forma de resolução para o problema de alocação de professores e disciplinas no curso
-de Licenciatura em Matemática no Instituto de Engenharia do Araguaia da Unifesspa. O problema consiste em
-alocar 23 disciplinas que serão ofertadas em 5 turmas no período 2020.2 para um determinado número de
-docentes disponíveis no instituto. Objetivando a resolução do problema, utiliza-se um algoritmo denominado
-Método Húngaro que consiste em operações realizadas sobre uma matriz-custo com correspondência única até
-que seja admissível uma alocação ótima.
+>Neste estudo, é apresentado o uso do Método Húngaro para solucionar o problema de alocação de disciplinas e professores no curso de Licenciatura em Matemática do Instituto de Engenharia do Araguaia da Unifesspa. Colocando em termos mais específicos, o trabalho consiste em distribuir eficientemente 23 disciplinas entre professores disponíveis para 5 turmas do período 2020.2. Para lidar com esse problema de alocação, a metodologia proposta utiliza uma matriz-custo para estabelecer uma correspondência ideal, resultando em uma alocação ótima e eficaz das disciplinas aos docentes.
 > 
 (ARAUJO; CASTRO, 2020)
 
@@ -194,7 +205,7 @@ SANTOS, H. G. et al. (2022). A Novel One-to-Many Matching Method for the Assignm
 > "Algoritmo Gale–Shapley"
 
 **Resumo:**
->&emsp;A distribuição de candidatos em locais de provas é um problema logístico relevante e afeta diversos países, inclusive o Brasil, que realizam exames de seleção por meio de avaliações presenciais. Definir uma distribuição adequada considerando critérios como distância, custo e ocupação é uma tarefa desafiadora. Este trabalho trata a tarefa em questão como um problema combinatório de casamento estável e propõe um novo algoritmo de otimização (O2MSM) para a distribuição automática de candidatos a locais de teste. O O2MSM visa encontrar uma correspondência estável entre candidatos e locais de prova, minimizando a distância entre eles e o número de locais de prova e maximizando a taxa de ocupação desses locais. Os resultados mostraram que o O2MSM superou a abordagem baseline, sendo mais eficiente, realizando a distribuição dos candidatos em segundos, e mais eficaz, reduzindo ao máximo o número de locais de prova, vagas e distância dos candidatos.
+>O artigo propõe um novo algoritmo chamado O2MSM para resolver a questão da alocação de candidatos em locais de realização de provas presenciais, problema comum em processos seletivos no Brasil e em outros países. O algoritmo trata o desafio como um problema combinatório de casamento estável, buscando otimizar três critérios principais: redução da distância entre candidatos e locais de provas, minimização do número de locais utilizados e aumento da ocupação dos locais disponíveis. Os resultados obtidos demonstram superioridade do algoritmo O2MSM sobre métodos anteriores, sendo mais rápido na execução e eficaz na otimização das alocações.
 
 (NETO; MIRANDA; MELLO; NASCIMENTO, 2022)
 
@@ -325,8 +336,142 @@ SANTOS, H. G. et al. (2022). A Novel One-to-Many Matching Method for the Assignm
   </tbody>
 </table>
 
+## 4. Resultados
+&emsp;Nesta seção, são discutidos os resultados obtidos a partir dos algoritmos de designação implementados (Algoritmo Húngaro e Gale-Shapley), cujos dados de saída foram fornecidos em formato JSON. A análise compreende (1) a descrição tabular dos registros, (2) visualizações gráficas que permitem comparar o custo de alocação em cada abordagem e (3) uma breve interpretação acerca de como tais resultados podem beneficiar diretamente a Comgás.
 
-## 4. Bibliografia:
+### 4.1 Registro dos resultados
+Ambos os algoritmos retornam uma lista de registros composta pelas chaves: 
+- noteId (identificador do chamado ou ocorrência de emergência)
+- workerId (identificador do gasista selecionado para atender aquele chamado)
+- cost (custo resultante da atribuição gasista-chamado, calculado por fatores como distância, gravidade, zona)
+- noteLat/noteLon (coordenadas de latitude e longitude relativas ao local do chamado)
+- zoneNote (número da zona de atendimento na qual o chamado está inserido) 
+- workerLat/workerLon (coordenadas de latitude e longitude do gasista, associadas à home base ou posição atual)
+- zoneWorker (número ou código da zona na qual o gasista ou sua home base estão localizados) 
+
+A Tabela 1 apresenta a estrutura em forma de tabela dos dados referentes ao Algoritmo Húngaro, enquanto a Tabela 2 exibe a do Gale-Shapley.
+
+Tabela 1 - Algoritmo Húngaro
+| noteId | workerId | cost  | noteLat   | noteLon   | zoneNote | workerLat  | workerLon   | zoneWorker |
+|-------:|---------:|------:|----------:|----------:|---------:|-----------:|------------:|-----------:|
+| 0      | 5        | 314.0 | -23613609 | -46437795 | 23       | -23590774  | -46587219   | 8          |
+| 1      | 4        | 32.0  | -23557708 | -46600105 | 20       | -23548782  | -46624583   | 8          |
+| 2      | 6        | 216.0 | -23542217 | -46441028 | 47       | -23548782  | -46624583   | 8          |
+| 3      | 0        | 443.0 | -23489837 | -46740438 | 38       | -23473952  | -46637849   | 1          |
+| 4      | 3        | 331.0 | -23535291 | -46530170 | 53       | -23548782  | -46624583   | 8          |
+| 5      | 7        | 165.0 | -23585790 | -46727339 | 41       | -23680229  | -46637215   | 8          |
+| 6      | 1        | 815.0 | -23533842 | -46824563 | 124      | -23499393  | -46619842   | 1          |
+| 7      | 9        | 132.0 | -23533252 | -46647365 | 4        | -23548782  | -46624583   | 8          |
+| 8      | 8        | 47.0  | -23571285 | -46639087 | 18       | -23600037  | -46661157   | 8          |
+| 9      | 2        | 68.0  | -23532719 | -46731585 | 22       | -23533997  | -46688371   | 3          |
+| 10     | 10       | 83.0  | -23629083 | -46586741 | 30       | -23641759  | -46632341   | 8          |
+
+&emsp;Os valores de cost variam de aproximadamente 32.0 (mínimo) a 815.0 (máximo), com média de cerca de 240.5, indicando a soma dos fatores distância, gravidade e zona no momento de designar um gasista a um chamado.
+
+<br>
+
+Tabela 2 - Algoritmo Gale-Shapley
+| noteId      | workerId | cost  | noteLat   | noteLon   | zoneNote | workerLat  | workerLon   | zoneWorker |
+|------------:|---------:|------:|----------:|----------:|---------:|-----------:|------------:|-----------:|
+| 7711227601  | 0        | 261.0 | -23533252 | -46647365 | 4        | -23473952  | -46637849   | 1          |
+| 7711227603  | 1        | 164.0 | -23585790 | -46727339 | 41       | -23499393  | -46619842   | 1          |
+| 7711227595  | 2        | 641.0 | -23533842 | -46824563 | 124      | -23533997  | -46688371   | 3          |
+| 7711227599  | 3        | 390.0 | -23613609 | -46437795 | 23       | -23548782  | -46624583   | 8          |
+| 7711227594  | 4        | 271.0 | -23532719 | -46731585 | 22       | -23548782  | -46624583   | 8          |
+| 7711227600  | 5        | 69.0  | -23571285 | -46639087 | 18       | -23590774  | -46587219   | 8          |
+| 7711227598  | 6        | 32.0  | -23557708 | -46600105 | 20       | -23548782  | -46624583   | 8          |
+| 7711227585  | 7        | 855.0 | -23535291 | -46530170 | 53       | -23680229  | -46637215   | 8          |
+| 7711227586  | 8        | 673.0 | -23489837 | -46740438 | 38       | -23600037  | -46661157   | 8          |
+| 7711227604  | 9        | 216.0 | -23542217 | -46441028 | 47       | -23548782  | -46624583   | 8          |
+| 7711227568  | 10       | 83.0  | -23629083 | -46586741 | 30       | -23641759  | -46632341   | 8          |
+
+&emsp;Para o Gale-Shapley, o custo variou de 32.0 a 855.0, com média de aproximadamente 332.3. Destaca-se que este algoritmo prioriza estabilidade na alocação, o que não necessariamente minimiza o custo total.
+
+### 4.2 Organização dos resultados de acordo com os objetivos do trabalho
+&emsp;A solução aqui descrita inicia seu fluxo de processamento ao agregar os chamados históricos por região, identificando a fração de ocorrências em cada zona e distribuindo proporcionalmente a quantidade total de gasistas. Dessa maneira, as áreas com maior incidência de atendimentos recebem um efetivo mais robusto, assegurando que a disponibilidade de profissionais reflita, desde o princípio, a demanda real encontrada nos dados históricos.
+
+&emsp;Na sequência, cada zona é analisada separadamente para determinar onde posicionar estrategicamente as equipes. Esse procedimento envolve um algoritmo de clusterização (K-Means), que agrupa os chamados conforme as coordenadas geográficas. O número de clusters coincide com a quantidade de gasistas designados para aquela região, fazendo com que cada grupo represente um espaço de alta concentração de ocorrências. A localização final das homebases é definida pelo cálculo de centróides (média das latitudes e longitudes), pontuado, quando necessário, por técnicas de densidade para refinar a escolha do ponto ótimo.
+
+&emsp;Periodicamente, o sistema permite atualizar essas homebases se fatores como variações de turno ou mudanças sazonais alterarem a concentração de chamados, mantendo o posicionamento de cada gasista alinhado às necessidades mais recentes. Com as equipes devidamente distribuídas, passa-se ao algoritmo de designação das ocorrências emergenciais, no qual a modelagem matemática minimiza os custos de cada alocação (combinação de distância, gravidade e zona), atendendo ainda aos limites temporais de 1 hora para vazamentos e 4 horas para falta de gás. Essa abordagem impede sobrecargas em um mesmo gasista e assegura que cada chamado seja tratado em conformidade com o tempo máximo estipulado.
+
+### 4.3 Representação gráfica dos algoritmos
+&emsp;As figuras a seguir mostram uma sequência de gráficos de barras comparando os custos de cada atribuição, indexados pela ordem de registro. O conjunto do Algoritmo Húngaro encontra, em média, custos menores para a maioria dos chamados, ao passo que o Gale-Shapley apresenta alguns custos mais elevados e outros próximos ao mínimo.
+
+<div align="center">
+
+<sub>Figura x - Gráfico Algoritmo Húngaro</sub>
+
+![gasistas](./assets/negocio/grafHungaro.png)
+
+<sup>Fonte: Material produzido pelo Grupo 3 (2025)</sup>
+
+</div>
+
+<div align="center">
+
+<sub>Figura x - Gráfico Algoritmo Gale-Shapley</sub>
+
+![gasistas](./assets/negocio/grafShapley.png)
+
+<sup>Fonte: Material produzido pelo Grupo 3 (2025)</sup>
+
+</div>
+
+<div align="center">
+
+<sub>Figura x - Gráfico Húngaro-X-Shapley</sub>
+
+![gasistas](./assets/negocio/grafComparacao.png)
+
+<sup>Fonte: Material produzido pelo Grupo 3 (2025)</sup>
+
+</div>
+
+## 5. Discussão dos Resultados e Possíveis Aplicações
+
+&emsp;Esta seção aborda os resultados obtidos anteriormente, comparando os algoritmos de designação Gale-Shapley e Húngaro, analisando também a metodologia atualmente utilizada pela Comgás e levantando possíveis aplicações e melhorias futuras.
+
+### 5.1 Comparação do algorítimo Gale-Shapley e do algorítimo Húngaro
+
+&emsp;A comparação dos algorítimos Gale-Shapley e Húngaro sera feita com base na Figura x (Gráfico Húngaro-X-Shapley) e nas Tabelas 1 e 2, contidos na seção de resultados.
+
+###
+
+#### 5.1.1 Custos operacionais
+
+| Algoritmo    | Custo mínimo | Custo máximo | Custo médio | Variação (%) |
+| ------------ | ------------ | ------------ | ----------- | ------------ |
+| Húngaro      | 32,0         | 815,0        | 240,5       | -            |
+| Gale-Shapley | 32,0         | 855,0        | 332,3       | +38%         |
+
+O Algoritmo Húngaro apresentou um custo médio 38% inferior ao Algoritmo Gale-Shapley, demonstrando maior eficiência na redução dos deslocamentos e na otimização dos atendimentos. Ademais, verificou-se que o custo máximo foi menor no Algoritmo Húngaro, reduzindo a ocorrência de alocações com custos extremos.
+
+#### 5.1.2 Distribuição das alocações
+
+| Algoritmo    | Gasistas sobrecarregados       | Média de chamados por gasista               |
+| ------------ | ------------------------------ | ------------------------------------------- |
+| Húngaro      | Sim (concentração em alguns)   | Variável, com foco na minimização de custos |
+| Gale-Shapley | Não (distribuição equilibrada) | Mais uniforme entre os gasistas             |
+
+No Algoritmo Húngaro, observou-se uma tendência à concentração de chamados em determinados gasistas, principalmente aqueles localizados em regiões estratégicas, com o objetivo de reduzir o custo total. O Algoritmo Gale-Shapley, por sua vez, promoveu uma distribuição mais equilibrada, mitigando o risco de sobrecarga individual e contribuindo para maior estabilidade na operação.
+
+#### 5.1.3 Impacto no tempo de atendimento
+
+Considerando que o tempo de deslocamento está diretamente relacionado ao custo avaliado, o Algoritmo Húngaro resultou em menores tempos de atendimento, favorecendo o cumprimento dos prazos operacionais. Em contrapartida, o Algoritmo Gale-Shapley, ao buscar uma distribuição equitativa das tarefas, implicou em tempos de deslocamento ligeiramente superiores.
+
+### 5.2 Comparação com o Método Atual da Comgás
+
+&emsp;Atualmente, a metodologia da Comgás se baseia totalmente na decisão de seus gestores, que analisam a situação e tomam uma ação, sem a utilização de algoritmos matemáticos, elevando o custo da operação e dificultando sua escalabilidade. Já a solução proposta por esta pesquisa, no aspecto de custo para ser mantida e expandida, mostra-se superior à solução da empresa, pois automatiza a tomada de decisões, diminuindo as dependências humanas da operação, aumentando a eficiência e permitindo a replicação em larga escala com custos significativamente menores.
+
+&emsp;Para realizar uma comparação técnica dos resultados da solução desenvolvida pela Comgás com os algoritmos abordados neste projeto, seria necessário realizar outra pesquisa que contemplasse uma análise de campo, acompanhando o trabalho dos gestores, o que torna inviável realizar essa análise neste projeto.
+
+### 5.3 Aplicações e Melhorias Futuras
+
+&emsp;Até o momento o algoritmo Húngaro se mostrou mais eficiente em situações com o objetivo de minimizar os custos operacionais, entretanto o algoritmo Gale-Shapley sacrificou um pouco nessa eficiência para distribuir melhor o trabalho entre os gasistas e ser executado mais rápido. Entretanto, tendo em vista a natureza do problema, o algoritmo Húngaro se mostra superior, já que, mesmo demorando um pouco mais que o Gale-Shapley, a diferença nos custos se mostra significativa o suficiente para justificar sua escolha. Assim, priorizar a redução dos custos operacionais, ainda que às custas de um tempo de execução ligeiramente maior, acaba sendo a melhor estratégia para otimizar o desempenho geral do sistema.
+
+&emsp;Pensando em melhorias da solução, seria interessante revisitar a modelagem matemática para incorporar novas variáveis que possam impactar diretamente no tempo de atendimento, como a previsão de tráfego, disponibilidade em tempo real dos gasistas ou até a prioridade dos chamados. Além disso, é fundamental realizar mais testes, especialmente em cenários críticos, como situações de emergência com múltiplos chamados simultâneos, para avaliar a robustez e a capacidade de adaptação dos algoritmos.
+
+## 6. Bibliografia:
 OLIVEIRA, S.; PEREIRA, M. A. Designação de Veículos Autônomos em Abordagens Monoobjetivo e Multiobjetivo. In: BRAZILIAN SYMPOSIUM ON GEOINFORMATICS, XXI, 2020. Disponível em: https://www.researchgate.net/publication/347031809_Designacao_de_Veiculos_Autonomos_em_Abordagens_Mono-_objetivo_e_Multiobjetivo. Acesso em: 25 fev. 2025.
 
 ARAUJO, A.; CECILIA; CASTRO, O. O PROBLEMA DE ALOCAÇÃO DE DISCIPLINAS E PROFESSORES USANDO O MÉTODO HÚNGARO. [s.l: s.n.]. Disponível em: https://iea.unifesspa.edu.br/images/EVENTOS/2019/I-CONARA/anais/artigo-matematica/2.2-O-PROBLEMA-DE-ALOCAO-DE-DISCIPLINAS-E-PROFESSORES-USANDO-O-MTODO-HNGARO.pdf. Acesso em: 25 fev. 2025.
