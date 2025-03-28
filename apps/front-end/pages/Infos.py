@@ -97,4 +97,5 @@ with st.container(border=False, key="info_container"):
     with col1:
         st.markdown(f"<span style='color: lightgreen; font-weight: bold;'>⬤ Chamados em Atendimento: {dados['chamados_atendimento']}</span>", unsafe_allow_html=True)
     with col2:
+
         st.markdown(f"<span style='color: darkred; font-weight: bold;'>⬤ Chamados Pendentes: {dados['chamados_pendentes']}</span>", unsafe_allow_html=True)

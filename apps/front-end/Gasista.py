@@ -1,6 +1,7 @@
 import streamlit as st
 import pandas as pd
 
+
 # Configura a página do Streamlit para usar o layout "wide", que ocupa toda a largura disponível na tela.
 st.set_page_config(
     layout="wide",

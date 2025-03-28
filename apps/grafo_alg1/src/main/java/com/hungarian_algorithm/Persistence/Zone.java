@@ -18,10 +18,10 @@ import org.neo4j.driver.QueryConfig;
  */
 public class Zone {
 
-    private Driver driver;
-    static String dbUri = "neo4j://localhost";
-    static String dbUser = "neo4j";
-    static String dbPassword = "123abc!@#";
+  private Driver driver;
+  final String dbUri = "neo4j+s://5888eb18.databases.neo4j.io";
+  final String dbUser = "neo4j";
+  final String dbPassword = "LNbDsu2Zx2ZfMkOEYx3fcBELCL-t2AkLJZGmaW2WmUo";
 
     /**
      * Constrói uma instância de {@code Zone} e inicializa o driver do Neo4j.
