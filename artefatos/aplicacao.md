@@ -7,7 +7,7 @@
 - **Gale-Shapley**: para resolver problemas de pareamento estável.  
 - **Algoritmo Húngaro**: para resolver problemas de atribuição ótima.
 
-&emsp;Embora a integração com o front-end (utilizando Streamlit) não tenha sido concluída devido a problemas de conexão, a parte do back-end e a comunicação com o Neo4j estão funcionais e demonstram o processamento dos algoritmos.
+&emsp;Embora a integração com o front-end (utilizando Streamlit) não tenha sido concluída completamente devido a problemas de conexão de rotas ao backe-end, grande parte do back-end e a comunicação com o Neo4j estão funcionais e demonstram o processamento dos algoritmos.
 
 ## 2. Estrutura de Pastas
 
@@ -52,17 +52,7 @@
 
 ### Configuração do Banco de Dados
 
-Certifique-se de que o Neo4j está sendo executado e que a autenticação (usuário/senha) esteja configurada adequadamente. No arquivo `application.properties` (localizado em `src/main/resources`), defina:
-
-```properties
-spring.application.name=web_api
-spring.data.neo4j.uri=bolt://localhost:7687
-spring.data.neo4j.username=neo4j
-spring.data.neo4j.password=semgas100
-
-
-
-# Construção e Execução
+O banco de dados está deployado em nuvem e as suas credenciais ja estão corretamente escritas no projeto para que os dados sejam puxados e aplicação rode corretamente.
 
 ## Compilar o projeto
 Na raiz do projeto, onde se encontra o arquivo `pom.xml`, execute:
@@ -71,20 +61,41 @@ mvn clean install
 ```
 
 ## Iniciar a aplicação
-Ainda na mesma pasta, execute:
-```bash
-mvn spring-boot:run
+
+Você deve rodar a web api, para que as rotas sejam ativadas. Entre neste deste arquivo e rode-o:
 ```
+apps\web_api\src\main\java\com\inteli\web_api\WebApiApplication.java
+```
+
+Caso queira acessar o resultados do algoritmo acesse as seguintes portas para ver os resultados das alocações (você pode colar essa URLs no google para ver os resultados): 
+```
+http://localhost:8080/allocations/hungarian-algorithm
+
+http://localhost:8080/allocations/gale-shapley
+```
+
+OuCaso você queira rodar o projeto de forma rápida, sem puxar o arquivo pra sua máquina, acesse o Code Space do repositório do Github e rode o seguinte arquivo do projeto:
+
+``` 
+apps\web_api\src\main\java\com\inteli\web_api\WebApiApplication.java
+```
+## Front-end
+
+Para acessar o front-end rodando corretamente, você tem que ter a biclioteca Stramlit baixada no seu computador. Você consegue baixar essa library pelo Google.
+
+Para iniciar a aplicação streamlit, você deve ter rodado o passo a passo anterior, após isso rodar o front.
+Escreva no terminal:
+```
+streamlit run Gasista.py
+```
+
+
 
 ## Teste de Endpoints
 Depois de iniciada a aplicação, use uma ferramenta como **Postman** ou o navegador para testar os endpoints REST. Por exemplo:
 ```bash
 GET http://localhost:8080/zones/related?zoneId=1
 ```
-Caso ainda não existam dados reais no banco, podem-se utilizar dados mocados no serviço para fins de demonstração.
-
----
-
 ## 5. Considerações Adicionais
 
 
