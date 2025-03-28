@@ -133,11 +133,65 @@ Esse é o resultado do simulador:
 &emsp;Dessa forma, demonstrasse que ambos chegaram ao mesmo resultado de alocação, tendo em vista que o simulador controle está correto, a nossa aplicação também está correta.
  
 
-## Comparações 
+## Comparacão de Resultados: Algoritmo Húngaro vs. Gale-Shapley vs. Resultado do Parceiro
 
-## Pior e Melhor Caso
+- **Algoritmo Húngaro**: Otimiza a atribuição minimizando o custo total.
+- **Algoritmo Gale-Shapley**: Busca uma alocação estável.
+- **Resultado do Parceiro**: Implementação independente para a mesma tarefa.
 
-# Ajustes e complexidade
+## 2. Comparacão de Atribuições
+A tabela abaixo apresenta a atribuição de trabalhadores a chamados para cada método:
+
+| noteId | Húngaro (workerId) | Gale-Shapley (workerId) | Parceiro (workerId) |
+|--------|-------------------|------------------------|----------------------|
+| 0      | 0                 | 0                      | 0                    |
+| 1      | 2                 | 2                      | 1                    |
+| 2      | 1                 | 1                      | 2                    |
+
+### Observações:
+- Os algoritmos **Húngaro e Gale-Shapley produziram exatamente os mesmos resultados**.
+- O **parceiro inverteu os trabalhadores das notas 1 e 2**, alterando a distribuição.
+
+## 3. Comparacão de Custos
+A tabela a seguir apresenta os custos da atribuição conforme os algoritmos de otimização:
+
+| noteId | Húngaro (Custo) | Gale-Shapley (Custo) | Parceiro (Custo - estimado) |
+|--------|---------------|--------------------|----------------------|
+| 0      | 86            | 86                 | 86                   |
+| 1      | 31            | 31                 | ?                    |
+| 2      | 7             | 7                  | ?                    |
+
+### Observações:
+- Como o **parceiro trocou os trabalhadores das notas 1 e 2**, o **custo total pode ser diferente**.
+- Os métodos **Húngaro e Gale-Shapley minimizaram os custos de forma idêntica**.
+
+# Pior e Melhor Caso
+
+## Introdução à Análise de Complexidade
+
+&emsp;A análise de complexidade é utilizada para medir a eficiência de um algoritmo em tempo de execução e uso de memória. A complexidade é expressa usando a notação Big-O (O), que representa o melhor caso do tempo de execução, Ômega (Ω), que representa o pior caso, e Theta (Θ), que indica o caso médio. Utilizamos esse tipo de análise de complexidade para identificar possíveis melhoras dos resultados e desempenho dos algoritmos implementados no projeto.
+
+## Complexidade do Algoritmo Húngaro
+
+&emsp;O Algoritmo Húngaro tem uma complexidade variável pois depende da forma como é aplicado e dos dados utilizados. A versão baseada em listas de adjacência apresenta uma complexidade de tempo de **$O(n^3)$**, podendo chegar a **$O(n^2 log n)$** em alguns casos. Baseado na implementação do nosso projeto:
+
+- **Melhor Caso ($Ω(n^2)$)**: Em casos onde a matriz de custo já é gerada em uma configuração que nos permite encontrar de forma rápida a melhor solução.
+- **Pior Caso (O(n^3))**: Em casos que a matriz de custo se encontra em uma configuração média por assim dizer, ou seja exige mais iterações para encontrar o caminho ótimo. Isso leva o algoritmo a gastar mais tempo a complexidade.
+- **Caso Médio (Θ(n^3))**: Na maioria dos casos o algoritmo precisará percorrer toda matriz múltiplas vezes até encontrar o caso ótimo, isso leva a uma complexidade de tempo de **$O(n^3)$**.
+
+## Complexidade do Algoritmo Gale-Shapley
+
+&emsp;O Algoritmo Gale-Shapley, tem como proposta resolver o problema do casamento estável e tem uma complexidade de **$O(n^2)$** que independe da configuração inicial dos dados.
+
+- **Melhor Caso ($Ω(n^2)$)**: Ocorre quando as preferências são perfeitamente ordenadas e o emparelhamento é encontrado com o menor número possível de propostas.
+- **Pior Caso ($O(n^2)$)**: Mesmo nas piores condições, onde cada agente precisa percorrer toda a lista de preferência antes de encontrar um emparelhamento estável, a complexidade permanece $O(n^2)$.
+- **Caso Médio ($Θ(n^2)$)**: Em entradas de dados aleatórias, o algoritmo segue o mesmo caminho de execução, mantendo-se dentro da mesma complexidade.
+
+Apesar de mais rápido o algoritmo Gale-Shapley não garante a solução ótima, mas sim uma solução estável, o que pode ser mais interessante em alguns casos.
+
+## Complexidade da Geração da Matriz de Custo
+
+&emsp;Para a execução dos algoritmos há necessidade de gerarmos os dados de relacionamento entre os pontos. No contexto do nosso projeto a geração da matriz de custo ocorre a partir de uma equação que leva em conta diversos fatores como distancia e coeficientes de zona e gravidade. A complexidade da geração da matriz de custo é de **$O(n^2)$**.
 
 ## Ajustes
 Um dos ajustes feitos no algorímo é que utilizamos a lista de afinidade 
