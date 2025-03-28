@@ -3,17 +3,19 @@ package com.gale_shapley_algorithm.UseCases;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.time.LocalTime;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.gale_shapley_algorithm.GaleShapley.GaleShapley;
 import com.gale_shapley_algorithm.Persistence.Zone;
-import com.fasterxml.jackson.databind.ObjectMapper;
 
-import inteli.Service;
-import inteli.Worker;
 import inteli.DTO.Allocation;
 import inteli.DTO.RouteResponse;
 import inteli.OSRM.OSRMCalculator;
+import inteli.Service;
+import inteli.Worker;
 
 public class CalculateBestAllocation {
 
@@ -122,6 +124,20 @@ public class CalculateBestAllocation {
       allocation.cost = matrixCusto[Integer.parseInt(couple[0])][Integer.parseInt(couple[1])];
 
       allocations.add(allocation);
+    }
+
+    // imprime matriz de custo
+    try {
+      FileWriter writer = new FileWriter("matrixCusto_gale_shapley.txt");
+      for (int i = 0; i < matrixCusto.length; i++) {
+        for (int j = 0; j < matrixCusto[i].length; j++) {
+          writer.write(matrixCusto[i][j] + " ");
+        }
+        writer.write("\n");
+      }
+      writer.close();
+    } catch (IOException e) {
+      e.printStackTrace();
     }
     return allocations;
   }

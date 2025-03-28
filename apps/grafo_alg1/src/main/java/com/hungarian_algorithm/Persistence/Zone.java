@@ -12,9 +12,9 @@ import org.neo4j.driver.QueryConfig;
 public class Zone {
 
   private Driver driver;
-  static String dbUri = "neo4j://localhost";
-  static String dbUser = "neo4j";
-  static String dbPassword = "123abc!@#";
+  final String dbUri = "neo4j+s://5888eb18.databases.neo4j.io";
+  final String dbUser = "neo4j";
+  final String dbPassword = "LNbDsu2Zx2ZfMkOEYx3fcBELCL-t2AkLJZGmaW2WmUo";
 
   public Zone() {
     this.driver = GraphDatabase.driver(dbUri, AuthTokens.basic(dbUser, dbPassword));
@@ -25,7 +25,7 @@ public class Zone {
     String query = "MATCH (:Zone {id: $zoneId})-[:HAS_CURRENCY]->(related:Zone) RETURN related.id AS id";
     var result = driver.executableQuery(query)
             .withParameters(Map.of("zoneId", zoneId))
-            .withConfig(QueryConfig.builder().withDatabase("workerassignment").build())
+            .withConfig(QueryConfig.builder().withDatabase("neo4j").build())
             .execute();
 
     var records = result.records();
