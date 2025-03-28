@@ -429,15 +429,47 @@ Tabela 2 - Algoritmo Gale-Shapley
 
 ## 5. Discussão dos Resultados e Possíveis Aplicações
 
-&emsp;Essa seção aborda os resultados obtidos anteriormente, comparando os algorítimos de designação, Gale-Shapley e Húngaro, com o método utilizado pela Comgás e levanta possíveis aplicações e melhorias futuras. 
+&emsp;Esta seção aborda os resultados obtidos anteriormente, comparando os algoritmos de designação Gale-Shapley e Húngaro, analisando também a metodologia atualmente utilizada pela Comgás e levantando possíveis aplicações e melhorias futuras.
 
-### 5.1 Comparação com o Método Atual da Comgás
+### 5.1 Comparação do algorítimo Gale-Shapley e do algorítimo Húngaro
 
-&emsp;A comparação dos algorítimos Gale-Shapley e Húngaro com o método utilizado pela Comgás sera feito da seguinte maneira, cinco chamados consecutivos serão escolhidos de forma aleatória, junto dos gasistas que foram atribuídos a eles pela Comgás, desses cinco chamados será calculado o peso por meio da modelagem matemática feita para esse problema assim será calculado o custo da alocação feita pelos gestores da Comgás. Apos isso será rodado a solução do grupo com os mesmos cinco chamados e cinco gasistas, conferindo o custo da alocação, apos isso sera comparado os custos da metodologia da Comgás com ambos algorítimos.
+&emsp;A comparação dos algorítimos Gale-Shapley e Húngaro sera feita com base na Figura x (Gráfico Húngaro-X-Shapley) e nas Tabelas 1 e 2, contidos na seção de resultados.
 
-falar que a comparação pode não ser tão confiavel, pois estamos adaptando as escolhas da comgás para o custo de nossa modelagem, e que em situações reais mais variaveis podem acabar mudando esse "custo" e que tambem estamos comparando a decisão humana com um algoritimo matematico
+###
+
+#### 5.1.1 Custos operacionais
+
+| Algoritmo    | Custo mínimo | Custo máximo | Custo médio | Variação (%) |
+| ------------ | ------------ | ------------ | ----------- | ------------ |
+| Húngaro      | 32,0         | 815,0        | 240,5       | -            |
+| Gale-Shapley | 32,0         | 855,0        | 332,3       | +38%         |
+
+O Algoritmo Húngaro apresentou um custo médio 38% inferior ao Algoritmo Gale-Shapley, demonstrando maior eficiência na redução dos deslocamentos e na otimização dos atendimentos. Ademais, verificou-se que o custo máximo foi menor no Algoritmo Húngaro, reduzindo a ocorrência de alocações com custos extremos.
+
+#### 5.1.2 Distribuição das alocações
+
+| Algoritmo    | Gasistas sobrecarregados       | Média de chamados por gasista               |
+| ------------ | ------------------------------ | ------------------------------------------- |
+| Húngaro      | Sim (concentração em alguns)   | Variável, com foco na minimização de custos |
+| Gale-Shapley | Não (distribuição equilibrada) | Mais uniforme entre os gasistas             |
+
+No Algoritmo Húngaro, observou-se uma tendência à concentração de chamados em determinados gasistas, principalmente aqueles localizados em regiões estratégicas, com o objetivo de reduzir o custo total. O Algoritmo Gale-Shapley, por sua vez, promoveu uma distribuição mais equilibrada, mitigando o risco de sobrecarga individual e contribuindo para maior estabilidade na operação.
+
+#### 5.1.3 Impacto no tempo de atendimento
+
+Considerando que o tempo de deslocamento está diretamente relacionado ao custo avaliado, o Algoritmo Húngaro resultou em menores tempos de atendimento, favorecendo o cumprimento dos prazos operacionais. Em contrapartida, o Algoritmo Gale-Shapley, ao buscar uma distribuição equitativa das tarefas, implicou em tempos de deslocamento ligeiramente superiores.
+
+### 5.2 Comparação com o Método Atual da Comgás
+
+&emsp;Atualmente, a metodologia da Comgás se baseia totalmente na decisão de seus gestores, que analisam a situação e tomam uma ação, sem a utilização de algoritmos matemáticos, elevando o custo da operação e dificultando sua escalabilidade. Já a solução proposta por esta pesquisa, no aspecto de custo para ser mantida e expandida, mostra-se superior à solução da empresa, pois automatiza a tomada de decisões, diminuindo as dependências humanas da operação, aumentando a eficiência e permitindo a replicação em larga escala com custos significativamente menores.
+
+&emsp;Para realizar uma comparação técnica dos resultados da solução desenvolvida pela Comgás com os algoritmos abordados neste projeto, seria necessário realizar outra pesquisa que contemplasse uma análise de campo, acompanhando o trabalho dos gestores, o que torna inviável realizar essa análise neste projeto.
 
 ### 5.3 Aplicações e Melhorias Futuras
+
+&emsp;Até o momento o algoritmo Húngaro se mostrou mais eficiente em situações com o objetivo de minimizar os custos operacionais, entretanto o algoritmo Gale-Shapley sacrificou um pouco nessa eficiência para distribuir melhor o trabalho entre os gasistas e ser executado mais rápido. Entretanto, tendo em vista a natureza do problema, o algoritmo Húngaro se mostra superior, já que, mesmo demorando um pouco mais que o Gale-Shapley, a diferença nos custos se mostra significativa o suficiente para justificar sua escolha. Assim, priorizar a redução dos custos operacionais, ainda que às custas de um tempo de execução ligeiramente maior, acaba sendo a melhor estratégia para otimizar o desempenho geral do sistema.
+
+&emsp;Pensando em melhorias da solução, seria interessante revisitar a modelagem matemática para incorporar novas variáveis que possam impactar diretamente no tempo de atendimento, como a previsão de tráfego, disponibilidade em tempo real dos gasistas ou até a prioridade dos chamados. Além disso, é fundamental realizar mais testes, especialmente em cenários críticos, como situações de emergência com múltiplos chamados simultâneos, para avaliar a robustez e a capacidade de adaptação dos algoritmos.
 
 ## 6. Bibliografia:
 OLIVEIRA, S.; PEREIRA, M. A. Designação de Veículos Autônomos em Abordagens Monoobjetivo e Multiobjetivo. In: BRAZILIAN SYMPOSIUM ON GEOINFORMATICS, XXI, 2020. Disponível em: https://www.researchgate.net/publication/347031809_Designacao_de_Veiculos_Autonomos_em_Abordagens_Mono-_objetivo_e_Multiobjetivo. Acesso em: 25 fev. 2025.
