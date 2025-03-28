@@ -30,7 +30,7 @@
 
 &emsp;Para demonstrar evidências de testes que foram executados pela equipe e que comprovam que as respostas geradas pelo algoritmo estão corretas foram rodados teste de comparação do algorítmo implementado no projeto e um algoritmo controle, para ser gerada a comparação. Rodamos o algoritmo Gale Shapley que foi implementado no projeto e também rodamos o mesmos dados em um simulador online que roda o Gale Shapley.
 
-&emsp;Para que o algoritmo implementado no projeto fosse utilizado nesse teste de comparações, a matriz limite de entrada de dados foi definida como uma matriz quadrada de ordem 3, a qual continha três gasistas diferentes e três chamados diferentes, com todas as possibilidades de custos ja calculadas. Esses mesmos dados foram testados no simulador do Gale Shapley. Na nossa aplicação, esse foi o resultado em formato .Json:
+&emsp;Para que o algoritmo implementado no projeto fosse utilizado nesse teste de comparações, a matriz limite de entrada de dados foi definida como uma matriz quadrada de ordem 3, a qual continha três gasistas diferentes e três chamados diferentes, com todas as possibilidades de custos ja calculadas.É bom ressaltar que essa amostra de 3 amostras em cada vértice da matriz reflete o dia a dia da empresa, ja que é comum ter por volta dessa quantidade simultaneamente em momentos de designação. Esses mesmos dados foram testados no simulador do Gale Shapley. Na nossa aplicação, esse foi o resultado em formato .Json:
 
 ```
 [
@@ -183,6 +183,15 @@ A tabela a seguir apresenta os custos da atribuição conforme os algoritmos de 
 - Como o **parceiro trocou os trabalhadores das notas 1 e 2**, o **custo total pode ser diferente**.
 - Os métodos **Húngaro e Gale-Shapley minimizaram os custos de forma idêntica**.
 
+## Conclusão
+
+&emsp; Os algoritmos Gale Shapley e Húngaro implementados por nós nesse projeto se demonstram consistentes em seus outputs de dados obtidos pelos testes acima, que foram implementados com uma pequena entrada de dados que refletem o dia a dia da empresa. No entanto, fica inviável compararmos de forma a avaliar os resultados do algoritmo do parceiro com os resultados do nosso algoritmo, pois os dados passados pelos parceiros são inconsistentes para essa comparação.
+
+&emsp; O que justificam essa inviabilidade é que os dados do arquivo ‘ notas_um_ano.csv’ enviados pelo parceiro não contém a identificação dos gasistas, o que faz com o grupo não consiga reproduzir os atendimentos aos chamados com os novos algoritmos implementados, e nós utilizamos dados dessa tabela com a latitude e longitude.
+
+&emsp; Também, os dados de hora, localização, dia e gasista apresentam grande divergência de dados e impossibilita a geração de custos do algoritmo do parceiro. Por fim, não temos registro o suficiente das variáveis do algoritmo que o parceiro utiliza para gerar uma boa comparação. O  que foi possível comparar são os dados que estão nas tabelas de resultados de teste acima.
+
+
 # Análises de Complexidade
 
 ## Introdução à Análise de Complexidade
@@ -193,9 +202,25 @@ A tabela a seguir apresenta os custos da atribuição conforme os algoritmos de 
 
 &emsp;O Algoritmo Húngaro tem uma complexidade variável pois depende da forma como é aplicado e dos dados utilizados. A versão baseada em listas de adjacência apresenta uma complexidade de tempo de **$O(n^3)$**, podendo chegar a **$O(n^2 log n)$** em alguns casos. Baseado na implementação do nosso projeto:
 
-- **Melhor Caso ($Ω(n^2)$)**: Em casos onde a matriz de custo já é gerada em uma configuração que nos permite encontrar de forma rápida a melhor solução.
-- **Pior Caso (O(n^3))**: Em casos que a matriz de custo se encontra em uma configuração média por assim dizer, ou seja exige mais iterações para encontrar o caminho ótimo. Isso leva o algoritmo a gastar mais tempo a complexidade.
-- **Caso Médio (Θ(n^3))**: Na maioria dos casos o algoritmo precisará percorrer toda matriz múltiplas vezes até encontrar o caso ótimo, isso leva a uma complexidade de tempo de **$O(n^3)$**.
+### Melhor Caso
+
+- **($Ω(n^2)$)**: Em casos onde a matriz de custo já é gerada em uma configuração que nos permite encontrar de forma rápida a melhor solução.
+
+&emsp;O Melhor Caso é um cenário em que a matriz de custos já chega praticamente pronta para a solução ideal. Nesse contexto, os valores distribuídos permitem que, após uma única varredura e aplicação das reduções necessárias, cada linha e coluna identifique rapidamente uma atribuição de menor custo. Aqui, a configuração dos dados é tal que os custos mínimos aparecem de forma alinhada, eliminando a necessidade de iterações adicionais para ajustar ou alternar atribuições.
+
+### Caso Médio 
+
+- **(Θ(n^3))**: Na maioria dos casos o algoritmo precisará percorrer toda matriz múltiplas vezes até encontrar o caso ótimo, isso leva a uma complexidade de tempo de **$O(n^3)$**.
+
+&emsp;No Caso Médio, a situação tende a ser mais complexa, pois os dados da matriz de custos não estão perfeitamente organizados para uma solução imediata. Em geral, embora existam custos baixos distribuídos pela matriz, eles demandam diversas iterações para identificar o conjunto de atribuições que minimiza o custo total. Durante esse processo, o algoritmo realiza múltiplas passagens para reavaliar custos e fazer ajustes finos.
+
+### Pior Caso 
+
+- **(O(n^3))**: Em casos que a matriz de custo se encontra em uma configuração média por assim dizer, ou seja exige mais iterações para encontrar o caminho ótimo. Isso leva o algoritmo a gastar mais tempo a complexidade.
+
+&emsp;Por fim, no Pior Caso, a configuração da matriz apresenta uma distribuição de custos desfavorável, onde os menores valores estão dispostos de forma a causar conflitos entre as diversas linhas e colunas. Isso obriga o algoritmo a percorrer inúmeras iterações para resolver esses conflitos e encontrar uma correspondência entre as tarefas e os agentes de modo que o custo total seja minimizado. Em tal cenário, quase todos os elementos da matriz precisam ser sistematicamente avaliados e ajustados, o que resulta no máximo de operações e, consequentemente, na complexidade O(n³).
+
+
 
 ## Complexidade do Algoritmo Gale-Shapley
 
@@ -207,16 +232,16 @@ A tabela a seguir apresenta os custos da atribuição conforme os algoritmos de 
 &emsp;O melhor caso, é situação em que os candidatos possuem listas de preferência ordenadas de forma exata, ou seja, o primeiro candidato de cada lista acaba sendo o par ideal para o outro lado. Assim, na primeira rodada de propostas, cada agente propõe e é imediatamente aceito pelo parceiro que está no topo da sua lista, resultando num emparelhamento estável sem a necessidade de repetições ou recusas.
 
 
-### Pior Caso 
-- **($O(n^2)$)**: Mesmo nas piores condições, onde cada agente precisa percorrer toda a lista de preferência antes de encontrar um emparelhamento estável, a complexidade permanece $O(n^2)$.
-
-&emsp; Um exemplo do pior caso seria quando os candidatos do primeiro grupo têm, em suas listas, todos os membros do segundo grupo em ordem inversa ao desejado, fazendo com que cada proposta seja inicialmente recusada até que se chegue à última opção disponível
-
 ### Caso Médio 
 
 - **($Θ(n^2)$)**: Em entradas de dados aleatórias, o algoritmo segue o mesmo caminho de execução, mantendo-se dentro da mesma complexidade.
 
 &emsp;No caso médio, as listas de preferência são formadas de maneira aleatória. Aqui, o algoritmo ainda realiza, em geral, O(n²) operações, mas com um fluxo de execução misto, onde alguns agentes encontram seus parceiros favoráveis nas primeiras tentativas, enquanto outros precisam propor para vários candidatos antes de encontrar um encaixe estável.
+
+### Pior Caso 
+- **($O(n^2)$)**: Mesmo nas piores condições, onde cada agente precisa percorrer toda a lista de preferência antes de encontrar um emparelhamento estável, a complexidade permanece $O(n^2)$.
+
+&emsp; Um exemplo do pior caso seria quando os candidatos do primeiro grupo têm, em suas listas, todos os membros do segundo grupo em ordem inversa ao desejado, fazendo com que cada proposta seja inicialmente recusada até que se chegue à última opção disponível
 
 Apesar de mais rápido o algoritmo Gale-Shapley não garante a solução ótima, mas sim uma solução estável, o que pode ser mais interessante em alguns casos com grande entrada de dados para alocação, por exemplo.
 
