@@ -89,4 +89,12 @@ with st.container(border=False, key="info_container"):
     st.subheader("Status dos Chamados")
     
     # Criação do gráfico de barras para chamados em atendimento e pendentes
-    fig_chamados = criar_grafico
+    fig_chamados = criar_grafico(dados["chamados_atendimento"], dados["chamados_pendentes"], "Atendimento", "Pendentes", "lightgreen", "darkred")
+    st.plotly_chart(fig_chamados, use_container_width=True, config={'staticPlot': True})
+
+    # Exibe a legenda para o status dos chamados
+    col1, col2 = st.columns(2)
+    with col1:
+        st.markdown(f"<span style='color: lightgreen; font-weight: bold;'>⬤ Chamados em Atendimento: {dados['chamados_atendimento']}</span>", unsafe_allow_html=True)
+    with col2:
+        st.markdown(f"<span style='color: darkred; font-weight: bold;'>⬤ Chamados Pendentes: {dados['chamados_pendentes']}</span>", unsafe_allow_html=True)
