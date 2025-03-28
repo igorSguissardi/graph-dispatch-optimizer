@@ -16,16 +16,16 @@ import inteli.HungarianAlgorithm.HungarianBipartiteMatching;
 import inteli.OSRM.OSRMCalculator;
 
 /**
- * The {@code CalculateBestAllocation} class provides functionality to calculate the optimal allocation 
- * of workers to service notes using the Hungarian algorithm. The allocation is based on several factors, 
- * such as route distance, zone coefficients, and service severity.
+ * A classe {@code CalculateBestAllocation} fornece funcionalidades para calcular a alocação ótima
+ * de trabalhadores para as notas de serviço utilizando o algoritmo húngaro. A alocação é baseada em vários fatores,
+ * como a distância da rota, coeficientes de zona e gravidade do serviço.
  *
  * <p>
- * The process involves:
+ * O processo envolve:
  * <ul>
- *   <li>Building a cost matrix based on route distances adjusted by zone coefficients and service severity.</li>
- *   <li>Executing the Hungarian algorithm to compute the optimal assignment.</li>
- *   <li>Creating a list of {@link inteli.DTO.Allocation} objects with the assignment details.</li>
+ *   <li>Construir uma matriz de custos com base nas distâncias das rotas ajustadas pelos coeficientes de zona e pela gravidade do serviço.</li>
+ *   <li>Executar o algoritmo húngaro para computar a atribuição ótima.</li>
+ *   <li>Criar uma lista de objetos {@link inteli.DTO.Allocation} com os detalhes da atribuição.</li>
  * </ul>
  * </p>
  */
@@ -34,19 +34,19 @@ public class CalculateBestAllocation {
   private Zone zonePersistence = new Zone();
 
   /**
-   * Executes the allocation process by computing the best assignment between workers and service notes.
+   * Executa o processo de alocação calculando a melhor atribuição entre trabalhadores e notas de serviço.
    *
-   * @param workers A list of workers available for allocation.
-   * @param notes A list of service notes that require assignment.
-   * @return An {@code ArrayList} of {@link inteli.DTO.Allocation} representing the optimal assignment.
-   * @throws IllegalArgumentException if the number of workers is not equal to the number of notes.
+   * @param workers Uma lista de trabalhadores disponíveis para alocação.
+   * @param notes Uma lista de notas de serviço que necessitam de alocação.
+   * @return Um {@code ArrayList} de {@link inteli.DTO.Allocation} representando a atribuição ótima.
+   * @throws IllegalArgumentException se o número de trabalhadores for diferente do número de notas.
    */
   public ArrayList<Allocation> execute(List<Worker> workers, List<Service> notes) {
     if (workers.size() != notes.size()) {
-      throw new IllegalArgumentException("The number of workers must be equal to the number of notes");
+      throw new IllegalArgumentException("O número de trabalhadores deve ser igual ao número de notas");
     }
 
-    // Create cost matrix and corresponding id arrays for workers and notes.
+    // Cria a matriz de custos e os arrays de identificação correspondentes para trabalhadores e notas.
     double[][] matrixCusto = new double[workers.size()][notes.size()];
     String[] workersIdList = new String[workers.size()];
     String[] notesIdList = new String[notes.size()];
@@ -64,25 +64,25 @@ public class CalculateBestAllocation {
 
       int countWorkers = 0;
       for (Worker gasista : workers) {
-        // Uncomment below if time constraints must be applied.
+        // Descomente abaixo se restrições de horário devem ser aplicadas.
         // if (horaNota.isAfter(gasista.getEndHour()) || horaNota.isBefore(gasista.getInitHour())) {
         //   matrixCusto[countNotes][countWorkers] = Double.POSITIVE_INFINITY;
         //   break;
         // }
 
-        // Calculate zone coefficient based on the service zone and worker's home base zone.
+        // Calcula o coeficiente de zona com base na zona do serviço e na zona da base do trabalhador.
         int coefZona = calculateZoneCoefficient(
             nota.getAddress().getZone().getNumber(),
             gasista.getHomeBase().getId());
         int currCoefGrav = nota.getSeverity();
 
-        // Retrieve geographical coordinates for route calculation.
+        // Recupera as coordenadas geográficas para o cálculo da rota.
         long latGasista = gasista.getHomeBase().getAddress().getLatitude();
         long lonGasista = gasista.getHomeBase().getAddress().getLongitude();
         long latNota = nota.getAddress().getLatitude();
         long lonNota = nota.getAddress().getLongitude();
         
-        // Calculate route distance using OSRM.
+        // Calcula a distância da rota utilizando o OSRM.
         RouteResponse routeResponse = null;
         try {
           String distancia = OSRMCalculator.getRouteJSON(lonGasista, latGasista, lonNota, latNota);
@@ -92,7 +92,7 @@ public class CalculateBestAllocation {
           e.printStackTrace();
         }
 
-        // Calculate cost for the assignment based on route distance, zone coefficient and severity.
+        // Calcula o custo para a atribuição com base na distância da rota, coeficiente de zona e gravidade.
         int custo = (int) ((routeResponse.getDistance() * coefZona) / currCoefGrav);
         matrixCusto[countNotes][countWorkers] = custo / 100;
         countWorkers++;
@@ -100,11 +100,11 @@ public class CalculateBestAllocation {
       countNotes++;
     }
 
-    // Execute the Hungarian algorithm on the cost matrix.
+    // Executa o algoritmo húngaro na matriz de custos.
     HungarianBipartiteMatching hbm = new HungarianBipartiteMatching(matrixCusto);
     int[] result = hbm.execute();
     
-    // Build the list of allocations based on the result of the algorithm.
+    // Constrói a lista de alocações com base no resultado do algoritmo.
     ArrayList<Allocation> allocations = new ArrayList<>();
     for (int i = 0; i < result.length; i++) {
       Allocation allocation = new Allocation();
@@ -120,12 +120,12 @@ public class CalculateBestAllocation {
   }
 
   /**
-   * Calculates a zone coefficient that adjusts the cost based on the relationship between the service zone 
-   * and the worker's zone.
+   * Calcula um coeficiente de zona que ajusta o custo com base na relação entre a zona do serviço
+   * e a zona da base do trabalhador.
    *
-   * @param serviceZone The zone number of the service note.
-   * @param workerZone The zone number of the worker's home base.
-   * @return An integer coefficient: 1 if the zones match, 2 if the worker's zone is related, 3 otherwise.
+   * @param serviceZone O número da zona da nota de serviço.
+   * @param workerZone O número da zona da base do trabalhador.
+   * @return Um coeficiente inteiro: 1 se as zonas forem iguais, 2 se a zona do trabalhador for relacionada, 3 caso contrário.
    */
   private int calculateZoneCoefficient(Integer serviceZone, Integer workerZone) {
     List<Integer> relatedZones = zonePersistence.getZonesRelated(serviceZone);

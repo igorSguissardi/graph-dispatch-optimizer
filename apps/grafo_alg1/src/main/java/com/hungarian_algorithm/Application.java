@@ -16,19 +16,19 @@ import inteli.Address;
 import inteli.Service;
 
 /**
- * The {@code Application} class reads CSV files for service notes and home bases,
- * constructs corresponding {@link inteli.Service} and {@link inteli.Worker} objects,
- * and executes the best allocation calculation using the Hungarian algorithm.
+ * A classe {@code Application} lê arquivos CSV de notas de serviço e home bases,
+ * constrói os objetos correspondentes {@link inteli.Service} e {@link inteli.Worker},
+ * e executa o cálculo da melhor alocação utilizando o algoritmo húngaro.
  *
  * <p>
- * This application demonstrates how to process CSV data, build input objects for the
- * allocation algorithm, and compute the optimal assignment.
+ * Esta aplicação demonstra como processar dados CSV, construir os objetos de entrada para
+ * o algoritmo de alocação e computar a atribuição ótima.
  * </p>
  */
 public class Application {
 
     /**
-     * A mapping of severity labels to their corresponding integer coefficients.
+     * Um mapeamento de rótulos de gravidade para seus coeficientes inteiros correspondentes.
      */
     private static Map<String, Integer> coefGravidade = new HashMap<>() {
         {
@@ -39,33 +39,33 @@ public class Application {
     };
 
     /**
-     * Instance of {@link CalculateBestAllocation} used to compute the optimal worker allocation.
+     * Instância de {@link CalculateBestAllocation} utilizada para computar a alocação ótima de trabalhadores.
      */
     public static CalculateBestAllocation calculateBestAllocation = new CalculateBestAllocation();
 
     /**
-     * The main method reads service notes and home base CSV files, constructs the corresponding
-     * {@link inteli.Service} and {@link inteli.Worker} objects, and executes the allocation algorithm.
+     * O método principal lê arquivos CSV de notas de serviço e home bases, constrói os objetos correspondentes
+     * {@link inteli.Service} e {@link inteli.Worker}, e executa o algoritmo de alocação.
      *
-     * @param args Command line arguments (not used).
+     * @param args Argumentos da linha de comando (não utilizados).
      */
     public static void main(String[] args) {
         try {
-            int limitMatix = 10; // Limit the number of records processed for demonstration purposes
+            int limitMatix = 10; // Limita o número de registros processados para fins de demonstração
 
-            // Read service notes CSV file
+            // Lê o arquivo CSV de notas de serviço
             Reader readerNotas = new FileReader("apps/grafo_alg1/data/t_notas_um_ano.csv");
             CSVParser csvNotas = new CSVParser(readerNotas, CSVFormat.DEFAULT.withFirstRecordAsHeader());
 
-            // Read home bases CSV file
+            // Lê o arquivo CSV de home bases
             Reader readerHB = new FileReader("apps/grafo_alg1/data/t_home_bases.csv");
             CSVParser csvHB = new CSVParser(readerHB, CSVFormat.DEFAULT.withFirstRecordAsHeader());
 
-            // Create a list to store service notes
+            // Cria uma lista para armazenar as notas de serviço
             ArrayList<Service> services = new ArrayList<>();
             
             int contNotas = 0;
-            // Parse service notes from CSV
+            // Processa as notas de serviço a partir do CSV
             for (var nota : csvNotas) {
                 if (contNotas > limitMatix) {
                     break;
@@ -78,7 +78,7 @@ public class Application {
                     gravidade = coefGravidade.get(nota.get("Gravidade"));
                 }
                 
-                // Create a new Service object using CSV data
+                // Cria um novo objeto Service utilizando os dados do CSV
                 services.add(new Service(
                     nota.get("DatadaNota"),
                     0,
@@ -103,19 +103,18 @@ public class Application {
 
             /**
              * Worker
-             * Constructs a Worker object with the specified name, region, start time, end time, 
-             * and home base information.
+             * Constrói um objeto Worker com o nome, região, horário de início, horário de término e a base de atuação.
              *
-             * @param name     the name of the worker
-             * @param region   the region where the worker is located
-             * @param initHour the start time of the work shift
-             * @param endHour  the end time of the work shift
-             * @param homeBase the worker's home base details
+             * @param name     o nome do trabalhador
+             * @param region   a região onde o trabalhador está localizado
+             * @param initHour o horário de início do expediente
+             * @param endHour  o horário de término do expediente
+             * @param homeBase os detalhes da base de atuação do trabalhador
              */
-            // Create a list to store workers
+            // Cria uma lista para armazenar os trabalhadores
             ArrayList<inteli.Worker> workers = new ArrayList<>();
             int contWorkers = 0;
-            // Parse worker data from CSV
+            // Processa os dados dos trabalhadores a partir do CSV
             for (var gasista : csvHB) {
                 if (contWorkers > limitMatix) {
                     break;
@@ -126,7 +125,7 @@ public class Application {
                 LocalTime inicioExpediente = LocalTime.parse(gasista.get("hora_inicio"));
                 LocalTime fimExpediente = LocalTime.parse(gasista.get("hora_fim"));
 
-                // Create a new Worker object using CSV data
+                // Cria um novo objeto Worker utilizando os dados do CSV
                 workers.add(
                     new inteli.Worker(
                         contWorkers,
@@ -149,7 +148,7 @@ public class Application {
                 contWorkers++;
             }
         
-            // Execute the allocation calculation using the Hungarian algorithm
+            // Executa o cálculo da melhor alocação utilizando o algoritmo húngaro
             calculateBestAllocation.execute(workers, services);
         } catch (Exception e) {
             e.printStackTrace();
