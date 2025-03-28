@@ -45,7 +45,7 @@ public class Zone {
         String query = "MATCH (:Zone {id: $zoneId})-[:HAS_CURRENCY]->(related:Zone) RETURN related.id AS id";
         var result = driver.executableQuery(query)
                 .withParameters(Map.of("zoneId", zoneId))
-                .withConfig(QueryConfig.builder().withDatabase("workerassignment").build())
+                .withConfig(QueryConfig.builder().withDatabase("neo4j").build())
                 .execute();
 
         var records = result.records();
