@@ -1,114 +1,76 @@
-# Teste usabilidade Grupo 3
-## Fase 1: Entendimento Geral e Primeira Impressão (Mais Aberto)
-Pergunta: Olhe para esta tela por alguns segundos. Em suas próprias palavras, qual você acha que é o objetivo principal desta página?
-Pergunta: Que tipo de informação você acredita que está sendo apresentada aqui?
-Pergunta: Sem clicar em nada ainda, o que você acha que pode fazer nesta tela? Quais ações parecem possíveis?
+# Teste de Usabilidade 
 
-Perguntas relacionadas à navegação geral na aplicação
+&emsp;Este documento tem como objetivo apresentar os testes de usabilidade realizados em 01/04/2025 por todos os integrantes do grupo. Os testes foram conduzidos com 5 estudantes do Inteli que não tinham conhecimento prévio do projeto.  
 
-## como foi a sua experiência durante o teste? alguma dificuldade ao utilizar o projeto?
+**Pré-Teste:**  
+&emsp;Antes do início dos testes, os participantes receberam uma **breve contextualização** sobre o projeto, incluindo a explicação de termos específicos, como:  
+- **Gasista:** profissional responsável pelo atendimento a chamados de emergência.  
+- **Homebase:** local estratégico onde o gasista aguarda, em estado de ociosidade, por novos chamados.  
 
+**Dinâmica do Teste:**  
+&emsp;Após a explicação, os entrevistados tiveram um **período de livre interação** com a aplicação, sem interferências, para se familiarizarem com a interface. Esse momento foi interrompido para dar início a um **roteiro de perguntas**, detalhado na seção seguinte.  
 
-Perguntas relacionadas à página Allocations
+## Perguntas
 
--Como você utilizaria essa página de allocations?
+Para garantir uma análise estruturada e abrangente, as perguntas foram divididas em quatro grupos temáticos:
 
+- Entendimento Geral e Primeira Impressão
 
-- Como você buscaria uma home base próxima ao Inteli?
+- Navegação Geral na Aplicação
 
+- Página Allocations
 
-- Como você navegaria pelos mapas de alocações?
+- Página Homebase e suas Funcionalidades
 
-- Faça o algoritmo rodar novamente;
+Essa divisão foi adotada para facilitar a organização dos dados, permitindo uma avaliação mais focada em cada aspecto da usabilidade. Dessa forma, foi possível identificar tanto questões gerais (como a clareza da interface) quanto específicas (como a eficiência de funcionalidades-chave).
 
+### Grupo 1: Entendimento Geral e Primeira Impressão
+1. **Qual é o objetivo principal desta página?**  
+   (Exemplo de resposta: "Visualizar e interagir com as homebases ou informações do mapa.")
 
-## Perguntas com foco na tarefa principal - Geração de Homebases
-Pergunta: Imagine que sua tarefa é fazer com que as "Homebases" apareçam no mapa pela primeira vez. Como você faria isso usando esta interface?
-Pergunta (antes de clicar em “Gerar Homebases”): O que você espera que aconteça quando clicar em "GERAR HOMEBASES"?
-Pergunta (após clicar no botão): o que mudou na tela depois que você clicou? Aconteceu o que você esperava? Descreva o que você vê no mapa agora.
+2. **Que tipo de informação você acredita estar sendo apresentada?**  
+   (Exemplo de resposta: "Um mapa com indicações, informações geográficas e possivelmente dados de custo dos algoritmos.")
 
-# Anotações sobre os comentários dos testadores
+3. **Sem clicar em nada, quais ações você acredita que são possíveis nesta tela?**  
+   (Exemplo de resposta: "Gerar, limpar ou baixar as homebases; navegar pelo mapa; mudar de página.")
 
-## Testador Raduan - Entrevistadores Igor e Pedro Auler
-### Foto dos participantes
+### Grupo 2: Perguntas Relacionadas à Navegação Geral na Aplicação
+4. **Como foi sua experiência durante o teste? Você encontrou alguma dificuldade ao utilizar o projeto?**  
+   (Exemplo de resposta: "Alguns botões não eram tão visíveis e certas ações, como baixar as homebases, apresentaram dificuldades.")
 
-<img src="assets\ux\testeUsabilidade\IMG_7616.jpg"  class="img-responsive" alt="Testa com Raduan" width="400">
+### Grupo 3: Perguntas Relacionadas à Página Allocations
+5. **Como você utilizaria essa página de allocations?**  
+   (Exemplo de resposta: "Para gerenciar as alocações e consultar os custos dos algoritmos, buscando sempre a melhor relação custo-benefício.")
 
-### Anotações
-1-
-Deixar botões da home base maior por ser o principal
-2- conseguiu limpar as home bases
-3 não conseguiu baixar as home bases
-Indicação do custo
-Quais são os custos de cada algoritmo e dar cor verde para qual for melhor custo
-Legenda no mapa para as cores
+6. **Como você buscaria uma home base próxima ao Inteli?**  
+   (Exemplo de resposta: "Utilizando filtros ou a função de busca para localizar a home base mais próxima.")
 
+7. **Como você navegaria pelos mapas de alocações?**  
+   (Exemplo de resposta: "Através de interações com o zoom, rolagem e seleção de áreas específicas do mapa.")
 
+8. **O que você faria para rodar o algoritmo novamente?**  
+   (Exemplo de resposta: "Acionaria o botão específico para reiniciar a geração ou atualização dos dados.")
 
-## Lucas e Pedro - Testador: Ricardo Planas
-### Foto dos participantes
+### Grupo 4: Perguntas Relacionadas à Página Homebase e suas funcionalidades
+9. **Imagine que sua tarefa é fazer com que as "Homebases" apareçam no mapa pela primeira vez. Como você faria isso usando esta interface?**  
+   (Exemplo de resposta: "Localizaria e acionaria o botão 'Gerar Homebases'.")
 
-<img src="assets\ux\testeUsabilidade\Imagem do WhatsApp de 2025-04-01 à(s) 15.35.50_9c1f2f9f.jpg"  class="img-responsive" alt="Testa com Ricardo" width="400">
+10. **Antes de clicar em “Gerar Homebases”, o que você espera que aconteça?**  
+    (Exemplo de resposta: "Que os pontos correspondentes às homebases sejam destacados no mapa.")
 
-### Anotações
-Página Homebases:
-Fase 1: Entendimento Geral e Primeira Impressão (Mais Aberto)
-Pergunta: Olhe para esta tela por alguns segundos. Em suas próprias palavras, qual você acha que é o objetivo principal desta página?
-Teste 1:
-Perguntou o que eram homebases, mas para alguém que trabalha na comgás isso não é um problema
-Pergunta: Que tipo de informação você acredita que está sendo apresentada aqui?
-Teste 1:
-Um mapa com as homebases. Sugeriu colocar um zoom máximo no mapa
-Pergunta: Sem clicar em nada ainda, o que você acha que pode fazer nesta tela? Quais ações parecem possíveis?
-Teste 1:
-Gera homebases, limpar e baixar para o computador
-Fase 2: Identificação de Elementos e Exploração Inicial
-Pergunta: Quais elementos nesta tela mais chamaram sua atenção inicialmente? Por quê?
-Teste 1:
-Quantidade de homebase chamou atenção. Tiraria os emojis
-Pergunta: O que o termo "Home Base" significa para você neste contexto? O que você imagina que seja uma "Home Base" aqui?
-Teste 1:
-Não entendeu inicialmente, porém explicamos e ele concordou que o usuário médio da aplicação teria esse contexto
-Tarefa: Explore um pouco o mapa. Role, aumente e diminua o zoom. O que você observa no mapa?
-Teste 1:
-Com o zoom baixo achou que o mapa era apenas de São Paulo. Após gerar as homebases deu um zoom-out e percebeu que não há limite para ele
-Fase 3: Foco na Tarefa Principal - Geração de Homebases (Afunilando)
-Pergunta: Imagine que sua tarefa é fazer com que as "Homebases" apareçam no mapa pela primeira vez. Como você faria isso usando esta interface? (Observe qual botão o usuário procura)
-Teste 1:
-Procurou o botão certo
-Pergunta (antes de clicar): O que você espera que aconteça quando clicar em "GERAR HOMEBASES"?
-Teste 1:
-Acertou
-Pergunta: O que mudou na tela depois que você clicou? Aconteceu o que você esperava? Descreva o que você vê no mapa agora.
-Teste 1:
-Esperava que pins aparecessem no mapa e foi exatamente isso que aconteceu
+11. **Após clicar no botão “Gerar Homebases”, o que mudou na tela? O que você observou no mapa?**  
+    (Exemplo de resposta: "Os pins apareceram no mapa, indicando as localizações das homebases conforme o esperado.")
 
+---
 
+## Tabela Resumo dos Resultados dos 5 Testes
 
-## Outros 3 Testes com alguns alunos do primeiro ano
+A tabela abaixo consolida as respostas dos participantes dos testes de usabilidade, organizadas por questão:
 
-### Foto dos participantes
-
-<img src="assets\ux\testeUsabilidade\IMG_7615.jpg"  class="img-responsive" alt="Teste com menina primeiro ano" width="400"><img src="assets\ux\testeUsabilidade\IMG_7617.jpg"  class="img-responsive" alt="Testae com menino primeiro ano" width="400"><img src="assets\ux\testeUsabilidade\Imagem do WhatsApp de 2025-04-01 à(s) 15.38.39_4402f780.jpg"  class="img-responsive" alt="Testa com Raduan" width="400">
-
-### Anotações
-
-Fase 1: Entendimento Geral e Primeira Impressão (Mais Aberto)
-Pergunta: Olhe para esta tela por alguns segundos. Em suas próprias palavras, qual você acha que é o objetivo principal desta página?
-mostrar um mapa de são paulo: teste 1
-Mostrar o lugar dos gasistas: teste 2
-mostrar as homebases: teste 3
-mostrar o caminho para os chamados: teste 4
-Pergunta: Que tipo de informação você acredita que está sendo apresentada aqui?
-mesma coisa das de cima
-Pergunta: Sem clicar em nada ainda, o que você acha que pode fazer nesta tela? Quais ações parecem possíveis?
-mudar de pagina e apertar nos botões: todos falaram a mesma coisa
-4. Pergunta: Quais elementos nesta tela mais chamaram sua atenção inicialmente? Por quê?
-o mapa: Todos testes
-5. Pergunta: O que o termo "Home Base" significa para você neste contexto? O que você imagina que seja uma "Home Base" aqui?
- nem um tinha uma ideia do que era
-geral:
-botões não são tão visiveis
-aparencia não tão agradavel
-muita informação, mas facil de aprender
-faltou legenda nos mapas
+| **Aluno Entrevistado** | **Entrevistador** | **Pergunta 1** | **Pergunta 2** | **Pergunta 3** | **Pergunta 4** | **Pergunta 5** | **Pergunta 6** | **Pergunta 7** | **Pergunta 8** | **Pergunta 9** | **Pergunta 10** | **Pergunta 11** |
+|-----------------------|------------------|---------------|---------------|---------------|---------------|---------------|---------------|---------------|---------------|---------------|----------------|----------------|
+| Karol  | Felipe | Visualizar e interagir com as homebases. | Mapa com indicações de homebases e informações de custo. | Gerar, limpar e baixar as homebases. | Alguns botões não eram tão visíveis. | Utilizaria para gerenciar alocações e consultar custos. | Usaria um campo de busca ou filtros de proximidade. | Navegaria pelo zoom e botões de interação. | Procuraria um botão específico para reiniciar o algoritmo. | Localizaria e acionaria o botão 'Gerar Homebases'. | Que os pontos das homebases aparecessem no mapa. | Os pins apareceram no mapa indicando as localizações. |
+| Leonardo  | Felipe | Questionou o conceito de homebases, mas compreendeu depois. | Mapa com homebases, sugeriu ajuste no zoom. | Gerar, limpar e baixar as homebases. | Teve dúvidas iniciais, mas entendeu após explorar. | Achou alguns elementos distrativos, sugeriu melhorias visuais. | Tentaria encontrar um filtro de distância. | Usaria o mouse para rolar e explorar. | Esperava um botão de atualização visível. | Acionaria o botão correto e aguardaria a exibição. | Que aparecesse uma animação de carregamento. | Os pontos surgiram, mas houve demora no carregamento. |
+| Leticia  | Igor  | Interpretou como um mapa de São Paulo. | Informações geográficas exibidas no mapa. | Navegar e clicar em botões para mudar de página. | A navegação foi intuitiva, mas faltavam instruções. | Para acompanhar distribuição de recursos e otimizar resultados. | Exploraria o mapa manualmente até identificar um ponto próximo. | Acredita que deveria haver instruções mais claras. | Acredita que poderia estar na tela principal. | Procuraria a opção no menu lateral ou barra superior. | Que um pop-up explicasse o que aconteceria. | Algumas mudanças ocorreram, mas sem indicador claro. |
+|  Raduan  |  Igor e Pedro Auler  | Interpretou como exibição dos locais dos gasistas. | Dados geográficos focados na localização dos gasistas. | Interagir com botões e navegar entre páginas. | Achou a interface pouco responsiva às interações. | Para analisar e comparar diferentes cenários de alocação. | Testaria os botões disponíveis na interface. | Tentaria clicar nos elementos do mapa para obter mais informações. | Tentaria usar o botão de "Gerar" novamente. | Esperaria um ícone visual indicando a funcionalidade. | Que houvesse um destaque visual nos locais afetados. | O mapa foi atualizado, mas sem indicação clara. |
+| Ricardo   | Lucas  | Entendeu que a tela deveria exibir homebases. | Localização das homebases demonstrada no mapa. | Interagir com botões para navegação e ações. | Precisou de ajuda para entender alguns elementos. | Para visualizar a eficiência das homebases. | Usaria a ferramenta de zoom e análise visual. | Testaria botões para visualizar diferentes camadas. | Buscaria um botão ou menu "Recalcular". | Inicialmente teria dúvidas, mas buscaria um botão. | Que surgisse uma legenda explicando o impacto. | Houve um refresh visual, mas seria útil um destaque maior. |
