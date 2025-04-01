@@ -90,7 +90,7 @@ def gerar_homebases():
 
 # Interface no Streamlit para exibir o mapa e controlar a geração de homebases
 with st.container(key="map_container"):
-    st.title("🗺️ Mapa de Homebases")
+    st.title("Mapa de Homebases")
 
     # Função para adicionar marcadores ao mapa
     def add_marker(map_object, loc, nome, homebase):
@@ -137,7 +137,7 @@ with st.container(key="map_container"):
     # Se o botão "LIMPAR HOMEBASES" for clicado
     if limpar.button("LIMPAR HOMEBASES"):
         st.session_state.markers = []  # Limpa os marcadores
-        st.session_state.df_homebases = None  # Limpa os dados das homebases
+        st.session_state.df_homebases = pd.DataFrame()  # Limpa os dados das homebases
         st.success("Homebases limpas com sucesso!")
 
     # Botão de download para salvar os dados das homebases em formato CSV
@@ -149,7 +149,7 @@ with st.container(key="map_container"):
     )        
 
     # Criação do mapa base utilizando Folium, centrado na Região Metropolitana de São Paulo
-    m = folium.Map(location=[-23.55, -46.63], zoom_start=12)
+    m = folium.Map(location=[-23.55, -46.63], zoom_start=10)
     bounds = []
 
     # Adiciona os marcadores no mapa com base nos dados armazenados
