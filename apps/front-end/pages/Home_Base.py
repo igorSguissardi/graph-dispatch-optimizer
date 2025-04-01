@@ -22,6 +22,7 @@ def carregar_css():
 carregar_css()
 
 # Função que gera as homebases e retorna o DataFrame resultante
+@st.cache_data(ttl=3600*24)
 def gerar_homebases():
     # Lê os dados históricos de um arquivo CSV
     df = pd.read_csv('../data-engineering/data/t_notas_um_ano.csv')
