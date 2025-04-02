@@ -22,7 +22,7 @@ Para garantir uma análise estruturada e abrangente, as perguntas foram dividida
 
 - Página Homebase e suas Funcionalidades
 
-Essa divisão foi adotada para facilitar a organização dos dados, permitindo uma avaliação mais focada em cada aspecto da usabilidade. Dessa forma, foi possível identificar tanto questões gerais (como a clareza da interface) quanto específicas (como a eficiência de funcionalidades-chave).
+&emsp;Essa divisão foi adotada para facilitar a organização dos dados, permitindo uma avaliação mais focada em cada aspecto da usabilidade. Dessa forma, foi possível identificar tanto questões gerais (como a clareza da interface) quanto específicas (como a eficiência de funcionalidades-chave).
 
 ### Grupo 1: Entendimento Geral e Primeira Impressão
 1. **Qual é o objetivo principal desta página?**  
@@ -70,7 +70,61 @@ A tabela abaixo consolida as respostas dos participantes dos testes de usabilida
 | **Aluno Entrevistado** | **Entrevistador** | **Pergunta 1** | **Pergunta 2** | **Pergunta 3** | **Pergunta 4** | **Pergunta 5** | **Pergunta 6** | **Pergunta 7** | **Pergunta 8** | **Pergunta 9** | **Pergunta 10** | **Pergunta 11** |
 |-----------------------|------------------|---------------|---------------|---------------|---------------|---------------|---------------|---------------|---------------|---------------|----------------|----------------|
 | Karol  | Felipe | Visualizar e interagir com as homebases. | Mapa com indicações de homebases e informações de custo. | Gerar, limpar e baixar as homebases. | Alguns botões não eram tão visíveis. | Utilizaria para gerenciar alocações e consultar custos. | Usaria um campo de busca ou filtros de proximidade. | Navegaria pelo zoom e botões de interação. | Procuraria um botão específico para reiniciar o algoritmo. | Localizaria e acionaria o botão 'Gerar Homebases'. | Que os pontos das homebases aparecessem no mapa. | Os pins apareceram no mapa indicando as localizações. |
-| Leonardo  | Felipe | Questionou o conceito de homebases, mas compreendeu depois. | Mapa com homebases, sugeriu ajuste no zoom. | Gerar, limpar e baixar as homebases. | Teve dúvidas iniciais, mas entendeu após explorar. | Achou alguns elementos distrativos, sugeriu melhorias visuais. | Tentaria encontrar um filtro de distância. | Usaria o mouse para rolar e explorar. | Esperava um botão de atualização visível. | Acionaria o botão correto e aguardaria a exibição. | Que aparecesse uma animação de carregamento. | Os pontos surgiram, mas houve demora no carregamento. |
+| Leonardo  | Felipe e Testa | Questionou o conceito de homebases, mas compreendeu depois. | Mapa com homebases, sugeriu ajuste no zoom. | Gerar, limpar e baixar as homebases. | Teve dúvidas iniciais, mas entendeu após explorar. | Achou alguns elementos distrativos, sugeriu melhorias visuais. | Tentaria encontrar um filtro de distância. | Usaria o mouse para rolar e explorar. | Esperava um botão de atualização visível. | Acionaria o botão correto e aguardaria a exibição. | Que aparecesse uma animação de carregamento. | Os pontos surgiram, mas houve demora no carregamento. |
 | Leticia  | Igor  | Interpretou como um mapa de São Paulo. | Informações geográficas exibidas no mapa. | Navegar e clicar em botões para mudar de página. | A navegação foi intuitiva, mas faltavam instruções. | Para acompanhar distribuição de recursos e otimizar resultados. | Exploraria o mapa manualmente até identificar um ponto próximo. | Acredita que deveria haver instruções mais claras. | Acredita que poderia estar na tela principal. | Procuraria a opção no menu lateral ou barra superior. | Que um pop-up explicasse o que aconteceria. | Algumas mudanças ocorreram, mas sem indicador claro. |
 |  Raduan  |  Igor e Pedro Auler  | Interpretou como exibição dos locais dos gasistas. | Dados geográficos focados na localização dos gasistas. | Interagir com botões e navegar entre páginas. | Achou a interface pouco responsiva às interações. | Para analisar e comparar diferentes cenários de alocação. | Testaria os botões disponíveis na interface. | Tentaria clicar nos elementos do mapa para obter mais informações. | Tentaria usar o botão de "Gerar" novamente. | Esperaria um ícone visual indicando a funcionalidade. | Que houvesse um destaque visual nos locais afetados. | O mapa foi atualizado, mas sem indicação clara. |
-| Ricardo   | Lucas  | Entendeu que a tela deveria exibir homebases. | Localização das homebases demonstrada no mapa. | Interagir com botões para navegação e ações. | Precisou de ajuda para entender alguns elementos. | Para visualizar a eficiência das homebases. | Usaria a ferramenta de zoom e análise visual. | Testaria botões para visualizar diferentes camadas. | Buscaria um botão ou menu "Recalcular". | Inicialmente teria dúvidas, mas buscaria um botão. | Que surgisse uma legenda explicando o impacto. | Houve um refresh visual, mas seria útil um destaque maior. |
+| Ricardo   | Lucas e Pedro Pinheiro  | Entendeu que a tela deveria exibir homebases. | Localização das homebases demonstrada no mapa. | Interagir com botões para navegação e ações. | Precisou de ajuda para entender alguns elementos. | Para visualizar a eficiência das homebases. | Usaria a ferramenta de zoom e análise visual. | Testaria botões para visualizar diferentes camadas. | Buscaria um botão ou menu "Recalcular". | Inicialmente teria dúvidas, mas buscaria um botão. | Que surgisse uma legenda explicando o impacto. | Houve um refresh visual, mas seria útil um destaque maior. |
+
+## Fotos dos entrevistados
+
+&emsp;Essas fotos foram tiradas para comprovar os testes feitos, cada aluno autorizou que as fotos fossem retiradas e utilizadas na documentação dos testes.
+
+<div align="center">
+
+<sub>Figura 1 - Teste 1: Karol</sub>
+
+![Teste Karol](./assets/ux/testeUsabilidade/Teste_Karol.jpg)
+
+<sup>Fonte: Material produzido pelo Grupo 3 (2025)</sup>
+
+</div>
+
+<div align="center">
+
+<sub>Figura 2 - Teste 2: Leonardo</sub>
+
+![Teste Leonardo](./assets/ux/testeUsabilidade/Teste_Leonardo.jpg)
+
+<sup>Fonte: Material produzido pelo Grupo 3 (2025)</sup>
+
+</div>
+
+<div align="center">
+
+<sub>Figura 3 - Teste 3: Leticia</sub>
+
+![Teste Leticia](./assets/ux/testeUsabilidade/Teste_Leticia.jpg)
+
+<sup>Fonte: Material produzido pelo Grupo 3 (2025)</sup>
+
+</div>
+
+<div align="center">
+
+<sub>Figura 4 - Teste 4: Raduan</sub>
+
+![Teste Raduan](./assets/ux/testeUsabilidade/Teste_Raduan.jpg)
+
+<sup>Fonte: Material produzido pelo Grupo 3 (2025)</sup>
+
+</div>
+
+<div align="center">
+
+<sub>Figura 5 - Teste 5: Ricardo</sub>
+
+![Teste Ricardo](./assets/ux/testeUsabilidade/Teste_Ricardo.jpg)
+
+<sup>Fonte: Material produzido pelo Grupo 3 (2025)</sup>
+
+</div>
