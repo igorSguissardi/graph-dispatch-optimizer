@@ -7,7 +7,7 @@
 - **Gale-Shapley**: para resolver problemas de pareamento estável.  
 - **Algoritmo Húngaro**: para resolver problemas de atribuição ótima.
 
-&emsp;Embora a integração com o front-end (utilizando Streamlit) não tenha sido concluída completamente devido a problemas de conexão de rotas ao backe-end, grande parte do back-end e a comunicação com o Neo4j estão funcionais e demonstram o processamento dos algoritmos.
+&emsp;Foi realizada a integração com o front-end, utilizando framework Streamlit, para visualização das designações feitas pelos algoritmos de designação (Gale-Shapley e Húngaro). Também aparecem no front-end as soluções que envolvem as novas localizações das homebases, que foram desenvolvidas com outros algoritmos, como Machine Learning , grande parte do back-end e a comunicação com o Neo4j estão funcionais e demonstram o processamento dos algoritmos.
 
 ## 2. Estrutura de Pastas
 
