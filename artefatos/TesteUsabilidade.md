@@ -75,6 +75,46 @@ A tabela abaixo consolida as respostas dos participantes dos testes de usabilida
 |  Raduan  |  Igor e Pedro Auler  | Interpretou como exibição dos locais dos gasistas. | Dados geográficos focados na localização dos gasistas. | Interagir com botões e navegar entre páginas. | Achou a interface pouco responsiva às interações. | Para analisar e comparar diferentes cenários de alocação. | Testaria os botões disponíveis na interface. | Tentaria clicar nos elementos do mapa para obter mais informações. | Tentaria usar o botão de "Gerar" novamente. | Esperaria um ícone visual indicando a funcionalidade. | Que houvesse um destaque visual nos locais afetados. | O mapa foi atualizado, mas sem indicação clara. |
 | Ricardo   | Lucas e Pedro Pinheiro  | Entendeu que a tela deveria exibir homebases. | Localização das homebases demonstrada no mapa. | Interagir com botões para navegação e ações. | Precisou de ajuda para entender alguns elementos. | Para visualizar a eficiência das homebases. | Usaria a ferramenta de zoom e análise visual. | Testaria botões para visualizar diferentes camadas. | Buscaria um botão ou menu "Recalcular". | Inicialmente teria dúvidas, mas buscaria um botão. | Que surgisse uma legenda explicando o impacto. | Houve um refresh visual, mas seria útil um destaque maior. |
 
+## Resultados
+
+Tendo em mente as informações apresentadas na seção anterior, podemos ver alguns padrões nas respostas. Os testes de usabilidade revelaram que, embora os participantes tenham compreendido a proposta geral da interface após alguma exploração, houve desafios específicos que merecem atenção. Um dos principais pontos observados foi a necessidade de maior clareza na navegação e nos elementos interativos, especialmente aqueles relacionados à geração e visualização das homebases.
+
+Além disso, os participantes apontaram que algumas funcionalidades não estavam suficientemente intuitivas, como a busca por homebases próximas e a atualização das alocações. A ausência de feedback visual claro, como animações ou indicadores de carregamento, também foi mencionada como um fator que poderia melhorar a experiência do usuário.
+
+
+## Melhorias
+Os testes de usabilidade revelaram que, embora os participantes tenham compreendido a proposta geral da interface após alguma exploração, houve desafios específicos que merecem atenção. Um dos principais pontos observados foi a necessidade de maior clareza na navegação e nos elementos interativos, especialmente aqueles relacionados à geração e visualização das homebases.  
+
+Além disso, os participantes apontaram que algumas funcionalidades não estavam suficientemente intuitivas, como a busca por homebases próximas e a atualização das alocações. A ausência de feedback visual claro, como animações ou indicadores de carregamento, também foi mencionada como um fator que poderia melhorar a experiência do usuário.  
+
+Outro padrão observado foi a dificuldade inicial em interpretar a interface sem uma orientação prévia. Isso sugere que a inclusão de **tooltips**, **mensagens de boas-vindas interativas** ou até um **modo tutorial** pode ajudar os novos usuários a compreenderem rapidamente a funcionalidade da aplicação.  
+
+---
+
+## Melhorias  
+
+Com base nos resultados obtidos, sugerimos as seguintes melhorias para otimizar a experiência do usuário:  
+
+1. **Melhoria na Visibilidade de Botões e Ações**  
+   - Aumentar o contraste e o tamanho de botões importantes, como "Gerar Homebases" e "Recalcular Alocações".  
+   - Utilizar **ícones mais intuitivos** e **rótulos mais descritivos** para facilitar a compreensão das ações disponíveis.  
+
+2. **Feedback Visual Aprimorado**  
+   - Implementar **animações sutis** ao gerar homebases para indicar que a ação foi realizada com sucesso.  
+   - Adicionar **indicadores de carregamento** para processos que podem demorar alguns segundos.  
+
+3. **Facilidade na Navegação e Exploração do Mapa**  
+   - Melhorar a responsividade dos controles do mapa, garantindo uma experiência fluida ao interagir com zoom e rolagem.  
+   - Criar um **botão de reset do mapa** para facilitar o retorno à visão inicial.  
+
+4. **Orientação ao Usuário**  
+   - Implementar **tooltips interativos** para explicar funcionalidades importantes.  
+   - Criar um **modo tutorial opcional**, guiando o usuário nas primeiras interações com a interface.  
+
+5. **Melhoria na Busca de Homebases Próximas**  
+   - Implementar **um filtro mais visível** para facilitar a busca por homebases próximas a um determinado local.  
+   - Permitir a busca por **palavras-chave** além da navegação manual pelo mapa.  
+
 ## Fotos dos entrevistados
 
 &emsp;Essas fotos foram tiradas para comprovar os testes feitos, cada aluno autorizou que as fotos fossem retiradas e utilizadas na documentação dos testes.

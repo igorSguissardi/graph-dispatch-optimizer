@@ -15,7 +15,7 @@ def carregar_css():
     # Aplica o CSS na página usando markdown e permitindo HTML dentro do Streamlit
     st.markdown(f"<style>{css}</style>", unsafe_allow_html=True)
 
-# Aplica o C"SS global à página
+# Aplica o CSS global à página
 carregar_css()
 
 # Container principal estilizado via CSS
