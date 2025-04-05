@@ -54,12 +54,6 @@
 
 O banco de dados está deployado em nuvem e as suas credenciais ja estão corretamente escritas no projeto para que os dados sejam puxados e aplicação rode corretamente.
 
-## Compilar o projeto
-Na raiz do projeto, onde se encontra o arquivo `pom.xml`, execute:
-```bash
-mvn clean install
-```
-
 ## Iniciar a aplicação
 
 Você deve rodar a web api, para que as rotas sejam ativadas. Entre neste deste arquivo e rode-o:
@@ -74,7 +68,7 @@ http://localhost:8080/allocations/hungarian-algorithm
 http://localhost:8080/allocations/gale-shapley
 ```
 
-OuCaso você queira rodar o projeto de forma rápida, sem puxar o arquivo pra sua máquina, acesse o Code Space do repositório do Github e rode o seguinte arquivo do projeto:
+Ou caso você queira rodar o projeto de forma rápida, sem puxar o arquivo pra sua máquina, acesse o Code Space do repositório do Github e rode o seguinte arquivo do projeto:
 
 ``` 
 apps\web_api\src\main\java\com\inteli\web_api\WebApiApplication.java
