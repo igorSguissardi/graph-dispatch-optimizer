@@ -63,14 +63,17 @@ A solução está organizada em diferentes módulos dentro da pasta principal **
   
 - **Algoritmos de Designação**  
   Dois algoritmos foram implementados para a alocação de gasistas:
-  - **Algoritmo Húngaro**: Calcula a atribuição ótima minimizando a função de custo definida por:
-    \[
-    \alpha_{ij} = \frac{d \times Z}{G}
-    \]
-    onde:
-    - \( d \): distância (calculada via OSRM) entre a _home base_ do gasista e o local do chamado;
-    - \( Z \): coeficiente de zona (1 se o gasista está na mesma zona; 2 se é zona vizinha; 3 se não faz divisa);
-    - \( G \): coeficiente de gravidade (1 para chamadas de alta gravidade, 2 ou 3 conforme o nível).
+- **Algoritmo Húngaro**: Calcula a atribuição ótima minimizando a função de custo definida por:
+  
+$$
+\alpha_{ij} = \frac{d \times Z}{G}
+$$ 
+
+  onde:
+  - \( d \) é a distância (calculada via OSRM) entre a _home base_ do gasista e o local do chamado;
+  - \( Z \) é o coeficiente de zona (1 se o gasista está na mesma zona, 2 se é zona vizinha e 3 se não faz divisa);
+  - \( G \) é o coeficiente de gravidade (1 para alta gravidade, 2 ou 3 conforme o nível).
+
   - **Algoritmo Gale–Shapley**: Garante um pareamento estável entre gasistas e chamados, utilizando matrizes de preferências geradas a partir dos custos calculados.
 
 - **Integração com Neo4j**  
