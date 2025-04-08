@@ -1,5 +1,5 @@
 
-# Documentação da soluçõa de roteirização e alocação de gasistas
+# Documentação da solução de roteirização e alocação de gasistas
 
 Esta documentação descreve a solução desenvolvida para otimizar o atendimento emergencial da Comgás. A solução integra técnicas de modelagem matemática e algoritmos de grafos para definir:
 
@@ -9,7 +9,6 @@ Esta documentação descreve a solução desenvolvida para otimizar o atendiment
   - **Algoritmo Húngaro**: para minimizar o custo total (baseado em distância, zona e gravidade).
   - **Algoritmo Gale–Shapley**: para obter um pareamento estável entre gasistas e chamados.
 
-A solução também prevê a integração com o banco de dados Neo4j e com um front-end em Streamlit para visualização dos resultados.
 
 ---
 
@@ -28,7 +27,7 @@ A solução também prevê a integração com o banco de dados Neo4j e com um fr
 3. **Integração com Banco de Dados e Front-end**  
    - Conexão com o banco de dados Neo4j para armazenar e consultar informações sobre zonas e suas relações.
    - Exposição de endpoints REST para fornecer os resultados das alocações.
-   - Desenvolvimento (ainda em progresso) de uma interface em **Streamlit** para visualização dos dados, mapas e indicadores operacionais.
+   - Desenvolvimento de uma interface em **Streamlit** para visualização dos dados, mapas e indicadores operacionais.
 
 ---
 
