@@ -54,10 +54,15 @@ Todo o código se encontra dentro da pasta /apps
 #### Como executar:
 - Baixe o repositório:
   `git clone https://github.com/Inteli-College/2025-1A-T11-CC05-G03.git`
-- Acesse a pasta /app
+- Acesse a pasta /apps
 - Recomendamos o uso da IDE **IntelliJ IDEA** (Community ou Ultimate), com suporte a projetos **Maven** e **Java 11+**.
 - Certifique-se de que a extensão **Java Language Support** esteja habilitada.
-- Com a IDE aberta, navegue até o arquivo `apps/comgas-modelo/src/main/java/inteli/Application.java` e clique em `run`.
+- Com a IDE aberta, entre no terminal, e execute `py install requirements.txt`.
+- No diretório `apps/comgas-modelo` e rode `mvn clean install`.
+- No terminal, entre em `apps/web_api` e rode `mvn clean install`.
+- Navegue até o arquivo `apps/comgas-modelo/src/main/java/inteli/Application.java` e clique em `run`.
+- Navegue até o arquivo `apps/web_api/src/main/java/com/inteli/web_api/WebApiApplication.java` e clique em `run`.
+- Para executar o _front-end_, no terminal Python entre no diretório `apps/frontend` e execute um `streamlit run Gasista.py`.
 
 
 # Releases
