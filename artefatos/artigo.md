@@ -8,19 +8,13 @@
 
 ## Abstract
 
-&emsp;This study addresses the optimization problem of assigning emergency response teams for a major natural gas distributor in São Paulo, Brazil. Given the regulatory requirement for rapid emergency response times, the project aimed to reduce dispatch times, operational costs, and risks associated with manual resource allocation. The developed solution integrates historical emergency call data and geospatial analysis with advanced mathematical modeling, particularly leveraging the Hungarian and Gale-Shapley algorithms to optimally match technicians with emergency calls.
-
-&emsp;Initial stages involved data preprocessing, including K-means clustering to strategically define home bases for workers based on historical demand distribution. Subsequently, a bipartite matching algorithm determined optimal technician-call pairs by minimizing a weighted cost function that considers distance, zone proximity, and emergency severity.
-
-&emsp;Implemented in Java, Neo4J for graph databases, and complemented by OSRM for routing, the solution significantly reduced response times, improved resource utilization, and enhanced scalability. Results indicate that the automated system achieves greater efficiency compared to manual assignment, notably decreasing the average response time and ensuring regulatory compliance. Future developments should focus on algorithm performance optimization and integration with real-time operational dashboards for enhanced decision-making support.
+This study addresses the optimization problem of assigning emergency response teams for a major natural gas distributor in São Paulo, Brazil. Given the regulatory requirement for rapid emergency response times, the project aimed to reduce dispatch times, operational costs, and risks associated with manual resource allocation. The developed solution integrates historical emergency call data and geospatial analysis with advanced mathematical modeling, particularly leveraging the Hungarian and Gale-Shapley algorithms to optimally match technicians with emergency calls. Implemented in Java and complemented by Neo4J for graph databases and OSRM for routing, the solution significantly reduced response times, improved resource utilization, and enhanced scalability.
 
 ## Resumo
 
-&emsp;Este trabalho apresenta um modelo de otimização para distribuição e alocação de equipes de emergência de uma empresa de gás canalizado, com o objetivo de reduzir o Tempo de Atendimento às Emergências (TAE) em casos críticos, como vazamentos de gás e falta de fornecimento. A relevância do problema decorre da necessidade de atender emergências rapidamente, minimizando riscos e garantindo a segurança operacional.
+Este artigo explora o modelo de distribuição e alocação de gasistas em chamados de emergência relacionados ao gás canalizado. O objetivo é otimizar o processo de atendimento a essas emergências, reduzindo o Tempo de Atendimento de Emergências (TAE) a um limite de 1 hora para ocorrências de vazamentos. Esse problema é relevante pois diminui a possibilidade de acidentes, como vazamentos ou falta de gás, ao tornar o atendimento mais ágil.
 
-&emsp;Para tanto, foram utilizadas ferramentas como Java, Neo4J, Python e algoritmos de otimização, com destaque para o Algoritmo Húngaro, aplicados sobre dados históricos de chamados disponibilizados pela empresa parceira. A metodologia envolveu uma abordagem em três etapas: alocação de gasistas por zona de acordo com demandas históricas, definição estratégica das home bases utilizando técnicas de clusterização (K-Means) e designação ótima dos gasistas aos chamados emergenciais com base em um modelo matemático que considera distância, gravidade e localização.
-
-&emsp;Os resultados preliminares indicam que o uso do Algoritmo Húngaro trouxe ganhos significativos em eficiência operacional, reduzindo o tempo médio de deslocamento e aumentando a taxa de atendimento dentro dos prazos estipulados. Conclui-se que a automação proporcionada pelo modelo contribui diretamente para a melhoria na qualidade do serviço prestado, com potencial de reduzir custos operacionais e riscos associados às emergências.
+ Para alcançar esse objetivo, o modelo proposto realiza três etapas fundamentais. Primeiro, define quantos gasistas devem ser distribuídos em cada zona de atendimento, de acordo com a demanda histórica. Em seguida, determina-se onde cada gasista iniciará sua jornada de trabalho (as home bases) para posicioná-los de maneira mais estratégica, facilitando deslocamentos. Por fim, no surgimento de chamados, o modelo atribui o gasista ideal a cada ocorrência, levando em conta variáveis como distância, gravidade e tempo máximo de resposta.
 
 ## 1. Introdução
 
@@ -70,10 +64,7 @@
 &emsp;Inicialmente, agregam-se os chamados por região para calcular seu total. Com base nesse total, realiza-se uma divisão por zona (Z) que indica a porcentagem de chamados que correspondem a cada uma delas, conforme a Equação 1:
 </p>
 
-
-<div align="right">
-<sup>**Equação 1**</sup>
-</div>
+$$ \text{Percentual p/ Zona} = \frac{\text{Número de chamados na zona Z}}{\text{Número total de chamados}} \times 100 $$
 
 <p align="justify">
 &emsp;A partir desses valores, procede-se à alocação proporcional de gasistas. Por exemplo, se uma zona representa 5% dos chamados, então 5% do efetivo total de gasistas disponíveis é destinado a essa mesma zona. Esse procedimento assegura uma distribuição inicial coerente com a demanda histórica, otimizando a disponibilidade de equipes em relação ao volume de ocorrências.
@@ -132,7 +123,7 @@
 ### 3.1 Primeiro Artigo
 
 **Título:** *Designação de Veículos Autônomos em Abordagens Monoobjetivo e Multiobjetivo*  
-&emsp;Segundo Oliveira e Pereira (2020), esse trabalho examina estratégias para reduzir a distância percorrida por veículos autônomos e também o tempo de espera do usuário, usando uma abordagem que combina o Algoritmo Húngaro e um algoritmo guloso. Os autores apontam ganhos expressivos na velocidade de execução do método e na redução do tempo de atendimento. Ao comparar versões mono e multiobjetivo, concluíram que a segunda é mais abrangente, pois pondera simultaneamente custos de deslocamento e prazos de atendimento.
+&emsp;Segundo Oliveira e Pereira (2020), estratégias que combinam o Algoritmo Húngaro com métodos gulosos reduzem custos operacionais em problemas de designação. Entretanto, o estudo não aborda restrições de tempo rígidas, como as exigidas em emergências com gás.
 
 **Pontos Positivos**  
 - Demonstra como abordar múltiplos objetivos (distância, tempo) em uma única formulação.  
@@ -182,6 +173,8 @@
 
 &emsp;Esta seção descreve os resultados obtidos a partir dos algoritmos de designação (Húngaro e Gale-Shapley), cujos dados de saída foram formatados em JSON. A análise abrange (1) descrição tabular dos registros, (2) visualizações gráficas comparando o custo de alocação em cada abordagem e (3) breve interpretação de como tais resultados podem beneficiar a empresa parceira.
 
+&emsp;O cenário testado (11 gasistas e 11 chamados) foi definido com base na demanda média diária da operadora, extraída de dados históricos. Foram realizadas 50 execuções para cada algoritmo, garantindo a estabilidade dos resultados. A função custo considerou pesos de 70% para distância (calculada via OSRM), 20% para gravidade (crítica, alta ou média) e 10% para zona (priorizando atendimentos dentro da mesma região).
+
 ### 4.1 Registro dos resultados
 
 Ambos os algoritmos retornam uma lista de registros composta pelas seguintes chaves:
@@ -195,6 +188,8 @@ Ambos os algoritmos retornam uma lista de registros composta pelas seguintes cha
 - **zoneWorker**: zona em que o gasista está localizado  
 
 A Tabela 1 apresenta a estrutura dos dados para o Algoritmo Húngaro, enquanto a Tabela 2 exibe a do Gale-Shapley.
+
+
 
 <br>
 
@@ -280,7 +275,7 @@ No Algoritmo Húngaro, o custo variou de 32.0 a 815.0 (média de aproximadamente
 
 ### 5.1 Comparação dos Algoritmos Gale-Shapley e Húngaro
 
-A comparação baseia-se nos custos médios, mínimos e máximos (Tabelas 1 e 2) e nos gráficos apresentados. O Algoritmo Húngaro obteve custo médio menor (cerca de 240.5) em comparação ao Gale-Shapley (cerca de 332.3), beneficiando o cumprimento de metas de redução de tempo de deslocamento. Por outro lado, o Gale-Shapley busca equilibrar a distribuição das tarefas entre os gasistas, reduzindo sobrecargas em um único profissional, mas ao custo de uma eficiência global ligeiramente menor.
+A comparação baseia-se nos custos médios, mínimos e máximos (Tabelas 1 e 2) e nos gráficos apresentados. O Algoritmo Húngaro obteve custo médio menor (cerca de 240.5) em comparação ao Gale-Shapley (cerca de 332.3), beneficiando o cumprimento de metas de redução de tempo de deslocamento. Esses resultados são consistentes com estudos como Oliveira e Pereira (2020), que também observaram redução de custos em problemas de designação. Por outro lado, o Gale-Shapley busca equilibrar a distribuição das tarefas entre os gasistas, reduzindo sobrecargas em um único profissional, mas ao custo de uma eficiência global ligeiramente menor. Entretanto, diferentemente de Santos et al. (2022), cujo foco é em contextos estáticos como alocação de candidatos a provas, nosso modelo incorpora restrições dinâmicas de tempo, como a urgência de 1 hora para vazamentos, ausentes na literatura analisada.
 
 **Custos Operacionais**  
 - **Húngaro**: custo médio mais baixo, porém pode concentrar atendimentos em gasistas específicos que estejam posicionados estrategicamente.  
@@ -299,6 +294,9 @@ A comparação baseia-se nos custos médios, mínimos e máximos (Tabelas 1 e 2)
 &emsp;Dadas as análises, o Algoritmo Húngaro parece mais adequado a cenários em que a minimização de distância e tempo seja prioritária. Entretanto, o Gale-Shapley pode ser útil quando se deseja manter uma carga equilibrada entre os gasistas, evitando exaustão ou excesso de chamados concentrados em poucos profissionais.
 
 &emsp;Possíveis melhorias incluem incorporar previsão de tráfego em tempo real, considerar licenças ou ausências imprevistas de gasistas e explorar algoritmos híbridos, unindo múltiplos critérios (prazos, custos, distribuição equitativa). Testes mais extensos em ambientes de produção, sobretudo em situações de emergência simultânea, poderiam validar ainda mais a robustez da metodologia. Além disso, a integração com dashboards permitiria gestores monitorar, em tempo real, a localização dos gasistas, o status dos chamados e indicadores-chave de desempenho (como TAE médio), possibilitando ajustes imediatos quando necessário.
+
+### 5.4 Limitações do Estudo
+&emsp;Os resultados apresentados são preliminares e baseiam-se em um único cenário de teste (11 gasistas e 11 chamados). Para generalização, é necessário validar o modelo em escalas maiores e com variações na demanda. Além disso, a ausência de dados em tempo real (como tráfego) pode impactar a precisão das rotas calculadas.
 
 ## 6. Conclusão
 
