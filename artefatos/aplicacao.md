@@ -19,6 +19,9 @@ Esta documentação descreve a solução desenvolvida para otimizar o atendiment
 1. **Pré-processamento de Dados**  
    - Alocação proporcional de gasistas por zona com base na análise dos chamados históricos.
    - Definição das _home bases_ a partir da clusterização dos pontos de atendimento (utilizando técnicas como K-Means e triangulação dos centroides).
+   
+A _home base_ é definida como o ponto geográfico mais estratégico para posicionar o gasista, com base na distribuição histórica dos chamados em cada zona. A sua determinação é feita por meio de algoritmos de clusterização (como o K-Means), agrupando os chamados e identificando o centroide mais representativo do grupo. Assim, cada gasista é alocado a uma _home base_ próxima dos locais com maior incidência de atendimentos, reduzindo o tempo médio de deslocamento.
+
 
 2. **Designação Ótima via Algoritmos de Grafos**  
    - Utilização do **Algoritmo Húngaro** para minimizar a função de custo que relaciona distância, zona e gravidade.
@@ -225,6 +228,7 @@ Esta documentação apresenta a arquitetura, a estrutura de pastas e o procedime
    - O **Algoritmo Gale–Shapley** para gerar pareamentos estáveis.
 3. **Back-end com Spring Boot**: Exposição de endpoints REST para a lógica de negócio.
 4. **Front-end (em desenvolvimento)**: Interface em Streamlit para visualização dos dados operacionais e alocações.
-5. **Pré-processamento de Dados**: Definição de zonas e _home bases_ via técnicas de clusterização.
+5. **Pré-processamento de Dados**: Envolve a definição das zonas de atendimento e das _home bases_ dos gasistas. A _home base_ representa o ponto geográfico mais estratégico onde um gasista deve se posicionar, sendo definida a partir da clusterização dos chamados históricos por zona, utilizando algoritmos como o K-Means.
+ 
 
 A aplicação está preparada para ser executada via Maven e para expor os resultados dos algoritmos através dos endpoints indicados. Futuramente, a integração com o front-end será concluída para proporcionar uma experiência completa de visualização e monitoramento.
