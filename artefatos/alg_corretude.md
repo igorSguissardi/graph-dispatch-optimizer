@@ -60,7 +60,6 @@ $N - engagedCount_k = \frac{wpNull_k + meFalse_k}{2}$
 - $N - engagedCount_k + 1$
 
 - $\frac{wpNull_k + meFalse_k}{2} - 1$
-xs
 - $\frac{wpNull_k + meFalse_k - 2}{2}$
 
 - $\frac{wpNull_{k+1} + meFalse_{k+1}}{2}$
