@@ -3,7 +3,7 @@
  * Responsabilidade: Consultar, no banco Neo4j, as zonas relacionadas (vinculadas)
  * a uma dada zona, retornando seus identificadores.
  */
-package com.gale_shapley_algorithm.Persistence;
+package com.hungarian_algorithm.Persistence;
 
 import java.util.ArrayList;
 import java.util.List;
