@@ -51,7 +51,7 @@ A solução está organizada em diferentes módulos dentro da pasta principal **
 - **/apps/data-engineering**  
   Inclui scripts (em Python) para o pré-processamento dos dados, definição de novas zonas e _home bases_ a partir dos registros históricos dos chamados.
 
-- **/apps/ux/frontend**  
+- **/apps/frontend**  
   Possui os arquivos do front-end desenvolvido em Streamlit e protótipos (wireframes, guia de estilo e protótipos de média fidelidade).
 
 ---
@@ -183,7 +183,7 @@ O banco de dados Neo4j está configurado para conexão remota (credenciais e URL
 Para executar a interface web:
 
 1. Certifique-se de ter o **Streamlit** instalado (pode ser instalado via pip: `pip install streamlit`).
-2. Navegue até a pasta **/apps/ux/front**.
+2. Navegue até a pasta **/apps/frontend**.
 3. Execute o comando:
    ```bash
    streamlit run Gasista.py
@@ -202,19 +202,11 @@ para iniciar a API, e seguir os passos acima para o front-end.
 
 ## 5. Considerações Adicionais
 
-### Testes Automatizados
-
-- Ainda não foram implementados testes automatizados, mas é recomendada a futura criação de **testes unitários e de integração** para validar o comportamento dos algoritmos (Húngaro e Gale–Shapley) e a comunicação com o banco de dados Neo4j.
-
-### Integração com Serviços Externos
-
-- A aplicação utiliza a API do **OSRM** para o cálculo das rotas (distâncias) entre as localizações dos gasistas e os chamados.
-- Futuramente, poderão ser integrados outros serviços (ex.: Trello para gerenciamento de tarefas) conforme a necessidade.
 
 ### Futuras Melhorias
 
 - Otimizar os algoritmos de designação e ajustar a função de custo com base em testes em cenários reais.
-- Ampliar a cobertura dos testes automatizados e realizar validações com dados reais da Comgás.
+- Realizr testes automatizados e validações com dados reais da Comgás.
 - Implementar dashboards operacionais com atualizações em tempo real.
 
 ---
