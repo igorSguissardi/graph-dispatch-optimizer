@@ -20,8 +20,7 @@ Esta documentação descreve a solução desenvolvida para otimizar o atendiment
    - Alocação proporcional de gasistas por zona com base na análise dos chamados históricos.
    - Definição das _home bases_ a partir da clusterização dos pontos de atendimento (utilizando técnicas como K-Means e triangulação dos centroides).
    
-A _home base_ é definida como o ponto geográfico mais estratégico para posicionar o gasista, com base na distribuição histórica dos chamados em cada zona. Para isso, utilizamos algoritmos de clusterização — em especial o **K-Means** — que agrupam os chamados e determinam o centroide ideal de cada grupo. Dessa forma, cada gasista é alocado a uma _home base_ próxima dos locais com maior incidência de atendimentos, reduzindo o tempo médio de deslocamento.
-
+A _home base_ é definida como o ponto geográfico mais estratégico para posicionar o gasista, com base na distribuição histórica dos chamados em cada zona. Para isso, utilizamos algoritmos de clusterização — **HDBSCAN** e **K-Means** — que agrupam os chamados e determinam o ponto ideal de _home base_. Dessa forma, cada gasista é alocado a uma _home base_ próxima dos locais com maior incidência de atendimentos, reduzindo o tempo médio de deslocamento.
 
 2. **Designação Ótima via Algoritmos de Grafos**  
    - Utilização do **Algoritmo Húngaro** para minimizar a função de custo que relaciona distância, zona e gravidade.
