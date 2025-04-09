@@ -206,7 +206,7 @@ para iniciar a API, e seguir os passos acima para o front-end.
 ### Futuras Melhorias
 
 - Otimizar os algoritmos de designação e ajustar a função de custo com base em testes em cenários reais.
-- Realizr testes automatizados e validações com dados reais da Comgás.
+- Realizar testes automatizados e validações com dados reais da Comgás.
 - Implementar dashboards operacionais com atualizações em tempo real.
 
 ---
