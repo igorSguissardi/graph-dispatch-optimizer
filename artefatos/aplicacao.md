@@ -48,7 +48,7 @@ A solução está organizada em diferentes módulos dentro da pasta principal **
 - **/apps/data-engineering**  
   Inclui scripts (em Python) para o pré-processamento dos dados, definição de novas zonas e _home bases_ a partir dos registros históricos dos chamados.
 
-- **/apps/ux/front**  
+- **/apps/ux/frontend**  
   Possui os arquivos do front-end desenvolvido em Streamlit e protótipos (wireframes, guia de estilo e protótipos de média fidelidade).
 
 ---
@@ -88,6 +88,40 @@ $$
   
   Os endpoints REST já expostos possibilitam a futura conexão e visualização dos resultados.
 
+  ### Evidências de Funcionamento
+
+  - **Página "Allocations":
+  
+<div align="center">
+
+<sub>Página Allocations</sub>
+
+![gasistas](./artefatos/assets/docsGerais/allocations.png)
+
+<sup>Fonte: Material produzido pelo Grupo 3 (2025)</sup>
+
+</div>
+
+<div align="right">
+
+<sub>Página Homebases</sub>
+
+![gasistas](./artefatos/assets/docsGerais/homebase1.png)
+
+<sup>Fonte: Material produzido pelo Grupo 3 (2025)</sup>
+
+</div>
+
+<div align="left">
+
+<sub>Página Homebases</sub>
+
+![gasistas](./artefatos/assets/docsGerais/homebase2.png)
+
+<sup>Fonte: Material produzido pelo Grupo 3 (2025)</sup>
+
+</div>
+
 ### Comunicação entre Componentes
 
 - **Controladores (Controllers)**:  
@@ -98,6 +132,8 @@ $$
 
 - **Repositórios (Repositories)**:  
   Utilizam Spring Data Neo4j para executar consultas customizadas e operações de persistência no grafo.
+
+  
 
 ---
 
