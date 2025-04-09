@@ -4,7 +4,7 @@
 Esta documentação descreve a solução desenvolvida para otimizar o atendimento emergencial da Comgás. A solução integra técnicas de modelagem matemática e algoritmos de grafos para definir:
 
 - A alocação proporcional de gasistas por zona com base na demanda histórica.
-- A definição das _home bases_ de cada gasista utilizando algoritmos de clusterização (ex.: K-Means).
+- A definição das _home bases_ de cada gasista utilizando algoritmos de clusterização (K-Means).
 - A designação ótima de gasistas aos chamados emergenciais, resolvida por meio de dois algoritmos:
   - **Algoritmo Húngaro**: para minimizar o custo total (baseado em distância, zona e gravidade).
   - **Algoritmo Gale–Shapley**: para obter um pareamento estável entre gasistas e chamados.
@@ -20,7 +20,7 @@ Esta documentação descreve a solução desenvolvida para otimizar o atendiment
    - Alocação proporcional de gasistas por zona com base na análise dos chamados históricos.
    - Definição das _home bases_ a partir da clusterização dos pontos de atendimento (utilizando técnicas como K-Means e triangulação dos centroides).
    
-A _home base_ é definida como o ponto geográfico mais estratégico para posicionar o gasista, com base na distribuição histórica dos chamados em cada zona. A sua determinação é feita por meio de algoritmos de clusterização (como o K-Means), agrupando os chamados e identificando o centroide mais representativo do grupo. Assim, cada gasista é alocado a uma _home base_ próxima dos locais com maior incidência de atendimentos, reduzindo o tempo médio de deslocamento.
+A _home base_ é definida como o ponto geográfico mais estratégico para posicionar o gasista, com base na distribuição histórica dos chamados em cada zona. Para isso, utilizamos algoritmos de clusterização — em especial o **K-Means** — que agrupam os chamados e determinam o centroide ideal de cada grupo. Dessa forma, cada gasista é alocado a uma _home base_ próxima dos locais com maior incidência de atendimentos, reduzindo o tempo médio de deslocamento.
 
 
 2. **Designação Ótima via Algoritmos de Grafos**  
@@ -204,7 +204,7 @@ para iniciar a API, e seguir os passos acima para o front-end.
 
 ### Testes Automatizados
 
-- Foram desenvolvidos testes unitários e de integração que validam o funcionamento dos algoritmos (tanto do **Algoritmo Húngaro** quanto do **Gale–Shapley**) e a comunicação com o banco de dados Neo4j.
+- Ainda não foram implementados testes automatizados, mas é recomendada a futura criação de **testes unitários e de integração** para validar o comportamento dos algoritmos (Húngaro e Gale–Shapley) e a comunicação com o banco de dados Neo4j.
 
 ### Integração com Serviços Externos
 
