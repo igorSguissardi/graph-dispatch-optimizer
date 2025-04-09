@@ -107,8 +107,8 @@ $$
 
   - **Página "Homebases"**
 
-
 <div align="center">
+
 
 <sub>Página Homebases - Algoritmo em funcionamento</sub>
 
@@ -117,6 +117,7 @@ $$
 <sup>Fonte: Material produzido pelo Grupo 3 (2025)</sup>
 
 </div>
+
 
 <div align="center">
 
