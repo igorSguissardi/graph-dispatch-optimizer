@@ -90,33 +90,36 @@ $$
 
   ### Evidências de Funcionamento
 
-  - **Página "Allocations":
+  - **Página "Allocations"**
   
 <div align="center">
 
 <sub>Página Allocations</sub>
 
-![gasistas](./artefatos/assets/docsGerais/allocations.png)
+![gasistas](./assets/docsGerais/allocations.png)
 
 <sup>Fonte: Material produzido pelo Grupo 3 (2025)</sup>
 
 </div>
 
-<div align="right">
+  - **Página "Homebases"**
 
-<sub>Página Homebases</sub>
 
-![gasistas](./artefatos/assets/docsGerais/homebase1.png)
+<div align="center">
+
+<sub>Página Homebases - Algoritmo em funcionamento</sub>
+
+![gasistas](./assets/docsGerais/homebase1.png)
 
 <sup>Fonte: Material produzido pelo Grupo 3 (2025)</sup>
 
 </div>
 
-<div align="left">
+<div align="center">
 
-<sub>Página Homebases</sub>
+<sub>Página Homebases - Resultado do algoritmo</sub>
 
-![gasistas](./artefatos/assets/docsGerais/homebase2.png)
+![gasistas](./assets/docsGerais/homebase2.png)
 
 <sup>Fonte: Material produzido pelo Grupo 3 (2025)</sup>
 
