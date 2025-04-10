@@ -1,28 +1,58 @@
 package inteli.DTO;
 import java.util.List;
 
-// Classe principal que representa o JSON inteiro
+/**
+ * Representa a resposta completa de uma rota no formato JSON.
+ * 
+ * <p>Essa classe encapsula o código de status, as rotas calculadas e os waypoints relacionados à rota.</p>
+ */
 public class RouteResponse {
     private String code;
     private List<Route> routes;
     private List<Waypoint> waypoints;
 
+    /**
+     * Retorna a distância da primeira rota contida na resposta.
+     *
+     * @return a distância da primeira rota
+     */
     public double getDistance() {
         return routes.get(0).getDistance();
     }
 
-    // Getters e Setters
+    /**
+     * Retorna o código associado à resposta.
+     *
+     * e Define o código da resposta.
+     */
     public String getCode() { return code; }
     public void setCode(String code) { this.code = code; }
 
+    /**
+     * Retorna a lista de rotas.
+     *
+     * Define a lista de rotas.
+     */
     public List<Route> getRoutes() { return routes; }
     public void setRoutes(List<Route> routes) { this.routes = routes; }
 
+    /**
+     * Retorna a lista de waypoints.
+     *
+     * Define a lista de waypoints
+     */
     public List<Waypoint> getWaypoints() { return waypoints; }
     public void setWaypoints(List<Waypoint> waypoints) { this.waypoints = waypoints; }
 }
 
-// Representa a rota principal
+/**
+ * Representa uma rota principal.
+ * 
+ * <p>
+ * Essa classe contém os detalhes de uma rota, tais como os trechos (legs), o nome do peso utilizado,
+ * e os valores de peso, duração e distância.
+ * </p>
+ */
 class Route {
     private List<Leg> legs;
     private String weight_name;
@@ -46,7 +76,13 @@ class Route {
     public void setDistance(double distance) { this.distance = distance; }
 }
 
-// Representa um trecho da rota
+/**
+ * Representa um trecho (leg) de uma rota.
+ * 
+ * <p>
+ * Um trecho é composto por um conjunto de passos, um resumo textual e as medidas de peso, duração e distância.
+ * </p>
+ */
 class Leg {
     private List<Step> steps;
     private String summary;
@@ -70,7 +106,13 @@ class Leg {
     public void setDistance(double distance) { this.distance = distance; }
 }
 
-// Representa um ponto da rota
+/**
+ * Representa um waypoint (ponto de referência) em uma rota.
+ * 
+ * <p>
+ * Um waypoint contém informações como dica, distância, nome e localização (latitude e longitude).
+ * </p>
+ */
 class Waypoint {
     private String hint;
     private double distance;

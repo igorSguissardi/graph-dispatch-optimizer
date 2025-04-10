@@ -17,9 +17,31 @@ import java.util.Map;
 import org.apache.commons.csv.CSVFormat;
 import org.apache.commons.csv.CSVParser;
 
+/**
+ * Controller responsável pelas requisições de alocações utilizando 
+ * os algoritmos Hungarian e Gale-Shapley.
+ * 
+ * <p>
+ * Essa classe expõe dois endpoints REST:
+ * <ul>
+ *   <li>{@code /allocations/hungarian-algorithm}: calcula a alocação utilizando o algoritmo Hungarian.</li>
+ *   <li>{@code /allocations/gale-shapley}: calcula a alocação utilizando o algoritmo Gale-Shapley.</li>
+ * </ul>
+ * </p>
+ * 
+ * <p>
+ * Os dados são lidos de arquivos CSV localizados em <code>apps/data-engineering/data/</code>.
+ * Cada endpoint processa os dados para criar listas de serviços e trabalhadores, e então
+ * executa o respectivo algoritmo de alocação, retornando uma lista de objetos do tipo {@link inteli.DTO.Allocation}.
+ * </p>
+ */
 @RestController()
 public class AllocationsController {
 
+    /**
+     * Mapeamento dos coeficientes de gravidade conforme o nível definido.
+     * As chaves "A", "B" e "C" representam os níveis de gravidade com valores 1, 2 e 3, respectivamente.
+     */
     private static Map<String, Integer> coefGravidade = new HashMap<>() {
         {
             put("A", 1);
@@ -28,17 +50,41 @@ public class AllocationsController {
         }
     };
 
+    /**
+     * Instância do caso de uso para calcular a melhor alocação utilizando o algoritmo Hungarian.
+     */
     public static CalculateBestAllocation calcBestAlocHA = new CalculateBestAllocation();
+    
+    /**
+     * Instância do caso de uso para calcular a melhor alocação utilizando o algoritmo Gale-Shapley.
+     */
     public static com.gale_shapley_algorithm.UseCases.CalculateBestAllocation calcBestAlocGS = new com.gale_shapley_algorithm.UseCases.CalculateBestAllocation();
 
+    /**
+     * Limite para a quantidade de registros processados de cada arquivo CSV.
+     */
     private static final int limitMatix = 6;
 
+    /**
+     * Endpoint que calcula as alocações utilizando o algoritmo Hungarian.
+     * 
+     * <p>
+     * O método realiza a leitura dos dados de notas e home bases a partir de arquivos CSV,
+     * cria as listas de serviços e trabalhadores, e então executa o algoritmo Hungarian para 
+     * determinar as melhores alocações.
+     * </p>
+     *
+     * @return uma lista de {@link inteli.DTO.Allocation} resultante da execução do algoritmo Hungarian.
+     */
     @GetMapping("/allocations/hungarian-algorithm")
     public ArrayList<Allocation> HungarianAlgorithm() {
         try {
+            // Leitura e processamento dos dados de notas
             Reader readerNotas = new FileReader("apps/data-engineering/data/t_notas_um_ano.csv");
             CSVParser csvNotas = new CSVParser(readerNotas, CSVFormat.DEFAULT.withFirstRecordAsHeader());
 
+            
+            // Leitura e processamento dos dados de home bases
             Reader readerHB = new FileReader("apps/data-engineering/data/t_home_bases_atualizado_com_chance.csv");
             CSVParser csvHB = new CSVParser(readerHB, CSVFormat.DEFAULT.withFirstRecordAsHeader());
 
@@ -130,12 +176,25 @@ public class AllocationsController {
         return new ArrayList<>();
     }
 
+    /**
+     * Endpoint que calcula as alocações utilizando o algoritmo Gale-Shapley.
+     * 
+     * <p>
+     * O método realiza a leitura dos dados de notas e home bases a partir de arquivos CSV,
+     * cria as listas de serviços e trabalhadores, e então executa o algoritmo Gale-Shapley para 
+     * determinar as melhores alocações.
+     * </p>
+     *
+     * @return uma lista de {@link inteli.DTO.Allocation} resultante da execução do algoritmo Gale-Shapley.
+     */
     @GetMapping("/allocations/gale-shapley")
     public ArrayList<Allocation> GaleShapley() {
         try {
+            // Leitura e processamento dos dados de notas
             Reader readerNotas = new FileReader("apps/data-engineering/data/t_notas_um_ano.csv");
             CSVParser csvNotas = new CSVParser(readerNotas, CSVFormat.DEFAULT.withFirstRecordAsHeader());
 
+            // Leitura e processamento dos dados de home bases
             Reader readerHB = new FileReader("apps/data-engineering/data/t_home_bases_atualizado_com_chance.csv");
             CSVParser csvHB = new CSVParser(readerHB, CSVFormat.DEFAULT.withFirstRecordAsHeader());
 

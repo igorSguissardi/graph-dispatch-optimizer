@@ -10,6 +10,13 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
 
+/**
+ * Controller responsável por gerenciar requisições relacionadas às zonas.
+ * 
+ * <p>
+ * Este controller expõe um endpoint para buscar zonas relacionadas com base no identificador da zona.
+ * </p>
+ */
 @RestController
 public class ZoneController {
 

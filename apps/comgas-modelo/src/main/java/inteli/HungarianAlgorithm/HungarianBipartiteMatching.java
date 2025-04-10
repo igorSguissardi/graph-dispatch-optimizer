@@ -1,3 +1,8 @@
+/**
+ * Módulo/Classe: HungarianBipartiteMatching
+ * Responsabilidade: Implementar o algoritmo Húngaro (Hungarian Algorithm) para encontrar o emparelhamento
+ * ótimo entre trabalhadores (workers) e tarefas (jobs) a partir de uma matriz de custo.
+ */
 package inteli.HungarianAlgorithm;
  
 import java.util.Arrays;
@@ -5,15 +10,40 @@ import java.util.Scanner;
  
 public class HungarianBipartiteMatching
 {
+    /*
+     * Matriz de custo (costMatrix). Pode ser expandida para garantir forma quadrada.
+     */
     private final double[][] costMatrix;
+    /*
+     * rows e cols representam o número original de linhas e colunas.
+     * dim é a dimensão efetiva (matriz quadrada).
+     */
     private final int        rows, cols, dim;
+    /*
+     * labelByWorker e labelByJob são rótulos duals para trabalhadores e tarefas, respectivamente.
+     */
     private final double[]   labelByWorker, labelByJob;
+    /*
+     * minSlackWorkerByJob e minSlackValueByJob guardam informações de "slack" mínimo.
+     */
     private final int[]      minSlackWorkerByJob;
     private final double[]   minSlackValueByJob;
+    /*
+     * matchJobByWorker e matchWorkerByJob armazenam o emparelhamento atual.
+     */
     private final int[]      matchJobByWorker, matchWorkerByJob;
+    /*
+     * parentWorkerByCommittedJob e committedWorkers auxiliam no processo de busca de caminhos aumentantes.
+     */
     private final int[]      parentWorkerByCommittedJob;
     private final boolean[]  committedWorkers;
  
+    /**
+     * Construtor da classe HungarianBipartiteMatching.
+     * Processa a matriz de custo para garantir que seja quadrada e inicializa estruturas auxiliares.
+     * @param costMatrix matriz de custo original (costMatrix[w][j] é o custo de atribuir trabalhador w à tarefa j)
+     * @throws IllegalArgumentException se a matriz de custo for irregular.
+     */
     public HungarianBipartiteMatching(double[][] costMatrix)
     {
         this.dim = Math.max(costMatrix.length, costMatrix[0].length);
@@ -47,6 +77,10 @@ public class HungarianBipartiteMatching
         Arrays.fill(matchWorkerByJob, -1);
     }
  
+    /**
+     * Ajusta as labels de cada tarefa (labelByJob) para viabilizar
+     * uma solução dual inicial consistente, com base nos valores mínimos em cada coluna.
+     */
     protected void computeInitialFeasibleSolution()
     {
         for (int j = 0; j < dim; j++)
@@ -65,6 +99,15 @@ public class HungarianBipartiteMatching
         }
     }
  
+    /**
+     * Executa o algoritmo Húngaro para encontrar o emparelhamento ótimo.
+     * 1) Reduz as linhas/colunas.
+     * 2) Calcula solução inicial factível.
+     * 3) Emparelha de forma gananciosa (greedyMatch).
+     * 4) Busca trabalhadores não emparelhados e executa fases de ajuste até todos estarem emparelhados.
+     * @return um vetor onde o índice é o trabalhador e o valor é a tarefa designada.
+     *         Se for -1, o trabalhador não possui tarefa válida.
+     */
     public int[] execute()
     {
         /*
@@ -94,6 +137,11 @@ public class HungarianBipartiteMatching
         return result;
     }
  
+    /**
+     * Executa a fase de crescimento de caminhos aumentantes.
+     * Mantém laço até encontrar um caminho que conecte trabalhador e tarefa livres
+     * ou esgotar as possibilidades de expansão.
+     */
     protected void executePhase()
     {
         while (true)
@@ -163,6 +211,10 @@ public class HungarianBipartiteMatching
         }
     }
  
+    /**
+     * Retorna o índice do primeiro trabalhador que ainda não foi emparelhado.
+     * @return índice do trabalhador ou 'dim' caso todos estejam emparelhados.
+     */
     protected int fetchUnmatchedWorker()
     {
         int w;
@@ -176,6 +228,9 @@ public class HungarianBipartiteMatching
         return w;
     }
  
+    /**
+     * Tenta realizar um emparelhamento inicial baseado em custo zero (linhas/colunas reduzidas).
+     */
     protected void greedyMatch()
     {
         for (int w = 0; w < dim; w++)
@@ -192,6 +247,11 @@ public class HungarianBipartiteMatching
         }
     }
  
+    /**
+     * Inicializa a fase do algoritmo para um trabalhador w não emparelhado.
+     * Limpa vetores de controle e atualiza valores iniciais de slack.
+     * @param w índice do trabalhador que será o ponto de partida.
+     */
     protected void initializePhase(int w)
     {
         Arrays.fill(committedWorkers, false);
@@ -205,12 +265,21 @@ public class HungarianBipartiteMatching
         }
     }
  
+    /**
+     * Emparelha diretamente o trabalhador w com a tarefa j.
+     * @param w índice do trabalhador
+     * @param j índice da tarefa
+     */
     protected void match(int w, int j)
     {
         matchJobByWorker[w] = j;
         matchWorkerByJob[j] = w;
     }
  
+    /**
+     * Aplica uma redução na matriz de custo por linha e depois por coluna,
+     * subtraindo o mínimo encontrado em cada linha e cada coluna.
+     */
     protected void reduce()
     {
         for (int w = 0; w < dim; w++)
@@ -252,6 +321,10 @@ public class HungarianBipartiteMatching
         }
     }
  
+    /**
+     * Atualiza as labels (rótulos) de trabalhadores e tarefas com base no menor slack encontrado.
+     * @param slack valor mínimo de slack que será usado para ajustar as labels.
+     */
     protected void updateLabeling(double slack)
     {
         for (int w = 0; w < dim; w++)
@@ -274,6 +347,12 @@ public class HungarianBipartiteMatching
         }
     }
  
+    /**
+     * Método main para teste via terminal:
+     * Lê dimensões e matriz de custo, executa o algoritmo Húngaro
+     * e imprime o resultado do emparelhamento.
+     * @param args não utilizado.
+     */
     public static void main(String[] args)
     {
         Scanner sc = new Scanner(System.in);
