@@ -19,7 +19,7 @@ Segue as invariantes de laço que foram encontradas junto de suas devidas demons
 
 ### Invariante 1.0 -- Todos os Casais serão Pareados
 
-Dentre as varíaveis presentes na implementação do algoritmo Gale-Shapley, N, men, women, menPref e womenPref são variáveis, que ao longo do laço são fixas e não sofrem nenhuma alteração. Além delas tem as variáveis "engagedCount", "menEngaged" e "womenPartner", que diferentemente das outras elas mudam durante as iterações. 
+Dentre as variáveis presentes na implementação do algoritmo Gale-Shapley, N, men, women, menPref e womenPref são variáveis, que ao longo do laço são fixas e não sofrem nenhuma alteração. Além delas tem as variáveis "engagedCount", "menEngaged" e "womenPartner", que diferentemente das outras elas mudam durante as iterações. 
 
 **Introdução a Variáveis da Invariante**:
 - **engagedCount**: número de pares (casais) já definidos
