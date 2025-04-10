@@ -17,10 +17,48 @@ import inteli.OSRM.OSRMCalculator;
 import inteli.Service;
 import inteli.Worker;
 
+/**
+ * Classe responsável por calcular a melhor alocação entre trabalhadores e serviços utilizando 
+ * o algoritmo Gale-Shapley e uma matriz de custos gerada a partir das distâncias entre as localizações.
+ * 
+ * <p>
+ * Esse cálculo baseia-se na criação de uma matriz de custos, onde cada elemento representa o custo de alocar
+ * um determinado trabalhador a um serviço, considerando fatores como a distância, a zona e a gravidade do serviço.
+ * Em seguida, são geradas matrizes de preferências para trabalhadores (mp) e para serviços (wp), e o algoritmo Gale-Shapley
+ * é aplicado para encontrar a melhor correspondência entre estes elementos.
+ * </p>
+ * 
+ * <p>
+ * A classe também utiliza o serviço de persistência de zonas para ajustar os coeficientes de custo com base na relação
+ * entre zonas de serviços e trabalhadores.
+ * </p>
+ */
+
 public class CalculateBestAllocation {
 
   private Zone zonePersistence = new Zone();
 
+  /**
+     * Executa o cálculo da melhor alocação entre trabalhadores e serviços utilizando o algoritmo Gale-Shapley.
+     * 
+     * <p>
+     * O método espera que o número de trabalhadores seja igual ao número de serviços. Inicialmente, é gerada uma matriz
+     * de custos onde cada elemento representa o custo de alocar um trabalhador para um serviço, calculado com base na
+     * distância entre as localizações ajustada por coeficientes de zona e gravidade. Em seguida, são geradas as matrizes
+     * de preferências para trabalhadores (mp) e para serviços (wp), ordenadas do menor custo para o maior. O algoritmo
+     * Gale-Shapley, então, é utilizado para determinar as correspondências ideais.
+     * </p>
+     * 
+     * <p>
+     * Por fim, as alocações são convertidas para objetos do tipo {@link inteli.DTO.Allocation} e retornadas. Adicionalmente,
+     * a matriz de custo é salva em um arquivo de texto para fins de debug ou análise.
+     * </p>
+     *
+     * @param workers lista de trabalhadores envolvidos na alocação
+     * @param notes lista de serviços (notas) a serem alocados
+     * @return uma lista de alocações que representam a melhor correspondência entre trabalhadores e serviços
+     * @throws IllegalArgumentException se o número de trabalhadores for diferente do número de notas
+     */
   public ArrayList<Allocation> execute(List<Worker> workers, List<Service> notes) {
     if (workers.size() != notes.size()) {
       throw new IllegalArgumentException("The number of workers must be equal to the number of notes");
@@ -142,7 +180,10 @@ public class CalculateBestAllocation {
     return allocations;
   }
 
-  // Classes auxiliares para armazenar custos e IDs
+  /**
+     * Classe auxiliar para armazenar o custo associado a um serviço, utilizada na geração da matriz de preferências
+     * para os trabalhadores.
+     */
   class ServiceCost {
     private String serviceId;
     private double cost;
@@ -161,6 +202,10 @@ public class CalculateBestAllocation {
     }
   }
 
+  /**
+     * Classe auxiliar para armazenar o custo associado a um trabalhador, utilizada na geração da matriz de preferências
+     * para os serviços.
+     */
   class WorkerCost {
     private String workerId;
     private double cost;
@@ -178,6 +223,20 @@ public class CalculateBestAllocation {
         return cost;
     }
   }
+
+  /**
+     * Calcula o coeficiente de zona para ajustar o custo com base na relação entre a zona do serviço e
+     * a zona do trabalhador.
+     * 
+     * <p>
+     * Se o trabalhador pertence à mesma zona do serviço, o coeficiente é 1. Se o trabalhador está em uma zona 
+     * relacionada à do serviço, o coeficiente é 2; caso contrário, o coeficiente é 3.
+     * </p>
+     *
+     * @param serviceZone a zona associada ao serviço
+     * @param workerZone a zona associada ao trabalhador
+     * @return o coeficiente de zona para ajuste do custo
+     */
 
   private int calculateZoneCoefficient(Integer serviceZone, Integer workerZone) {
     List<Integer> relatedZones = zonePersistence.getZonesRelated(serviceZone);
