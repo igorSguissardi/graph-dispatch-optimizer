@@ -214,13 +214,14 @@ para iniciar a API, e seguir os passos acima para o front-end.
 
 Esta documentação apresenta a arquitetura, a estrutura de pastas e o procedimento de execução da solução de otimização de atendimento emergencial para a Comgás. Em resumo, a aplicação oferece:
 
-1. **Integração com Neo4j**: Mapeamento e consulta de zonas e suas relações.
+1. **Integração com Neo4j**: Mapeamento e consulta de dados e suas relações.
 2. **Algoritmos de Designação**:  
    - O **Algoritmo Húngaro** para minimizar o custo total das alocações.
    - O **Algoritmo Gale–Shapley** para gerar pareamentos estáveis.
 3. **Back-end com Spring Boot**: Exposição de endpoints REST para a lógica de negócio.
 4. **Front-end (em desenvolvimento)**: Interface em Streamlit para visualização dos dados operacionais e alocações.
-5. **Pré-processamento de Dados**: Envolve a definição das zonas de atendimento e das _home bases_ dos gasistas. A _home base_ representa o ponto geográfico mais estratégico onde um gasista deve se posicionar, sendo definida a partir da clusterização dos chamados históricos por zona, utilizando algoritmos como o K-Means.
+5. **Definição de HomeBases**: Envolve a definição das zonas de atendimento e das _home bases_ dos gasistas. A _home base_ representa o ponto geográfico mais estratégico onde um gasista deve se posicionar, sendo definida a partir da clusterização dos chamados históricos por zona, utilizando algoritmos como o K-Means.
+
  
 
 A aplicação está preparada para ser executada via Maven e para expor os resultados dos algoritmos através dos endpoints indicados. Futuramente, a integração com o front-end será concluída para proporcionar uma experiência completa de visualização e monitoramento.
