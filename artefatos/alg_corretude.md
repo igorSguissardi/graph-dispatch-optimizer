@@ -77,21 +77,11 @@ No início desta iteração:
 
 **Substituindo na invariante**:
 
-$$
-N - engagedCount 
-= 
-\frac{wpNull + meFalse}{2}
-$$
+$$ N - engagedCount = \frac{wpNull + meFalse}{2} $$
 
-$$
-N - (N - 1)
-= 
-\frac{1 + 1}{2}
-$$
+$$ N - (N - 1) = \frac{1 + 1}{2} $$
 
-$$
-1 = 1 \quad \checkmark
-$$
+$$ 1 = 1 \quad \checkmark $$
 
 Assim, o invariante se mantém **antes** de formarmos o último casal.
 
@@ -137,31 +127,13 @@ $$
 
 *Verificação final*
 
-$$
-N - engagedCount_{k+1} 
-= 
-N - N 
-= 
-0,
-$$
+$$ N - engagedCount_{k+1} = N - N = 0$$
 
-$$
-\frac{wpNull_{k+1} + meFalse_{k+1}}{2}
-= 
-\frac{0 + 0}{2}
-= 
-0.
-$$
+$$ \frac{wpNull_{k+1} + meFalse_{k+1}}{2}= \frac{0 + 0}{2}= 0 $$
 
 Portanto,
 
-$$
-N - engagedCount_{k+1} 
-= 
-\frac{wpNull_{k+1} + meFalse_{k+1}}{2}
-\quad\Longrightarrow\quad
-0 = 0,
-$$
+$$ N - engagedCount_{k+1} = \frac{wpNull_{k+1} + meFalse_{k+1}}{2} \quad\Longrightarrow\quad 0 = 0 $$
 
 o que confirma que **o invariante permanece verdadeiro**. Agora não há mais homem livre (`meFalse = 0`), e o laço **termina**.
 
@@ -187,15 +159,11 @@ Nesta abordagem, buscamos demonstrar que, para cada mulher, a qualidade do parce
 
 Para cada mulher `M`, seja `r_M(k)` o valor do rank do parceiro com quem `M` está comprometida na iteração `k` do algoritmo. A hipótese a ser mantida em cada iteração é:
 
-$$
-r_M(k+1) \leq r_M(k)
-$$
+$$ r_M(k+1) \leq r_M(k) $$
 
 Além disso, se `M` efetivamente troca de parceiro (ou seja, passa de estar sem parceiro para ter um ou troca de um parceiro para outro), então:
 
-$$
-r_M(k+1) < r_M(k)
-$$
+$$ r_M(k+1) < r_M(k) $$
 
 Ou seja, a nova posição na lista de preferência é estritamente melhor (menor) que a anterior.
 
@@ -220,38 +188,28 @@ Durante cada iteração, podem ocorrer dois casos para uma mulher `M`:
 1. **Caso 1 – Sem Troca de Parceiro**:  
    Se `M` não recebe nenhuma proposta melhor que a atual (ou não recebe proposta), ela permanece com o mesmo parceiro e, portanto, mantém:
    
-   $$
-   r_M(k+1) = r_M(k).
-   $$
+$$ r_M(k+1) = r_M(k) $$
    
    Assim, a invariante  $r_M(k+1) \leq r_M(k)$  é mantida.
 
 2. **Caso 2 – Troca de Parceiro**:  
    Se `M` recebe uma proposta de um homem `H` tal que:
    
-   $$
-   \text{rank}(M, H) < r_M(k),
-   $$
+$$ \text{rank}(M, H) < r_M(k), $$
    
    então `M` aceita a nova proposta (desfazendo o engajamento anterior, se houver) e atualiza seu valor:
    
-   $$
-   r_M(k+1) = \text{rank}(M, H).
-   $$
+$$ r_M(k+1) = \text{rank}(M, H). $$
    
    Neste caso, ocorre:
    
-   $$
-   r_M(k+1) < r_M(k),
-   $$
+$$ r_M(k+1) < r_M(k), $$
    
    o que confirma a melhoria na posição de preferência.
 
 Em ambos os casos, a propriedade 
 
-$$
-r_M(k+1) \leq r_M(k)
-$$
+$$ r_M(k+1) \leq r_M(k) $$
 
 é satisfeita para cada mulher `M`.
 
@@ -267,40 +225,28 @@ Considere uma mulher `M` em uma iteração arbitrária `k`:
 - **Primeira Proposta Aceita**:  
   Ao receber uma proposta do homem `H`:
   
-  $$
-  r_M(k+1) = \text{rank}(M, H) \quad \text{e} \quad \text{rank}(M, H) < MAX.Integer,
-  $$
+$$ r_M(k+1) = \text{rank}(M, H) \quad \text{e} \quad \text{rank}(M, H) < MAX.Integer $$
   
   de modo que
   
-  $$
-  r_M(k+1) < r_M(k).
-  $$
+$$ r_M(k+1) < r_M(k) $$
 
 - **Subsequentes Propostas**:  
   Suponha que na iteração `k` `M` está comprometida com um parceiro `H_atual` e, portanto, tem:
   
-  $$
-  r_M(k) = \text{rank}(M, H_atual).
-  $$
+$$ r_M(k) = \text{rank}(M, H_atual) $$
   
   Se, na iteração `k+1`, `M` recebe uma proposta de `H_novo` com:
   
-  $$
-  \text{rank}(M, H_novo) < \text{rank}(M, H_atual),
-  $$
+$$ \text{rank}(M, H_novo) < \text{rank}(M, H_atual) $$
   
   então:
   
-  $$
-  r_M(k+1) = \text{rank}(M, H_novo) < r_M(k).
-  $$
+$$ r_M(k+1) = \text{rank}(M, H_novo) < r_M(k) $$
   
   Caso contrário, se não recebe uma proposta melhor, permanece:
   
-  $$
-  r_M(k+1) = r_M(k).
-  $$
+$$ r_M(k+1) = r_M(k) $$
 
 Portanto, a transição entre iterações garante que, para qualquer mulher `M`:
 
